@@ -1,0 +1,118 @@
+/* TravelGenie Design System & Typography */
+
+:root {
+  --bg-main: #F3F6F9;
+  --bg-secondary: #E7EDF3;
+  --surface: #FFFFFF;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  
+  --primary-action: #2563EB;
+  --primary-hover: #1D4ED8;
+  --light-accent: #38BDF8;
+  --cyan-accent: #22D3EE;
+  --teal-accent: #0D9488;
+  --violet-accent: #8B5CF6;
+  --warm-highlight: #F59E0B;
+  --danger: #EF4444;
+  --success: #10B981;
+  
+  --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.12);
+  --shadow-neumorph: 6px 6px 14px #d2d8e0, -6px -6px 14px #ffffff;
+  --shadow-neumorph-inset: inset 3px 3px 6px #d2d8e0, inset -3px -3px 6px #ffffff;
+  --shadow-clay: 0 10px 20px rgba(37, 99, 235, 0.15), inset 0 2px 4px rgba(255, 255, 255, 0.8);
+  
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+  
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.6);
+  --glass-backdrop: blur(16px);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-body);
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: radial-gradient(100% 50% at 50% 0%, rgba(56, 189, 248, 0.08) 0%, rgba(243, 246, 249, 0) 100%), var(--bg-main);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+button, input, select, textarea {
+  font-family: var(--font-body);
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-backdrop);
+  -webkit-backdrop-filter: var(--glass-backdrop);
+  border: var(--glass-border);
+  box-shadow: var(--shadow-md);
+}
+
+/* Neumorphism utility */
+.neumorph-card {
+  background: var(--bg-main);
+  box-shadow: var(--shadow-neumorph);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+/* Claymorphism utility */
+.clay-btn {
+  background: linear-gradient(135deg, var(--primary-action), #1d4ed8);
+  box-shadow: var(--shadow-clay);
+  color: white;
+  border-radius: var(--radius-full);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Reduced Motion Fallback */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
