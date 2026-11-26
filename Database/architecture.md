@@ -1,28 +1,31 @@
-# TravelGenie — Database Architecture
+# SafarGo — Database Architecture
 
-> Version: 1.0 | Status: Working baseline; validate against latest approved source.
+> Version: 2.0 | Status: Implemented Serverless Baseline (Cloud Firestore & Firebase Functions v2)
 
-## Purpose and source discipline
-This document defines the Database area of TravelGenie. Source-supported details are separated from proposed ideas and TBD decisions. Do not treat proposals as approved requirements.
+## Purpose and Scope
+This document defines the serverless database architecture of SafarGo. It serves the SafarGo responsive website, Android application, and future iOS clients through one unified backend.
 
-## Shared product baseline
-TravelGenie is an AI-powered travel planner and smart tourist guide. Its baseline connects travel discovery, flight/hotel/train search flows, destinations, trip planning, AI-assisted itinerary creation, offers, booking-related views, account/profile, and support.
+## Architectural Foundation
+- **Identity & Authentication**: Firebase Authentication (federated social logins, email/password, phone SMS).
+- **Primary Database**: Google Cloud Firestore (multi-region NoSQL document store with strict security rules).
+- **Compute / Trusted Operations**: Firebase Cloud Functions (2nd Generation, Node.js 20+ runtime).
+- **Access Control**: Restrictive, deny-by-default Firestore Security Rules with Role-Based Access Control (RBAC).
+- **Validation**: Zod schema validation across all API callables and internal domain contracts.
+- **Local Emulation**: Firebase Emulator Suite for offline testing and continuous integration.
 
-**Brand:** TravelGenie — “Your Journey. Reimagined.”  
-**Design:** Minimalism first, with selective Glassmorphism, Neumorphism, Claymorphism, and restrained futuristic travel-tech. Avoid cyberpunk, excessive neon, gaming HUDs, oversized holograms, heavy 3D, and clutter.  
-**Colors:** #F3F6F9, #E7EDF3, #FFFFFF, #0F172A, #2563EB, #38BDF8, #22D3EE, #0D9488, #8B5CF6, #F59E0B.  
-**Typography:** Outfit for headings; Plus Jakarta Sans for body and controls.
+## Trust Boundaries & Data Flow
+1. **Direct Firestore Access with Deny-by-Default Rules**:
+   - Clients read published destinations, packages, public trips, and their own authorized personal records.
+   - Unauthorized reads or writes are rejected at the database engine level.
+2. **Cloud Functions v2 for Privileged Workflows**:
+   - Booking creation with idempotency and trusted server-side price evaluation.
+   - Provider status callbacks and payment confirmations.
+   - Main Admin bootstrapping, role assignments, and agency onboarding.
+   - Emergency SOS triggers and time-bounded live-location broadcasts.
+   - Group expense creation and mathematical split validation.
 
-## Technology decisions
-Framework, language, database engine, hosting, identity provider, AI model/provider, and external travel APIs are not confirmed in available source. Mark these **TBD** until approved.
-
-## Cross-document governance
-Design and requirements may change. For each approved change, assess impact on PRD, UX, architecture, APIs, data, AI, security, and QA; update affected documents and record the source, approval, date, and version.
-
-## Architecture
-Application services use a controlled data-access boundary. Enforce ownership and authorization; use migrations, integrity constraints, backups, and least-privilege database identities. Engine, hosting, schema strategy, and cache choices are TBD.
-
-## Cross-cutting controls
-- Server-side authorization and ownership checks.
-- Input validation, safe error contracts, and graceful degradation.
-- Secret protection, privacy minimization, observability, and testable boundaries.
+## Platform Compatibility
+- **Web App**: Direct Firebase JS SDK connection via HTTPS/WebSockets.
+- **Android App**: Google Play Services Firebase Android SDK (Kotlin coroutines, MVVM).
+- **iOS Client**: Compatible with Firebase iOS Swift SDK when client is implemented.
+- Cross-platform parity is maintained through identical collection contracts and function signatures.

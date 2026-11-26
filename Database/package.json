@@ -1,0 +1,19 @@
+{
+  "name": "safargo-database-root",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SafarGo shared serverless backend management scripts",
+  "scripts": {
+    "build": "npm --prefix functions run build",
+    "test": "npm --prefix functions run test",
+    "lint": "npm --prefix functions run lint",
+    "emulators:start": "firebase emulators:start --only firestore,auth,functions",
+    "deploy:rules": "firebase deploy --only firestore:rules",
+    "deploy:indexes": "firebase deploy --only firestore:indexes",
+    "deploy:functions": "firebase deploy --only functions"
+  },
+  "devDependencies": {
+    "firebase-tools": "^13.29.1"
+  }
+}
+

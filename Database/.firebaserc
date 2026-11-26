@@ -1,0 +1,9 @@
+{
+  "projects": {
+    "default": "safargo-dev",
+    "development": "safargo-dev",
+    "staging": "safargo-staging",
+    "production": "safargo-prod"
+  }
+}
+

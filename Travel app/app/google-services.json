@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1098830441365",
+    "project_id": "safargo-e3610",
+    "storage_bucket": "safargo-e3610.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1098830441365:android:1dcb57bac091417e9d649c",
+        "android_client_info": {
+          "package_name": "com.example.travelgenie"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBLBm3c9d5IZs0P_NrjNAvlfIGv_QQ3E48"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

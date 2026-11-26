@@ -1,26 +1,28 @@
-# TravelGenie — Database Tasks
+# SafarGo — Database Tasks & Milestones
 
-> Version: 1.0 | Status: Working baseline; validate against latest approved source.
+> Version: 2.0 | Status: Backend Foundation Complete; Awaiting Live Firebase Project
 
-## Purpose and source discipline
-This document defines the Database area of TravelGenie. Source-supported details are separated from proposed ideas and TBD decisions. Do not treat proposals as approved requirements.
+## Phase 1: Serverless Backend Foundation (Completed)
+- [x] Configure Firebase CLI layout (`firebase.json`, `.firebaserc`) inside `Database/`.
+- [x] Define Firestore Security Rules (`firestore.rules`) with RBAC and deny-by-default logic.
+- [x] Configure composite indexes (`firestore.indexes.json`).
+- [x] Implement strict TypeScript 2nd Gen Cloud Functions (`functions/src/`).
+- [x] Implement Zod request schemas and domain types.
+- [x] Implement centralized error handling and privacy-preserving logger.
+- [x] Implement business services: `authService`, `tripService`, `bookingService`, `agencyService`, `expenseService`, `safetyService`.
+- [x] Implement Vitest automated unit tests (31 passing tests covering validation, auth, logic, and rules).
+- [x] Document backend architecture, API contracts, and owner checklist in `Database/README.md`.
 
-## Shared product baseline
-TravelGenie is an AI-powered travel planner and smart tourist guide. Its baseline connects travel discovery, flight/hotel/train search flows, destinations, trip planning, AI-assisted itinerary creation, offers, booking-related views, account/profile, and support.
+## Phase 2: Live Firebase Provisioning (Owner Responsibility)
+- [ ] Create Firebase project in Firebase Console.
+- [ ] Enable Authentication providers (Email/Password, Google).
+- [ ] Create Cloud Firestore database in target region.
+- [ ] Configure `ADMIN_BOOTSTRAP_SECRET` secret in Firebase Functions.
+- [ ] Deploy Firestore rules and indexes (`firebase deploy --only firestore:rules,firestore:indexes`).
+- [ ] Deploy Cloud Functions (`firebase deploy --only functions`).
+- [ ] Run one-time `bootstrapMainAdmin` workflow.
 
-**Brand:** TravelGenie — “Your Journey. Reimagined.”  
-**Design:** Minimalism first, with selective Glassmorphism, Neumorphism, Claymorphism, and restrained futuristic travel-tech. Avoid cyberpunk, excessive neon, gaming HUDs, oversized holograms, heavy 3D, and clutter.  
-**Colors:** #F3F6F9, #E7EDF3, #FFFFFF, #0F172A, #2563EB, #38BDF8, #22D3EE, #0D9488, #8B5CF6, #F59E0B.  
-**Typography:** Outfit for headings; Plus Jakarta Sans for body and controls.
-
-## Technology decisions
-Framework, language, database engine, hosting, identity provider, AI model/provider, and external travel APIs are not confirmed in available source. Mark these **TBD** until approved.
-
-## Cross-document governance
-Design and requirements may change. For each approved change, assess impact on PRD, UX, architecture, APIs, data, AI, security, and QA; update affected documents and record the source, approval, date, and version.
-
-## Tasks
-Confirm entities/ownership; create ERD/data dictionary; select engine/tooling; define constraints/indexes/lifecycle; define retention/encryption/backup; test migrations, integrity, access control, and recovery.
-
-## Definition of done
-Implementation matches approved scope; tests pass; security, privacy, accessibility, and error handling are reviewed; documentation and traceability are updated; unresolved critical defects are addressed or explicitly accepted.
+## Phase 3: Client Integration (Approved Future Phase)
+- [ ] Web Client integration (`Travel website` Firebase SDK setup & callable services).
+- [ ] Android Client integration (`Travel app` Google Services plugin & Firebase KTX).
+- [ ] Future iOS Client integration.

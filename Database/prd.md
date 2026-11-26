@@ -1,29 +1,19 @@
-# TravelGenie — Database Prd
+# SafarGo — Database PRD
 
-> Version: 1.0 | Status: Working baseline; validate against latest approved source.
+> Version: 2.0 | Status: Implemented Serverless Product Requirements
 
-## Purpose and source discipline
-This document defines the Database area of TravelGenie. Source-supported details are separated from proposed ideas and TBD decisions. Do not treat proposals as approved requirements.
-
-## Shared product baseline
-TravelGenie is an AI-powered travel planner and smart tourist guide. Its baseline connects travel discovery, flight/hotel/train search flows, destinations, trip planning, AI-assisted itinerary creation, offers, booking-related views, account/profile, and support.
-
-**Brand:** TravelGenie — “Your Journey. Reimagined.”  
-**Design:** Minimalism first, with selective Glassmorphism, Neumorphism, Claymorphism, and restrained futuristic travel-tech. Avoid cyberpunk, excessive neon, gaming HUDs, oversized holograms, heavy 3D, and clutter.  
-**Colors:** #F3F6F9, #E7EDF3, #FFFFFF, #0F172A, #2563EB, #38BDF8, #22D3EE, #0D9488, #8B5CF6, #F59E0B.  
-**Typography:** Outfit for headings; Plus Jakarta Sans for body and controls.
-
-## Technology decisions
-Framework, language, database engine, hosting, identity provider, AI model/provider, and external travel APIs are not confirmed in available source. Mark these **TBD** until approved.
-
-## Cross-document governance
-Design and requirements may change. For each approved change, assess impact on PRD, UX, architecture, APIs, data, AI, security, and QA; update affected documents and record the source, approval, date, and version.
-
-## Prd
-Support durable user-owned plans and itinerary data, profile/preferences, booking references/status, and approved travel content. This is a domain outline, not a finalized schema.
-
-## Acceptance baseline
-- Traceable to approved requirements.
-- Functional actions, access control, validation, and failure states are verified.
-- Demo, estimated, generated, and verified data are distinguishable.
-- Responsive and accessibility criteria pass for the agreed support matrix.
+## Core Capabilities Supported
+1. **User Identity & Personalization**:
+   - Customer profile, locale/currency preferences, and emergency contact list.
+2. **AI-Assisted Travel Planning**:
+   - Bounded prompt validation, server-side external provider boundary, draft status tagging.
+3. **Multi-Modal Bookings**:
+   - Flights, hotels, trains, and packages with idempotency guarantees and trusted server pricing.
+4. **Group Travel & Collaboration**:
+   - Collaborative trip itinerary management, access sharing, and exact mathematical expense splitting.
+5. **Safety & Emergency Workflows**:
+   - Emergency SOS triggers, auto-notifications to emergency contacts, and time-bounded live-location sharing.
+6. **Franchise & Agency Management**:
+   - Main Admin oversight, franchise agency onboarding, and strict cross-agency data isolation.
+7. **Security & Governance**:
+   - Deny-by-default database security rules, append-only administrative audit logs, and privacy-preserving sanitized logging.

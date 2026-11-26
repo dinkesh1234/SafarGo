@@ -1,26 +1,50 @@
-# TravelGenie — Database Design
+# SafarGo — Database Design & Schema Specification
 
-> Version: 1.0 | Status: Working baseline; validate against latest approved source.
+> Version: 2.0 | Status: Implemented Serverless Data Model
 
-## Purpose and source discipline
-This document defines the Database area of TravelGenie. Source-supported details are separated from proposed ideas and TBD decisions. Do not treat proposals as approved requirements.
+## Collections Specification
 
-## Shared product baseline
-TravelGenie is an AI-powered travel planner and smart tourist guide. Its baseline connects travel discovery, flight/hotel/train search flows, destinations, trip planning, AI-assisted itinerary creation, offers, booking-related views, account/profile, and support.
+### 1. `users`
+- **Document ID**: `auth.uid`
+- **Ownership**: Private to the user (`auth.uid == userId`); Main Admin has read-only oversight.
+- **Fields**: `uid`, `email`, `displayName`, `phoneNumber`, `role`, `agencyId` (optional), `preferences`, `emergencyContacts`, `disabled`, `createdAt`, `updatedAt`.
+- **Integrity**: Clients cannot directly alter `role`, `agencyId`, or `disabled`.
 
-**Brand:** TravelGenie — “Your Journey. Reimagined.”  
-**Design:** Minimalism first, with selective Glassmorphism, Neumorphism, Claymorphism, and restrained futuristic travel-tech. Avoid cyberpunk, excessive neon, gaming HUDs, oversized holograms, heavy 3D, and clutter.  
-**Colors:** #F3F6F9, #E7EDF3, #FFFFFF, #0F172A, #2563EB, #38BDF8, #22D3EE, #0D9488, #8B5CF6, #F59E0B.  
-**Typography:** Outfit for headings; Plus Jakarta Sans for body and controls.
+### 2. `agencies`
+- **Document ID**: Auto-generated UUID.
+- **Ownership**: Main Admin managed; readable by authenticated users (when active).
+- **Fields**: `id`, `name`, `code`, `address`, `contactEmail`, `contactPhone`, `isActive`, `commissionRate`, `createdById`, `createdAt`, `updatedAt`.
 
-## Technology decisions
-Framework, language, database engine, hosting, identity provider, AI model/provider, and external travel APIs are not confirmed in available source. Mark these **TBD** until approved.
+### 3. `agency_members`
+- **Document ID**: Composite `${agencyId}_${memberUid}`.
+- **Ownership**: Assigned franchise admin and Main Admin.
+- **Fields**: `id`, `agencyId`, `uid`, `email`, `role`, `isActive`, `assignedBy`, `createdAt`.
 
-## Cross-document governance
-Design and requirements may change. For each approved change, assess impact on PRD, UX, architecture, APIs, data, AI, security, and QA; update affected documents and record the source, approval, date, and version.
+### 4. `trips`
+- **Document ID**: Auto-generated UUID.
+- **Ownership**: Owner (`ownerId`) and participants (`participants` array).
+- **Fields**: `id`, `ownerId`, `title`, `description`, `destination`, `startDate`, `endDate`, `visibility`, `participants`, `itinerary`, `agencyId`, `createdAt`, `updatedAt`.
 
-## Design
-Maintain consistent entity names across API, backend, and docs. Produce a conceptual ERD and data dictionary. Prefer clear relationships and constraints; document any denormalization.
+### 5. `bookings`
+- **Document ID**: Auto-generated UUID.
+- **Ownership**: User (`userId`), assigned agency, Main Admin.
+- **Write Control**: Server-only via `createBooking` and `confirmBookingProvider`.
+- **Fields**: `id`, `userId`, `idempotencyKey`, `type`, `targetId`, `title`, `totalAmount`, `currency`, `bookingStatus`, `paymentStatus`, `passengerDetails`, `providerReference`, `providerConfirmedAt`, `createdAt`, `updatedAt`.
 
-## Interaction and accessibility
-Define focus, pressed, disabled, loading, empty, error, and success states as relevant. Use semantic labels, keyboard support, visible focus, adequate contrast, responsive layouts, and reduced-motion accommodations.
+### 6. `destinations` & `travel_packages`
+- **Ownership**: Public catalog read; Main Admin / Agency write.
+- **Fields**: Titles, locations, base prices, tags, inclusions/exclusions, duration.
+
+### 7. `group_expenses`
+- **Document ID**: Auto-generated UUID.
+- **Ownership**: Trip participants.
+- **Fields**: `id`, `tripId`, `paidByUserId`, `title`, `amount`, `currency`, `splitBetween`, `createdAt`.
+
+### 8. `safety_checkins` & `live_locations`
+- **Document ID**: Check-in UUID / `userId` for active live location.
+- **Ownership**: User and designated emergency contacts or explicit authorized recipients.
+- **Fields**: `latitude`, `longitude`, `authorizedRecipientUids`, `expiresAt`, `isRevoked`, `status`.
+
+### 9. `audit_logs` & `idempotency_keys`
+- **Write Scope**: Server-only (Admin SDK).
+- **Audit Logs Fields**: `action`, `actorUid`, `actorRole`, `targetCollection`, `targetId`, `metadata`, `timestamp`.
