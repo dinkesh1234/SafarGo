@@ -31,7 +31,74 @@ service cloud.firestore {
     }
 
     function isParticipant(participantsList) {
-      return isAuthenticated() && request.auth.uid in participantsList;
+      return isAuthenticated() &&
+        participantsList is list &&
+        request.auth.uid in participantsList;
+    }
+
+    function isTripParticipant(tripId) {
+      return isAuthenticated() &&
+        tripId is string &&
+        tripId.size() > 0 &&
+        exists(/databases/$(database)/documents/trips/$(tripId)) &&
+        isTripMember(get(/databases/$(database)/documents/trips/$(tripId)).data);
+    }
+
+    function isTripMember(tripData) {
+      return ('ownerId' in tripData && tripData.ownerId == request.auth.uid) ||
+        ('participants' in tripData && tripData.participants is list && request.auth.uid in tripData.participants);
+    }
+
+    function isValidTripCreate(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'title',
+          'destination',
+          'startDate',
+          'endDate',
+          'visibility',
+          'participants',
+          'itinerary',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id',
+          'ownerId',
+          'title',
+          'description',
+          'destination',
+          'startDate',
+          'endDate',
+          'visibility',
+          'participants',
+          'itinerary',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        (!('id' in data) || (data.id is string && data.id.size() > 0)) &&
+        data.ownerId is string &&
+        data.ownerId == request.auth.uid &&
+        data.title is string &&
+        data.title.size() >= 2 &&
+        data.title.size() <= 120 &&
+        (!('description' in data) || (data.description is string && data.description.size() <= 1000)) &&
+        data.destination is string &&
+        data.destination.size() >= 2 &&
+        data.destination.size() <= 100 &&
+        data.startDate is string &&
+        data.startDate.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+        data.endDate is string &&
+        data.endDate.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+        data.visibility in ['private', 'shared', 'public'] &&
+        data.participants is list &&
+        data.participants.size() >= 1 &&
+        request.auth.uid in data.participants &&
+        data.itinerary is list &&
+        data.createdAt is number &&
+        data.createdAt > 0 &&
+        data.updatedAt is number &&
+        data.updatedAt > 0;
     }
 
     // Default deny all access
@@ -83,14 +150,41 @@ service cloud.firestore {
         isParticipant(resource.data.participants) ||
         isMainAdmin();
 
-      // Owner can create trip; initial owner must be in participants list
-      allow create: if isAuthenticated() &&
-        request.resource.data.ownerId == request.auth.uid &&
-        request.auth.uid in request.resource.data.participants;
+      // Owner can create trip with strict schema, type, and ownership validation
+      allow create: if isAuthenticated() && isValidTripCreate(request.resource.data);
 
-      // Owner or confirmed participants can update itinerary and details
-      allow update: if (isOwner(resource.data.ownerId) || isParticipant(resource.data.participants)) &&
-        request.resource.data.ownerId == resource.data.ownerId; // Cannot transfer ownership directly
+      // Owner can update permitted trip fields and manage participants, but cannot transfer ownership,
+      // remove themselves, or inject restricted/arbitrary fields
+      // Non-owner participants can only update collaborative trip details/itinerary
+      allow update: if (
+        isOwner(resource.data.ownerId) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'title',
+          'description',
+          'destination',
+          'startDate',
+          'endDate',
+          'visibility',
+          'participants',
+          'itinerary',
+          'updatedAt'
+        ]) &&
+        request.resource.data.visibility in ['private', 'shared', 'public'] &&
+        request.resource.data.participants is list &&
+        resource.data.ownerId in request.resource.data.participants
+      ) || (
+        isParticipant(resource.data.participants) &&
+        !isOwner(resource.data.ownerId) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'itinerary',
+          'title',
+          'description',
+          'destination',
+          'startDate',
+          'endDate',
+          'updatedAt'
+        ])
+      );
 
       // Only owner or Main Admin can delete
       allow delete: if isOwner(resource.data.ownerId) || isMainAdmin();
@@ -134,8 +228,9 @@ service cloud.firestore {
     // Group Expenses Collection
     // -------------------------------------------------------------
     match /group_expenses/{expenseId} {
-      // Readable by participants of the associated trip
-      allow read: if isAuthenticated();
+      // Readable only by owner/participants of the associated trip, or Main Admin
+      allow read: if isMainAdmin() ||
+        ('tripId' in resource.data && isTripParticipant(resource.data.tripId));
       // Creation and updates are strictly mediated by createGroupExpense Cloud Function
       allow write: if false;
     }
