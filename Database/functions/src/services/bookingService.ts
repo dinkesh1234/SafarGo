@@ -44,22 +44,26 @@ export async function createBookingTransaction(params: CreateBookingParams): Pro
     }
 
     // Determine trusted server-side price (never rely on client-provided price)
-    let unitPrice = 100; // Baseline fallback
-    if (params.type === "package") {
-      const packageDoc = await transaction.get(
-        db.collection(COLLECTIONS.TRAVEL_PACKAGES).doc(params.targetId)
-      );
-      if (packageDoc.exists) {
-        unitPrice = packageDoc.data()?.pricePerPerson || 100;
-      }
-    } else if (params.type === "hotel" || params.type === "flight" || params.type === "train") {
-      const destDoc = await transaction.get(
-        db.collection(COLLECTIONS.DESTINATIONS).doc(params.targetId)
-      );
-      if (destDoc.exists) {
-        unitPrice = destDoc.data()?.basePrice || 150;
-      }
+    const isPackage = params.type === "package";
+    if (!isPackage && params.type !== "hotel" && params.type !== "flight" && params.type !== "train") {
+      throw new AppError("failed-precondition", "Unsupported booking type.");
     }
+
+    const collectionName = isPackage ? COLLECTIONS.TRAVEL_PACKAGES : COLLECTIONS.DESTINATIONS;
+    const priceField = isPackage ? "pricePerPerson" : "basePrice";
+    const entityLabel = isPackage ? "Travel package" : "Destination";
+
+    const targetDoc = await transaction.get(db.collection(collectionName).doc(params.targetId));
+    if (!targetDoc.exists) {
+      throw new AppError("not-found", `${entityLabel} not found.`);
+    }
+
+    const rawPrice = targetDoc.data()?.[priceField];
+    if (typeof rawPrice !== "number" || !Number.isFinite(rawPrice) || rawPrice <= 0) {
+      throw new AppError("failed-precondition", `${entityLabel} does not have a valid positive price.`);
+    }
+
+    const unitPrice = rawPrice;
 
     const totalAmount = unitPrice * params.passengers.length;
     const now = Date.now();
