@@ -1,6 +1,6 @@
 {
   "projects": {
-    "default": "safargo-dev",
+    "default": "safargo-e3610",
     "development": "safargo-dev",
     "staging": "safargo-staging",
     "production": "safargo-prod"
