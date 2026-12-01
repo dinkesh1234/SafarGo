@@ -12,7 +12,12 @@
           "package_name": "com.example.travelgenie"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "1098830441365-in29thp7q3h475u6cq63bh4l71j7vjd9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyBLBm3c9d5IZs0P_NrjNAvlfIGv_QQ3E48"
@@ -20,7 +25,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1098830441365-in29thp7q3h475u6cq63bh4l71j7vjd9.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
