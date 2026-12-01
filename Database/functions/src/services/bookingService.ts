@@ -1,6 +1,6 @@
 import { db } from "../config/firebase";
 import { COLLECTIONS, BOOKING_STATUS, PAYMENT_STATUS } from "../constants";
-import { Booking } from "../types";
+import { Booking, NotificationItem } from "../types";
 import { AppError } from "../utils/errors";
 import { logger } from "../utils/logger";
 import { recordAuditLog } from "../middleware/audit";
@@ -58,10 +58,17 @@ export async function createBookingTransaction(params: CreateBookingParams): Pro
       throw new AppError("not-found", `${entityLabel} not found.`);
     }
 
-    const rawPrice = targetDoc.data()?.[priceField];
+    const targetData = targetDoc.data();
+    const rawPrice = targetData?.[priceField];
     if (typeof rawPrice !== "number" || !Number.isFinite(rawPrice) || rawPrice <= 0) {
       throw new AppError("failed-precondition", `${entityLabel} does not have a valid positive price.`);
     }
+
+    const rawAgencyId = isPackage ? targetData?.agencyId : undefined;
+    const agencyId =
+      typeof rawAgencyId === "string" && rawAgencyId.trim().length > 0
+        ? rawAgencyId.trim()
+        : undefined;
 
     const unitPrice = rawPrice;
 
@@ -75,6 +82,7 @@ export async function createBookingTransaction(params: CreateBookingParams): Pro
       type: params.type,
       targetId: params.targetId,
       title: params.title,
+      ...(agencyId !== undefined ? { agencyId } : {}),
       totalAmount,
       currency: params.currency || "USD",
       bookingStatus: BOOKING_STATUS.PENDING,
@@ -93,6 +101,20 @@ export async function createBookingTransaction(params: CreateBookingParams): Pro
 
     // Store booking
     transaction.set(bookingRef, booking);
+
+    // Store initial pending booking notification atomically
+    const notifRef = db.collection(COLLECTIONS.NOTIFICATIONS).doc();
+    const notification: NotificationItem = {
+      id: notifRef.id,
+      recipientUid: params.userId,
+      title: "Booking request received",
+      body: `Your booking request for ${params.title} was received. It is pending and NOT confirmed or paid yet.`,
+      category: "booking",
+      relatedBookingId: bookingRef.id,
+      read: false,
+      createdAt: now,
+    };
+    transaction.set(notifRef, notification);
 
     return booking;
   });
@@ -115,38 +137,77 @@ export async function verifyAndConfirmProviderBooking(params: {
   callerAgencyId?: string;
 }): Promise<void> {
   const bookingRef = db.collection(COLLECTIONS.BOOKINGS).doc(params.bookingId);
-  const bookingDoc = await bookingRef.get();
 
-  if (!bookingDoc.exists) {
-    throw new AppError("not-found", "Booking not found.");
-  }
+  await db.runTransaction(async (transaction) => {
+    const bookingDoc = await transaction.get(bookingRef);
 
-  const currentBooking = bookingDoc.data() as Booking;
-
-  // Enforce franchise boundary: franchise admin can only modify bookings for their own agency
-  if (params.callerRole === "franchise_admin") {
-    if (!params.callerAgencyId || currentBooking.agencyId !== params.callerAgencyId) {
-      throw new AppError("permission-denied", "Franchise admin can only update bookings for their assigned agency.");
+    if (!bookingDoc.exists) {
+      throw new AppError("not-found", "Booking not found.");
     }
-  }
 
-  // Prevent invalid status transitions
-  if (currentBooking.bookingStatus === BOOKING_STATUS.CANCELLED) {
-    throw new AppError("failed-precondition", "Cannot confirm a cancelled booking.");
-  }
+    const currentBooking = bookingDoc.data() as Booking;
 
-  const updatePayload: Partial<Booking> = {
-    bookingStatus: params.status,
-    providerReference: params.providerReference,
-    providerConfirmedAt: Date.now(),
-    updatedAt: Date.now(),
-  };
+    // Enforce franchise boundary: franchise admin can only modify bookings for their own agency
+    if (params.callerRole === "franchise_admin") {
+      if (!params.callerAgencyId || currentBooking.agencyId !== params.callerAgencyId) {
+        throw new AppError("permission-denied", "Franchise admin can only update bookings for their assigned agency.");
+      }
+    }
 
-  if (params.status === BOOKING_STATUS.CONFIRMED) {
-    updatePayload.paymentStatus = PAYMENT_STATUS.PAID;
-  }
+    // Prevent invalid status transitions
+    if (currentBooking.bookingStatus === BOOKING_STATUS.CANCELLED) {
+      throw new AppError("failed-precondition", "Cannot confirm a cancelled booking.");
+    }
 
-  await bookingRef.update(updatePayload);
+    const now = Date.now();
+    const updatePayload: Partial<Booking> = {
+      bookingStatus: params.status,
+      providerReference: params.providerReference,
+      providerConfirmedAt: now,
+      updatedAt: now,
+    };
+
+    if (params.status === BOOKING_STATUS.CONFIRMED) {
+      updatePayload.paymentStatus = PAYMENT_STATUS.PAID;
+    }
+
+    transaction.update(bookingRef, updatePayload);
+
+    if (params.status !== currentBooking.bookingStatus) {
+      const statusCopy: Partial<
+        Record<(typeof BOOKING_STATUS)[keyof typeof BOOKING_STATUS], { title: string; body: string }>
+      > = {
+        [BOOKING_STATUS.CONFIRMED]: {
+          title: "Booking confirmed",
+          body: `Your booking for ${currentBooking.title} was confirmed by the provider.`,
+        },
+        [BOOKING_STATUS.FAILED]: {
+          title: "Booking could not be completed",
+          body: `Your booking for ${currentBooking.title} could not be completed by the provider.`,
+        },
+        [BOOKING_STATUS.CANCELLED]: {
+          title: "Booking cancelled",
+          body: `Your booking for ${currentBooking.title} was cancelled.`,
+        },
+      };
+
+      const template = statusCopy[params.status];
+      if (template) {
+        const notifRef = db.collection(COLLECTIONS.NOTIFICATIONS).doc();
+        const notification: NotificationItem = {
+          id: notifRef.id,
+          recipientUid: currentBooking.userId,
+          title: template.title,
+          body: template.body,
+          category: "booking",
+          relatedBookingId: currentBooking.id || params.bookingId,
+          read: false,
+          createdAt: now,
+        };
+        transaction.set(notifRef, notification);
+      }
+    }
+  });
 
   await recordAuditLog({
     action: "PROVIDER_BOOKING_UPDATE",
