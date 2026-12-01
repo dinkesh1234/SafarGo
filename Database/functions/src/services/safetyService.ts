@@ -4,13 +4,20 @@ import { SafetyCheckin, LiveLocationShare, UserProfile, NotificationItem } from 
 import { AppError } from "../utils/errors";
 import { logger } from "../utils/logger";
 
+export interface TriggerSafetySosResult {
+  alertId: string;
+  emergencyContactsOnFile: number;
+  contactsNotified: 0;
+  contactsDelivery: "not_configured";
+}
+
 export async function triggerSafetySos(params: {
   callerUid: string;
   tripId?: string;
   message?: string;
   latitude?: number;
   longitude?: number;
-}): Promise<{ alertId: string; emergencyContactsNotified: number }> {
+}): Promise<TriggerSafetySosResult> {
   const checkinRef = db.collection(COLLECTIONS.SAFETY_CHECKINS).doc();
   const now = Date.now();
 
@@ -26,7 +33,7 @@ export async function triggerSafetySos(params: {
 
   await checkinRef.set(checkin);
 
-  // Fetch caller's emergency contacts
+  // Fetch caller's emergency contacts count for honest reporting
   const userDoc = await db.collection(COLLECTIONS.USERS).doc(params.callerUid).get();
   let contactCount = 0;
 
@@ -34,22 +41,20 @@ export async function triggerSafetySos(params: {
     const profile = userDoc.data() as UserProfile;
     const contacts = profile.emergencyContacts || [];
     contactCount = contacts.length;
-
-    // Dispatch in-app notifications
-    for (const contact of contacts) {
-      const notifRef = db.collection(COLLECTIONS.NOTIFICATIONS).doc();
-      const notification: NotificationItem = {
-        id: notifRef.id,
-        recipientUid: params.callerUid,
-        title: "SOS Alert Dispatched",
-        body: `Emergency alert logged for contact ${contact.name} (${contact.relationship}).`,
-        category: "safety",
-        read: false,
-        createdAt: now,
-      };
-      await notifRef.set(notification);
-    }
   }
+
+  // Create a single honest in-app notification for the caller
+  const notifRef = db.collection(COLLECTIONS.NOTIFICATIONS).doc();
+  const notification: NotificationItem = {
+    id: notifRef.id,
+    recipientUid: params.callerUid,
+    title: "SOS Recorded",
+    body: "SOS recorded. Your emergency contacts were NOT notified automatically. Please call local emergency services or contact them directly.",
+    category: "safety",
+    read: false,
+    createdAt: now,
+  };
+  await notifRef.set(notification);
 
   // Mask precise coordinates in application logs
   logger.info("Emergency SOS triggered", {
@@ -61,7 +66,9 @@ export async function triggerSafetySos(params: {
 
   return {
     alertId: checkin.id,
-    emergencyContactsNotified: contactCount,
+    emergencyContactsOnFile: contactCount,
+    contactsNotified: 0,
+    contactsDelivery: "not_configured",
   };
 }
 

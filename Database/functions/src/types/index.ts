@@ -169,6 +169,7 @@ export interface NotificationItem {
   title: string;
   body: string;
   category: "booking" | "trip" | "safety" | "system";
+  relatedBookingId?: string;
   actionUrl?: string;
   read: boolean;
   createdAt: number;

@@ -4,6 +4,13 @@ import { AppError } from "../src/utils/errors";
 
 const mockStore = new Map<string, Record<string, unknown>>();
 const mockTransactionSet = vi.fn();
+const mockTransactionUpdate = vi.fn();
+let mockUpdateError: Error | null = null;
+const mockRecordAuditLog = vi.fn();
+
+vi.mock("../src/middleware/audit", () => ({
+  recordAuditLog: (...args: unknown[]) => mockRecordAuditLog(...args),
+}));
 
 vi.mock("../src/config/firebase", () => {
   const makeDocRef = (collectionName: string, docId: string) => ({
@@ -20,8 +27,12 @@ vi.mock("../src/config/firebase", () => {
         updateFunction: (tx: {
           get: (ref: { path: string }) => Promise<{ exists: boolean; data: () => Record<string, unknown> | undefined }>;
           set: (ref: { path: string }, data: unknown) => void;
+          update: (ref: { path: string }, data: unknown) => void;
         }) => Promise<unknown>
       ) => {
+        const stagedSets: Array<{ path: string; data: unknown }> = [];
+        const stagedUpdates: Array<{ path: string; data: unknown }> = [];
+
         const tx = {
           get: async (ref: { path: string }) => {
             const docData = mockStore.get(ref.path);
@@ -31,16 +42,30 @@ vi.mock("../src/config/firebase", () => {
             };
           },
           set: (ref: { path: string }, data: unknown) => {
-            mockTransactionSet(ref.path, data);
+            stagedSets.push({ path: ref.path, data });
+          },
+          update: (ref: { path: string }, data: unknown) => {
+            if (mockUpdateError) {
+              throw mockUpdateError;
+            }
+            stagedUpdates.push({ path: ref.path, data });
           },
         };
-        return updateFunction(tx);
+
+        const result = await updateFunction(tx);
+        for (const item of stagedSets) {
+          mockTransactionSet(item.path, item.data);
+        }
+        for (const item of stagedUpdates) {
+          mockTransactionUpdate(item.path, item.data);
+        }
+        return result;
       },
     },
   };
 });
 
-import { createBookingTransaction } from "../src/services/bookingService";
+import { createBookingTransaction, verifyAndConfirmProviderBooking } from "../src/services/bookingService";
 
 const baseParams = {
   userId: "user_1",
@@ -57,6 +82,9 @@ describe("Booking Business Rules & Franchise Isolation Unit Tests", () => {
   beforeEach(() => {
     mockStore.clear();
     mockTransactionSet.mockReset();
+    mockTransactionUpdate.mockReset();
+    mockRecordAuditLog.mockReset();
+    mockUpdateError = null;
   });
 
   it("enforces that franchise admin cannot confirm bookings belonging to another agency", () => {
@@ -202,6 +230,217 @@ describe("Booking Business Rules & Franchise Isolation Unit Tests", () => {
     });
 
     expect(booking.totalAmount).toBe(500);
-    expect(mockTransactionSet).toHaveBeenCalledTimes(2);
+    // Idempotency key + booking + pending booking notification
+    expect(mockTransactionSet).toHaveBeenCalledTimes(3);
+  });
+
+  it("sets booking.agencyId from package document when present", async () => {
+    mockStore.set(`${COLLECTIONS.TRAVEL_PACKAGES}/pkg_with_agency`, {
+      pricePerPerson: 300,
+      agencyId: "agency_delhi",
+    });
+
+    const booking = await createBookingTransaction({
+      ...baseParams,
+      type: "package",
+      targetId: "pkg_with_agency",
+    });
+
+    expect(booking.agencyId).toBe("agency_delhi");
+  });
+
+  it("leaves booking.agencyId undefined when package has no agencyId or for non-package bookings", async () => {
+    mockStore.set(`${COLLECTIONS.TRAVEL_PACKAGES}/pkg_no_agency`, {
+      pricePerPerson: 300,
+    });
+    mockStore.set(`${COLLECTIONS.DESTINATIONS}/dest_hotel`, {
+      basePrice: 120,
+      agencyId: "agency_should_not_apply",
+    });
+
+    const pkgBooking = await createBookingTransaction({
+      ...baseParams,
+      type: "package",
+      targetId: "pkg_no_agency",
+    });
+    const hotelBooking = await createBookingTransaction({
+      ...baseParams,
+      idempotencyKey: "idem_hotel",
+      type: "hotel",
+      targetId: "dest_hotel",
+    });
+
+    expect(pkgBooking.agencyId).toBeUndefined();
+    expect(hotelBooking.agencyId).toBeUndefined();
+  });
+
+  it("ignores any client-supplied agencyId on createBookingTransaction", async () => {
+    mockStore.set(`${COLLECTIONS.TRAVEL_PACKAGES}/pkg_real_agency`, {
+      pricePerPerson: 300,
+      agencyId: "agency_real",
+    });
+    mockStore.set(`${COLLECTIONS.TRAVEL_PACKAGES}/pkg_without_agency`, {
+      pricePerPerson: 200,
+    });
+
+    const spoofedWithPackageAgency = await createBookingTransaction({
+      ...baseParams,
+      type: "package",
+      targetId: "pkg_real_agency",
+      agencyId: "agency_spoofed",
+    } as Parameters<typeof createBookingTransaction>[0]);
+
+    const spoofedWithoutPackageAgency = await createBookingTransaction({
+      ...baseParams,
+      idempotencyKey: "idem_spoof_2",
+      type: "package",
+      targetId: "pkg_without_agency",
+      agencyId: "agency_spoofed",
+    } as Parameters<typeof createBookingTransaction>[0]);
+
+    expect(spoofedWithPackageAgency.agencyId).toBe("agency_real");
+    expect(spoofedWithoutPackageAgency.agencyId).toBeUndefined();
+  });
+
+  it("saves exactly one pending-wording notification when creating a booking", async () => {
+    mockStore.set(`${COLLECTIONS.TRAVEL_PACKAGES}/pkg_notif`, { pricePerPerson: 200 });
+
+    const booking = await createBookingTransaction({
+      ...baseParams,
+      type: "package",
+      targetId: "pkg_notif",
+    });
+
+    const notifCalls = mockTransactionSet.mock.calls.filter(([path]) =>
+      String(path).startsWith(`${COLLECTIONS.NOTIFICATIONS}/`)
+    );
+    expect(notifCalls).toHaveLength(1);
+    expect(notifCalls[0][1]).toMatchObject({
+      recipientUid: baseParams.userId,
+      category: "booking",
+      read: false,
+      relatedBookingId: booking.id,
+      title: "Booking request received",
+      body: "Your booking request for Test Booking was received. It is pending and NOT confirmed or paid yet.",
+    });
+    expect(notifCalls[0][1].actionUrl).toBeUndefined();
+  });
+
+  it("saves no notification on duplicate idempotency key", async () => {
+    const existingBooking = {
+      id: "existing_booking_1",
+      userId: baseParams.userId,
+      idempotencyKey: baseParams.idempotencyKey,
+      type: "package",
+      targetId: "pkg_1",
+      title: baseParams.title,
+      totalAmount: 400,
+      currency: "USD",
+      bookingStatus: BOOKING_STATUS.PENDING,
+      paymentStatus: "unpaid",
+      passengerDetails: baseParams.passengers,
+      createdAt: 1000,
+      updatedAt: 1000,
+    };
+    mockStore.set(`${COLLECTIONS.IDEMPOTENCY_KEYS}/${baseParams.idempotencyKey}`, {
+      bookingId: "existing_booking_1",
+      userId: baseParams.userId,
+    });
+    mockStore.set(`${COLLECTIONS.BOOKINGS}/existing_booking_1`, existingBooking);
+
+    const result = await createBookingTransaction({
+      ...baseParams,
+      type: "package",
+      targetId: "pkg_1",
+    });
+
+    expect(result.id).toBe("existing_booking_1");
+    expect(mockTransactionSet).not.toHaveBeenCalled();
+  });
+
+  it("saves one notification with the right title for confirmed, failed, and cancelled status transitions", async () => {
+    const cases = [
+      { status: BOOKING_STATUS.CONFIRMED, expectedTitle: "Booking confirmed", expectedBodyPart: "confirmed by the provider" },
+      { status: BOOKING_STATUS.FAILED, expectedTitle: "Booking could not be completed", expectedBodyPart: "could not be completed" },
+      { status: BOOKING_STATUS.CANCELLED, expectedTitle: "Booking cancelled", expectedBodyPart: "cancelled" },
+    ] as const;
+
+    for (const testCase of cases) {
+      mockTransactionSet.mockReset();
+      mockTransactionUpdate.mockReset();
+      mockStore.set(`${COLLECTIONS.BOOKINGS}/book_${testCase.status}`, {
+        id: `book_${testCase.status}`,
+        userId: "cust_1",
+        title: "Kyoto Package",
+        bookingStatus: BOOKING_STATUS.PENDING,
+      });
+
+      await verifyAndConfirmProviderBooking({
+        bookingId: `book_${testCase.status}`,
+        providerReference: "prov_ref_1",
+        status: testCase.status,
+        callerUid: "admin_1",
+        callerRole: ROLES.MAIN_ADMIN,
+      });
+
+      expect(mockTransactionUpdate).toHaveBeenCalledTimes(1);
+      const notifCalls = mockTransactionSet.mock.calls.filter(([path]) =>
+        String(path).startsWith(`${COLLECTIONS.NOTIFICATIONS}/`)
+      );
+      expect(notifCalls).toHaveLength(1);
+      expect(notifCalls[0][1]).toMatchObject({
+        recipientUid: "cust_1",
+        category: "booking",
+        read: false,
+        relatedBookingId: `book_${testCase.status}`,
+        title: testCase.expectedTitle,
+      });
+      expect(String(notifCalls[0][1].body)).toContain(testCase.expectedBodyPart);
+      expect(notifCalls[0][1].actionUrl).toBeUndefined();
+    }
+  });
+
+  it("saves no notification when new status equals current status", async () => {
+    mockStore.set(`${COLLECTIONS.BOOKINGS}/book_same`, {
+      id: "book_same",
+      userId: "cust_1",
+      title: "Kyoto Package",
+      bookingStatus: BOOKING_STATUS.CONFIRMED,
+    });
+
+    await verifyAndConfirmProviderBooking({
+      bookingId: "book_same",
+      providerReference: "prov_ref_2",
+      status: BOOKING_STATUS.CONFIRMED,
+      callerUid: "admin_1",
+      callerRole: ROLES.MAIN_ADMIN,
+    });
+
+    expect(mockTransactionUpdate).toHaveBeenCalledTimes(1);
+    expect(mockTransactionSet).not.toHaveBeenCalled();
+  });
+
+  it("saves no notification when booking update fails", async () => {
+    mockStore.set(`${COLLECTIONS.BOOKINGS}/book_fail_update`, {
+      id: "book_fail_update",
+      userId: "cust_1",
+      title: "Kyoto Package",
+      bookingStatus: BOOKING_STATUS.PENDING,
+    });
+    mockUpdateError = new Error("Simulated Firestore write failure");
+
+    await expect(
+      verifyAndConfirmProviderBooking({
+        bookingId: "book_fail_update",
+        providerReference: "prov_ref_3",
+        status: BOOKING_STATUS.CONFIRMED,
+        callerUid: "admin_1",
+        callerRole: ROLES.MAIN_ADMIN,
+      })
+    ).rejects.toThrow("Simulated Firestore write failure");
+
+    expect(mockTransactionUpdate).not.toHaveBeenCalled();
+    expect(mockTransactionSet).not.toHaveBeenCalled();
+    expect(mockRecordAuditLog).not.toHaveBeenCalled();
   });
 });
