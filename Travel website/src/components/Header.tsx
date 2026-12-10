@@ -35,7 +35,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, onOpenA
           </div>
           <div>
             <span className="text-2xl font-extrabold tracking-tight text-slate-900 font-['Outfit'] block leading-none">
-              TravelGenie
+              SafarGo
             </span>
             <span className="text-[11px] font-semibold text-blue-600 tracking-wide uppercase font-['Plus_Jakarta_Sans'] block mt-1">
               Your Journey. Reimagined.

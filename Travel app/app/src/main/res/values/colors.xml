@@ -1,25 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg_main">#F3F6F9</color>
+    <!-- SafarGo Brand Palette -->
+    <color name="midnight_navy">#101D35</color>
+    <color name="deep_ocean">#153B56</color>
+    <color name="ocean_blue">#176B87</color>
+    <color name="aqua">#48B8C8</color>
+    <color name="soft_cyan">#80DCE7</color>
+    <color name="violet">#8B7CF6</color>
+
+    <!-- Light Theme Surfaces -->
+    <color name="bg_main">#F3F7FA</color>
     <color name="bg_secondary">#E7EDF3</color>
     <color name="surface">#FFFFFF</color>
-    <color name="text_primary">#0F172A</color>
-    <color name="text_secondary">#475569</color>
+    <color name="surface_elevated">#FFFFFF</color>
+
+    <!-- Text -->
+    <color name="text_primary">#101D35</color>
+    <color name="text_secondary">#66758A</color>
     <color name="text_muted">#94A3B8</color>
-    
-    <color name="primary_action">#2563EB</color>
-    <color name="primary_action_pressed">#1D4ED8</color>
-    <color name="light_accent">#38BDF8</color>
-    <color name="cyan_accent">#22D3EE</color>
-    <color name="teal_accent">#0D9488</color>
-    <color name="violet_accent">#8B5CF6</color>
-    <color name="warm_highlight">#F59E0B</color>
+
+    <!-- Semantic & Interactive -->
+    <color name="primary_action">#176B87</color>
+    <color name="primary_action_pressed">#153B56</color>
+    <color name="accent_aqua">#48B8C8</color>
+    <color name="violet_accent">#8B7CF6</color>
+    <color name="success_green">#10B981</color>
+    <color name="warning_amber">#F59E0B</color>
+    <color name="danger_red">#EF4444</color>
+
+    <!-- Liquid Glass Surfaces (Light) -->
+    <color name="glass_surface">#D9FFFFFF</color>
+    <color name="glass_surface_strong">#F0FFFFFF</color>
+    <color name="glass_surface_subtle">#99FFFFFF</color>
+    <color name="glass_border">#B3FFFFFF</color>
+    <color name="glass_nav_bg">#E6FFFFFF</color>
+    <color name="card_stroke">#DCE6F0</color>
+    <color name="chip_unselected_bg">#E7EDF3</color>
 
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    
-    <color name="glass_white_80">#CCFFFFFF</color>
-    <color name="glass_white_50">#80FFFFFF</color>
-    <color name="glass_border">#99FFFFFF</color>
-    <color name="card_stroke">#E2E8F0</color>
+
+    <!-- Legacy aliases kept for compatibility -->
+    <color name="glass_white_80">@color/glass_surface</color>
+    <color name="glass_white_50">@color/glass_surface_subtle</color>
+    <color name="light_accent">@color/soft_cyan</color>
+    <color name="cyan_accent">@color/aqua</color>
+    <color name="teal_accent">@color/ocean_blue</color>
+    <color name="warm_highlight">@color/warning_amber</color>
 </resources>

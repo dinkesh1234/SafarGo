@@ -13,7 +13,7 @@ export const App: React.FC = () => {
       <header className="mb-4 text-center z-20 flex flex-col items-center">
         <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-md px-3 py-1 rounded-full border border-white/15 text-white text-xs mb-2">
           <span className="w-2 h-2 rounded-full bg-[#0D9488] animate-pulse"></span>
-          <span className="font-bold tracking-wide">TRAVELGENIE MOBILE APP</span>
+          <span className="font-bold tracking-wide">SAFARGO</span>
           <span className="text-gray-400">|</span>
           <span className="text-xs text-gray-300">iPhone Home Screen</span>
         </div>
@@ -87,7 +87,7 @@ export const App: React.FC = () => {
 
       {/* Footer Info */}
       <footer className="mt-4 text-center text-xs text-slate-400">
-        <p>TravelGenie Visual Identity & Global Animation System • #F3F6F9, #2563EB, #0F172A</p>
+        <p>SafarGo Visual Identity & Global Animation System • #F3F6F9, #2563EB, #0F172A</p>
       </footer>
     </div>
   );

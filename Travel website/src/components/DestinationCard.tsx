@@ -8,8 +8,8 @@ export interface DestinationItem {
   title: string;
   location: string;
   price: string;
-  rating: number;
-  tag: string;
+  rating?: number;
+  tag?: string;
   imageUrl?: string;
   description?: string;
 }
@@ -55,9 +55,13 @@ export const DestinationCard: React.FC<DestinationCardProps> = ({
 
         {/* Top Badges Overlay */}
         <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
-          <span className="px-3 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase bg-slate-900/80 text-white backdrop-blur-md shadow-sm">
-            {destination.tag}
-          </span>
+          {destination.tag ? (
+            <span className="px-3 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase bg-slate-900/80 text-white backdrop-blur-md shadow-sm">
+              {destination.tag}
+            </span>
+          ) : (
+            <span />
+          )}
 
           {onSave && (
             <button
@@ -82,10 +86,12 @@ export const DestinationCard: React.FC<DestinationCardProps> = ({
 
         {/* Title & Rating overlay on Image */}
         <div className="absolute bottom-3 left-4 right-4 text-white z-10">
-          <div className="flex items-center gap-1 text-amber-300 text-xs font-bold mb-1">
-            <Star className="w-3.5 h-3.5 fill-amber-300" />
-            <span>{destination.rating.toFixed(1)}</span>
-          </div>
+          {typeof destination.rating === 'number' && (
+            <div className="flex items-center gap-1 text-amber-300 text-xs font-bold mb-1">
+              <Star className="w-3.5 h-3.5 fill-amber-300" />
+              <span>{destination.rating.toFixed(1)}</span>
+            </div>
+          )}
           <h3 className="text-lg font-extrabold tracking-tight font-['Outfit'] text-white drop-shadow-sm leading-snug">
             {destination.title}
           </h3>

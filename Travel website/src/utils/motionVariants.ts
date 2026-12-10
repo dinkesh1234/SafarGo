@@ -1,11 +1,11 @@
-import { Variants } from 'motion/react';
+import { Transition, Variants } from 'motion/react';
 
 // Motion Timing Tokens
-export const TRANSITION_FAST = { duration: 0.18, ease: [0.25, 0.1, 0.25, 1] };
-export const TRANSITION_MEDIUM = { duration: 0.3, ease: [0.25, 0.1, 0.25, 1] };
-export const TRANSITION_SLOW = { duration: 0.5, ease: [0.25, 0.1, 0.25, 1] };
-export const SPRING_TACTILE = { type: 'spring', stiffness: 400, damping: 25 };
-export const SPRING_BOUNCE = { type: 'spring', stiffness: 300, damping: 18 };
+export const TRANSITION_FAST: Transition = { duration: 0.18, ease: [0.25, 0.1, 0.25, 1] };
+export const TRANSITION_MEDIUM: Transition = { duration: 0.3, ease: [0.25, 0.1, 0.25, 1] };
+export const TRANSITION_SLOW: Transition = { duration: 0.5, ease: [0.25, 0.1, 0.25, 1] };
+export const SPRING_TACTILE: Transition = { type: 'spring', stiffness: 400, damping: 25 };
+export const SPRING_BOUNCE: Transition = { type: 'spring', stiffness: 300, damping: 18 };
 
 // Reusable Motion Variants
 export const fadeInUp: Variants = {
