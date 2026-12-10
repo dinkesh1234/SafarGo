@@ -510,4 +510,243 @@ describe("Live Firestore Emulator Security Rules Evaluation", () => {
     await assertSucceeds(aliceDb.collection("trips").doc("trip_1").delete());
     await assertSucceeds(adminDb.collection("trips").doc("trip_new").delete());
   });
+
+  it("enforces agency isolation for travel_packages create, update, and delete", async () => {
+    await testEnv!.withSecurityRulesDisabled(async (context) => {
+      const adminDb = context.firestore();
+
+      await adminDb.collection("travel_packages").doc("pkg_agency_a").set({
+        id: "pkg_agency_a",
+        agencyId: "agency_a",
+        title: "Agency A Package",
+        pricePerPerson: 250,
+        isPublished: true,
+      });
+
+      await adminDb.collection("travel_packages").doc("pkg_agency_b").set({
+        id: "pkg_agency_b",
+        agencyId: "agency_b",
+        title: "Agency B Package",
+        pricePerPerson: 300,
+        isPublished: true,
+      });
+
+      await adminDb.collection("travel_packages").doc("pkg_global").set({
+        id: "pkg_global",
+        title: "Global Package",
+        pricePerPerson: 400,
+        isPublished: true,
+      });
+    });
+
+    const unauthedDb = testEnv!.unauthenticatedContext().firestore();
+    const customerDb = testEnv!.authenticatedContext("cust_1", { role: "customer" }).firestore();
+    const agencyADb = testEnv!.authenticatedContext("fa_a", {
+      role: "franchise_admin",
+      agencyId: "agency_a",
+    }).firestore();
+    const adminDb = testEnv!.authenticatedContext("admin_1", { role: "main_admin" }).firestore();
+
+    // Unauthenticated and customer writes denied
+    await assertFails(
+      unauthedDb.collection("travel_packages").doc("pkg_unauth").set({
+        agencyId: "agency_a",
+        title: "Unauth",
+        pricePerPerson: 100,
+      })
+    );
+    await assertFails(
+      customerDb.collection("travel_packages").doc("pkg_cust").set({
+        agencyId: "agency_a",
+        title: "Customer",
+        pricePerPerson: 100,
+      })
+    );
+    await assertFails(customerDb.collection("travel_packages").doc("pkg_agency_a").delete());
+
+    // Franchise admin create: own agency allowed; other agency or missing agencyId denied
+    await assertSucceeds(
+      agencyADb.collection("travel_packages").doc("pkg_a_new").set({
+        id: "pkg_a_new",
+        agencyId: "agency_a",
+        title: "Agency A New",
+        pricePerPerson: 275,
+        isPublished: false,
+      })
+    );
+    await assertFails(
+      agencyADb.collection("travel_packages").doc("pkg_b_spoof").set({
+        id: "pkg_b_spoof",
+        agencyId: "agency_b",
+        title: "Spoofed Agency B",
+        pricePerPerson: 100,
+      })
+    );
+    await assertFails(
+      agencyADb.collection("travel_packages").doc("pkg_no_agency").set({
+        id: "pkg_no_agency",
+        title: "No Agency",
+        pricePerPerson: 100,
+      })
+    );
+
+    // Franchise admin update: own agency allowed if agencyId unchanged
+    await assertSucceeds(
+      agencyADb.collection("travel_packages").doc("pkg_agency_a").update({
+        pricePerPerson: 260,
+      })
+    );
+    // Franchise admin cannot change agencyId on own package
+    await assertFails(
+      agencyADb.collection("travel_packages").doc("pkg_agency_a").update({
+        agencyId: "agency_b",
+      })
+    );
+    // Franchise admin cannot update another agency's package or global package (even setting agencyId to own)
+    await assertFails(
+      agencyADb.collection("travel_packages").doc("pkg_agency_b").update({
+        agencyId: "agency_a",
+        pricePerPerson: 1,
+      })
+    );
+    await assertFails(
+      agencyADb.collection("travel_packages").doc("pkg_global").update({
+        agencyId: "agency_a",
+        pricePerPerson: 1,
+      })
+    );
+
+    // Franchise admin delete: own agency allowed; other agency and global denied
+    await assertFails(agencyADb.collection("travel_packages").doc("pkg_agency_b").delete());
+    await assertFails(agencyADb.collection("travel_packages").doc("pkg_global").delete());
+    await assertSucceeds(agencyADb.collection("travel_packages").doc("pkg_a_new").delete());
+
+    // Main admin can create, update, and delete across any agency or global package
+    await assertSucceeds(
+      adminDb.collection("travel_packages").doc("pkg_admin_created").set({
+        id: "pkg_admin_created",
+        agencyId: "agency_b",
+        title: "Admin Created",
+        pricePerPerson: 500,
+        isPublished: true,
+      })
+    );
+    await assertSucceeds(
+      adminDb.collection("travel_packages").doc("pkg_agency_b").update({
+        pricePerPerson: 310,
+      })
+    );
+    await assertSucceeds(adminDb.collection("travel_packages").doc("pkg_admin_created").delete());
+  });
+
+  it("restricts unpublished destinations to main_admin while allowing public reads of published destinations", async () => {
+    await testEnv!.withSecurityRulesDisabled(async (context) => {
+      const adminDb = context.firestore();
+
+      await adminDb.collection("destinations").doc("dest_published").set({
+        id: "dest_published",
+        name: "Kyoto",
+        country: "Japan",
+        basePrice: 120,
+        isPublished: true,
+      });
+
+      await adminDb.collection("destinations").doc("dest_draft").set({
+        id: "dest_draft",
+        name: "Secret Draft",
+        country: "Japan",
+        basePrice: 999,
+        isPublished: false,
+      });
+    });
+
+    const unauthedDb = testEnv!.unauthenticatedContext().firestore();
+    const customerDb = testEnv!.authenticatedContext("cust_1", { role: "customer" }).firestore();
+    const adminDb = testEnv!.authenticatedContext("admin_1", { role: "main_admin" }).firestore();
+
+    // Published destination readable by unauthenticated, customer, and admin
+    await assertSucceeds(unauthedDb.collection("destinations").doc("dest_published").get());
+    await assertSucceeds(customerDb.collection("destinations").doc("dest_published").get());
+    await assertSucceeds(
+      unauthedDb.collection("destinations").where("isPublished", "==", true).get()
+    );
+
+    // Unpublished destination and unbounded collection query denied for non-admins
+    await assertFails(unauthedDb.collection("destinations").doc("dest_draft").get());
+    await assertFails(customerDb.collection("destinations").doc("dest_draft").get());
+    await assertFails(unauthedDb.collection("destinations").get());
+
+    // Main admin can read unpublished destinations and full collection
+    await assertSucceeds(adminDb.collection("destinations").doc("dest_draft").get());
+    await assertSucceeds(adminDb.collection("destinations").get());
+
+    // Non-admin writes remain denied
+    await assertFails(
+      customerDb.collection("destinations").doc("dest_published").update({ basePrice: 1 })
+    );
+  });
+
+  it("enforces explicit allowlist, types, and limits on user profile self-updates", async () => {
+    const unauthedDb = testEnv!.unauthenticatedContext().firestore();
+    const aliceDb = testEnv!.authenticatedContext("alice_123", { role: "customer" }).firestore();
+    const bobDb = testEnv!.authenticatedContext("bob_456", { role: "customer" }).firestore();
+
+    // Allowed profile update succeeds
+    await assertSucceeds(
+      aliceDb.collection("users").doc("alice_123").update({
+        displayName: "Alice Traveler",
+        phoneNumber: "+14155552671",
+        preferences: {
+          currency: "USD",
+          language: "en",
+          theme: "dark",
+          notificationsEnabled: true,
+        },
+        emergencyContacts: [
+          { name: "Bob", relationship: "Brother", phoneNumber: "+14155552672" },
+        ],
+        updatedAt: 2000,
+      })
+    );
+
+    // Protected fields rejected
+    await assertFails(aliceDb.collection("users").doc("alice_123").update({ role: "main_admin" }));
+    await assertFails(aliceDb.collection("users").doc("alice_123").update({ agencyId: "agency_a" }));
+    await assertFails(aliceDb.collection("users").doc("alice_123").update({ disabled: true }));
+    await assertFails(aliceDb.collection("users").doc("alice_123").update({ createdAt: 9999 }));
+    await assertFails(aliceDb.collection("users").doc("alice_123").update({ uid: "spoof_uid" }));
+    await assertFails(aliceDb.collection("users").doc("alice_123").update({ email: "new@example.com" }));
+
+    // Arbitrary extra field rejected
+    await assertFails(aliceDb.collection("users").doc("alice_123").update({ isVip: true }));
+
+    // Invalid field types rejected
+    await assertFails(aliceDb.collection("users").doc("alice_123").update({ displayName: "A" }));
+    await assertFails(aliceDb.collection("users").doc("alice_123").update({ phoneNumber: "invalid" }));
+    await assertFails(aliceDb.collection("users").doc("alice_123").update({ preferences: "dark" }));
+    await assertFails(aliceDb.collection("users").doc("alice_123").update({ updatedAt: "2000" }));
+    await assertFails(aliceDb.collection("users").doc("alice_123").update({ emergencyContacts: "none" }));
+
+    // More than 5 emergency contacts rejected
+    await assertFails(
+      aliceDb.collection("users").doc("alice_123").update({
+        emergencyContacts: [
+          { name: "C1", relationship: "Friend", phoneNumber: "+14155550001" },
+          { name: "C2", relationship: "Friend", phoneNumber: "+14155550002" },
+          { name: "C3", relationship: "Friend", phoneNumber: "+14155550003" },
+          { name: "C4", relationship: "Friend", phoneNumber: "+14155550004" },
+          { name: "C5", relationship: "Friend", phoneNumber: "+14155550005" },
+          { name: "C6", relationship: "Friend", phoneNumber: "+14155550006" },
+        ],
+      })
+    );
+
+    // Unauthorized user and unauthenticated updates rejected
+    await assertFails(
+      bobDb.collection("users").doc("alice_123").update({ displayName: "Hacked" })
+    );
+    await assertFails(
+      unauthedDb.collection("users").doc("alice_123").update({ displayName: "Unauth" })
+    );
+  });
 });

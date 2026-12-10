@@ -1,3 +1,5 @@
 <resources>
-    <string name="app_name">TravelGenie</string>
+    <string name="app_name">SafarGo</string>
+    <string name="app_tagline">Your journey. Your way.</string>
+    <string name="prototype_badge">Phase 1 Prototype • Sample Data</string>
 </resources>

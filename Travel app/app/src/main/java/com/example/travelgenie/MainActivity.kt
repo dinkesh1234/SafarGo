@@ -1,177 +1,239 @@
 package com.example.travelgenie
 
+import android.graphics.Typeface
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.view.View
-import android.widget.Button
-import android.widget.EditText
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.travelgenie.ui.viewmodel.MainViewModel
+import androidx.fragment.app.Fragment
+import com.example.travelgenie.data.model.AppThemeMode
+import com.example.travelgenie.ui.assistant.AiAssistantFragment
+import com.example.travelgenie.ui.auth.AuthFlowFragment
+import com.example.travelgenie.ui.bookings.BookingsFragment
+import com.example.travelgenie.ui.budget.BudgetFragment
+import com.example.travelgenie.ui.explore.DestinationDetailFragment
+import com.example.travelgenie.ui.explore.ExploreFragment
+import com.example.travelgenie.ui.group.GroupTravelFragment
+import com.example.travelgenie.ui.home.HomeFragment
+import com.example.travelgenie.ui.maps.MapsFragment
+import com.example.travelgenie.ui.notifications.NotificationsFragment
+import com.example.travelgenie.ui.profile.ProfileFragment
+import com.example.travelgenie.ui.profile.SettingsFragment
+import com.example.travelgenie.ui.safety.SafetyFragment
+import com.example.travelgenie.ui.trips.TripDetailFragment
+import com.example.travelgenie.ui.trips.TripsFragment
+import com.example.travelgenie.ui.viewmodel.SafarGoViewModel
 import com.example.travelgenie.util.AnimationUtils
 
-class MainActivity : AppCompatActivity() {
+enum class SafarGoTab {
+    HOME,
+    EXPLORE,
+    TRIPS,
+    BOOKINGS,
+    PROFILE
+}
 
-    private val viewModel: MainViewModel by viewModels()
+interface SafarGoNavigator {
+    fun openTab(tab: SafarGoTab)
+    fun openDestinationDetail(destinationId: String)
+    fun openTripDetail(tripId: String)
+    fun openGroupTravel()
+    fun openBudget()
+    fun openAiAssistant()
+    fun openMaps()
+    fun openSafety()
+    fun openNotifications()
+    fun openSettings()
+    fun navigateBack()
+}
 
-    private lateinit var headerCard: View
-    private lateinit var cardDest1: View
-    private lateinit var cardDest2: View
-    private lateinit var cardAiGenerator: View
-    private lateinit var btnGenerateAi: Button
-    private lateinit var aiLoadingBox: LinearLayout
-    private lateinit var aiResultBox: LinearLayout
-    private lateinit var bottomNavCard: View
-    
-    private lateinit var navHome: TextView
-    private lateinit var navSearch: TextView
-    private lateinit var navPlan: TextView
-    private lateinit var navProfile: TextView
+class MainActivity : AppCompatActivity(), SafarGoNavigator {
 
-    private lateinit var chipAll: TextView
-    private lateinit var chipFlights: TextView
-    private lateinit var chipHotels: TextView
-    private lateinit var chipAiGuide: TextView
-    private lateinit var etSearch: EditText
-    private lateinit var btnSearchSubmit: Button
+    private val viewModel: SafarGoViewModel by viewModels()
+
+    private lateinit var bottomNavContainer: LinearLayout
+    private lateinit var navItems: List<Triple<SafarGoTab, LinearLayout, Pair<ImageView, TextView>>>
+    private var activeTab: SafarGoTab = SafarGoTab.HOME
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
-        bindViews()
-        setupEdgeToEdgePadding()
-        setupAnimationsAndInteractions()
-        observeViewModel()
+        bindNavViews()
+        setupEdgeToEdge()
+        observeAuthAndTheme()
+
+        if (savedInstanceState == null) {
+            supportFragmentManager.beginTransaction()
+                .replace(R.id.fragmentContainer, AuthFlowFragment())
+                .commit()
+        }
     }
 
-    private fun bindViews() {
-        headerCard = findViewById(R.id.headerCard)
-        cardDest1 = findViewById(R.id.cardDest1)
-        cardDest2 = findViewById(R.id.cardDest2)
-        cardAiGenerator = findViewById(R.id.cardAiGenerator)
-        btnGenerateAi = findViewById(R.id.btnGenerateAi)
-        aiLoadingBox = findViewById(R.id.aiLoadingBox)
-        aiResultBox = findViewById(R.id.aiResultBox)
-        bottomNavCard = findViewById(R.id.bottomNavCard)
+    private fun bindNavViews() {
+        bottomNavContainer = findViewById(R.id.bottomNavContainer)
+        navItems = listOf(
+            Triple(
+                SafarGoTab.HOME,
+                findViewById(R.id.navHome),
+                Pair(findViewById(R.id.ivNavHome), findViewById(R.id.tvNavHome))
+            ),
+            Triple(
+                SafarGoTab.EXPLORE,
+                findViewById(R.id.navExplore),
+                Pair(findViewById(R.id.ivNavExplore), findViewById(R.id.tvNavExplore))
+            ),
+            Triple(
+                SafarGoTab.TRIPS,
+                findViewById(R.id.navTrips),
+                Pair(findViewById(R.id.ivNavTrips), findViewById(R.id.tvNavTrips))
+            ),
+            Triple(
+                SafarGoTab.BOOKINGS,
+                findViewById(R.id.navBookings),
+                Pair(findViewById(R.id.ivNavBookings), findViewById(R.id.tvNavBookings))
+            ),
+            Triple(
+                SafarGoTab.PROFILE,
+                findViewById(R.id.navProfile),
+                Pair(findViewById(R.id.ivNavProfile), findViewById(R.id.tvNavProfile))
+            )
+        )
 
-        navHome = findViewById(R.id.navHome)
-        navSearch = findViewById(R.id.navSearch)
-        navPlan = findViewById(R.id.navPlan)
-        navProfile = findViewById(R.id.navProfile)
-
-        chipAll = findViewById(R.id.chipAll)
-        chipFlights = findViewById(R.id.chipFlights)
-        chipHotels = findViewById(R.id.chipHotels)
-        chipAiGuide = findViewById(R.id.chipAiGuide)
-        etSearch = findViewById(R.id.etSearch)
-        btnSearchSubmit = findViewById(R.id.btnSearchSubmit)
+        navItems.forEach { (tab, container, _) ->
+            AnimationUtils.applyTouchSpringEffect(container)
+            container.setOnClickListener { openTab(tab) }
+        }
     }
 
-    private fun setupEdgeToEdgePadding() {
-        val rootContainer = findViewById<View>(R.id.rootContainer)
-        ViewCompat.setOnApplyWindowInsetsListener(rootContainer) { _, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            rootContainer.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
+    private fun setupEdgeToEdge() {
+        val root = findViewById<View>(R.id.rootContainer)
+        val baseMarginBottom = (14 * resources.displayMetrics.density).toInt()
+        ViewCompat.setOnApplyWindowInsetsListener(root) { _, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            root.setPadding(bars.left, bars.top, bars.right, 0)
+            val lp = bottomNavContainer.layoutParams as androidx.constraintlayout.widget.ConstraintLayout.LayoutParams
+            lp.bottomMargin = baseMarginBottom + bars.bottom
+            bottomNavContainer.layoutParams = lp
             insets
         }
     }
 
-    private fun setupAnimationsAndInteractions() {
-        // Initial Staggered Reveal Animation for Cards
-        val cards = listOf(headerCard, cardDest1, cardDest2, cardAiGenerator, bottomNavCard)
-        AnimationUtils.animateStaggeredList(cards, baseDelayMs = 100L, intervalMs = 60L)
-
-        // Apply Tactile Spring Touch Animations to Buttons & Cards
-        AnimationUtils.applyTouchSpringEffect(btnGenerateAi)
-        AnimationUtils.applyTouchSpringEffect(btnSearchSubmit)
-        AnimationUtils.applyTouchSpringEffect(cardDest1)
-        AnimationUtils.applyTouchSpringEffect(cardDest2)
-        AnimationUtils.applyTouchSpringEffect(chipAll)
-        AnimationUtils.applyTouchSpringEffect(chipFlights)
-        AnimationUtils.applyTouchSpringEffect(chipHotels)
-        AnimationUtils.applyTouchSpringEffect(chipAiGuide)
-
-        // Category Chips Click Handling
-        chipAll.setOnClickListener { selectChip(chipAll, listOf(chipFlights, chipHotels, chipAiGuide)) }
-        chipFlights.setOnClickListener { selectChip(chipFlights, listOf(chipAll, chipHotels, chipAiGuide)) }
-        chipHotels.setOnClickListener { selectChip(chipHotels, listOf(chipAll, chipFlights, chipAiGuide)) }
-        chipAiGuide.setOnClickListener { selectChip(chipAiGuide, listOf(chipAll, chipFlights, chipHotels)) }
-
-        // Search Submit Button Click
-        btnSearchSubmit.setOnClickListener {
-            val query = etSearch.text.toString().trim()
-            if (query.isNotEmpty()) {
-                Toast.makeText(this, "Searching for: $query", Toast.LENGTH_SHORT).show()
-                AnimationUtils.scaleInSpring(cardDest1)
+    private fun observeAuthAndTheme() {
+        viewModel.isAuthenticated.observe(this) { authed ->
+            bottomNavContainer.visibility = if (authed) View.VISIBLE else View.GONE
+            if (authed) {
+                val current = supportFragmentManager.findFragmentById(R.id.fragmentContainer)
+                if (current is AuthFlowFragment) {
+                    openTab(SafarGoTab.HOME)
+                }
             } else {
-                Toast.makeText(this, "Please enter a destination", Toast.LENGTH_SHORT).show()
+                supportFragmentManager.popBackStack(null, androidx.fragment.app.FragmentManager.POP_BACK_STACK_INCLUSIVE)
+                supportFragmentManager.beginTransaction()
+                    .replace(R.id.fragmentContainer, AuthFlowFragment())
+                    .commit()
             }
         }
 
-        // AI Generator Click
-        btnGenerateAi.setOnClickListener {
-            viewModel.triggerAiGeneration()
-        }
-
-        // Bottom Navigation Bar Clicks
-        navHome.setOnClickListener { viewModel.setTab(0) }
-        navSearch.setOnClickListener { viewModel.setTab(1) }
-        navPlan.setOnClickListener { viewModel.setTab(2) }
-        navProfile.setOnClickListener { viewModel.setTab(3) }
-    }
-
-    private fun selectChip(selected: TextView, unselectedList: List<TextView>) {
-        selected.setBackgroundResource(R.drawable.chip_selected_bg)
-        selected.setTextColor(getColor(R.color.white))
-        AnimationUtils.scaleInSpring(selected)
-
-        unselectedList.forEach { chip ->
-            chip.setBackgroundResource(R.drawable.chip_unselected_bg)
-            chip.setTextColor(getColor(R.color.text_primary))
-        }
-    }
-
-    private fun observeViewModel() {
-        // Observe Selected Tab
-        viewModel.selectedTab.observe(this) { tab ->
-            updateNavState(tab)
-        }
-
-        // Observe AI Generation State
-        viewModel.isGeneratingAi.observe(this) { isGenerating ->
-            if (isGenerating) {
-                aiLoadingBox.visibility = View.VISIBLE
-                aiResultBox.visibility = View.GONE
-                AnimationUtils.slideInUp(aiLoadingBox)
-
-                // Simulate AI completion after 1.5 seconds
-                Handler(Looper.getMainLooper()).postDelayed({
-                    viewModel.completeAiGeneration()
-                }, 1500L)
-            } else if (aiLoadingBox.visibility == View.VISIBLE) {
-                aiLoadingBox.visibility = View.GONE
-                AnimationUtils.scaleInSpring(aiResultBox)
+        viewModel.profile.observe(this) { profile ->
+            val targetMode = when (profile.themeMode) {
+                AppThemeMode.LIGHT -> AppCompatDelegate.MODE_NIGHT_NO
+                AppThemeMode.DARK -> AppCompatDelegate.MODE_NIGHT_YES
+                AppThemeMode.SYSTEM -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+            }
+            if (AppCompatDelegate.getDefaultNightMode() != targetMode) {
+                AppCompatDelegate.setDefaultNightMode(targetMode)
             }
         }
+
+        supportFragmentManager.addOnBackStackChangedListener {
+            val authed = viewModel.isAuthenticated.value == true
+            val isRootTab = supportFragmentManager.backStackEntryCount == 0
+            bottomNavContainer.visibility = if (authed && isRootTab) View.VISIBLE else View.GONE
+        }
     }
 
-    private fun updateNavState(selectedTab: Int) {
-        val navItems = listOf(navHome, navSearch, navPlan, navProfile)
-        navItems.forEachIndexed { index, view ->
-            if (index == selectedTab) {
-                view.setTextColor(getColor(R.color.primary_action))
-                AnimationUtils.scaleInSpring(view)
+    override fun openTab(tab: SafarGoTab) {
+        activeTab = tab
+        updateNavSelection(tab)
+        supportFragmentManager.popBackStack(null, androidx.fragment.app.FragmentManager.POP_BACK_STACK_INCLUSIVE)
+        val fragment: Fragment = when (tab) {
+            SafarGoTab.HOME -> HomeFragment()
+            SafarGoTab.EXPLORE -> ExploreFragment()
+            SafarGoTab.TRIPS -> TripsFragment()
+            SafarGoTab.BOOKINGS -> BookingsFragment()
+            SafarGoTab.PROFILE -> ProfileFragment()
+        }
+        supportFragmentManager.beginTransaction()
+            .setCustomAnimations(R.anim.fade_in, android.R.anim.fade_out)
+            .replace(R.id.fragmentContainer, fragment)
+            .commit()
+    }
+
+    private fun pushSecondary(fragment: Fragment) {
+        bottomNavContainer.visibility = View.GONE
+        supportFragmentManager.beginTransaction()
+            .setCustomAnimations(
+                R.anim.slide_in_bottom,
+                android.R.anim.fade_out,
+                R.anim.fade_in,
+                android.R.anim.fade_out
+            )
+            .replace(R.id.fragmentContainer, fragment)
+            .addToBackStack(null)
+            .commit()
+    }
+
+    override fun openDestinationDetail(destinationId: String) {
+        viewModel.selectDestination(destinationId)
+        pushSecondary(DestinationDetailFragment())
+    }
+
+    override fun openTripDetail(tripId: String) {
+        viewModel.selectTrip(tripId)
+        pushSecondary(TripDetailFragment())
+    }
+
+    override fun openGroupTravel() = pushSecondary(GroupTravelFragment())
+    override fun openBudget() = pushSecondary(BudgetFragment())
+    override fun openAiAssistant() = pushSecondary(AiAssistantFragment())
+    override fun openMaps() = pushSecondary(MapsFragment())
+    override fun openSafety() = pushSecondary(SafetyFragment())
+    override fun openNotifications() = pushSecondary(NotificationsFragment())
+    override fun openSettings() = pushSecondary(SettingsFragment())
+
+    override fun navigateBack() {
+        if (supportFragmentManager.backStackEntryCount > 0) {
+            supportFragmentManager.popBackStack()
+        } else {
+            openTab(activeTab)
+        }
+    }
+
+    private fun updateNavSelection(selected: SafarGoTab) {
+        val secondaryColor = ContextCompat.getColor(this, R.color.text_secondary)
+        navItems.forEach { (tab, container, views) ->
+            val (icon, label) = views
+            if (tab == selected) {
+                container.setBackgroundResource(R.drawable.bg_nav_pill_active)
+                icon.setColorFilter(ContextCompat.getColor(this, R.color.white))
+                label.setTextColor(ContextCompat.getColor(this, R.color.white))
+                label.typeface = Typeface.DEFAULT_BOLD
+                AnimationUtils.scaleInSpring(container)
             } else {
-                view.setTextColor(getColor(R.color.text_muted))
+                container.background = null
+                icon.setColorFilter(secondaryColor)
+                label.setTextColor(secondaryColor)
+                label.typeface = Typeface.DEFAULT
             }
         }
     }

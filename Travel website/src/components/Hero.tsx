@@ -42,7 +42,7 @@ export const Hero: React.FC<HeroProps> = ({ onSearchSubmit, onOpenAiPlanner }) =
           <Sparkles className="w-3.5 h-3.5 text-blue-600" />
           <span>Next-Generation AI Travel Assistant</span>
           <span className="text-slate-400">•</span>
-          <span className="text-blue-600 font-bold">TravelGenie 2.0</span>
+          <span className="text-blue-600 font-bold">SafarGo</span>
         </motion.div>
 
         {/* Hero Title */}

@@ -116,9 +116,33 @@ service cloud.firestore {
       // Profile creation and role changes are restricted to server-side functions
       allow create, delete: if false;
 
-      // User can update limited profile fields (never roles, agencyId, or disabled state)
+      // User can update limited profile fields (never uid, email, role, agencyId, disabled, createdAt, or arbitrary fields)
       allow update: if isOwner(userId) &&
-        !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'agencyId', 'disabled', 'createdAt']);
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'displayName',
+          'phoneNumber',
+          'preferences',
+          'emergencyContacts',
+          'updatedAt'
+        ]) &&
+        (!('displayName' in request.resource.data) || (
+          request.resource.data.displayName is string &&
+          request.resource.data.displayName.size() >= 2 &&
+          request.resource.data.displayName.size() <= 100
+        )) &&
+        (!('phoneNumber' in request.resource.data) || (
+          request.resource.data.phoneNumber is string &&
+          request.resource.data.phoneNumber.matches('^\\+?[1-9]\\d{6,14}$')
+        )) &&
+        (!('preferences' in request.resource.data) || request.resource.data.preferences is map) &&
+        (!('emergencyContacts' in request.resource.data) || (
+          request.resource.data.emergencyContacts is list &&
+          request.resource.data.emergencyContacts.size() <= 5
+        )) &&
+        (!('updatedAt' in request.resource.data) || (
+          request.resource.data.updatedAt is number &&
+          request.resource.data.updatedAt > 0
+        ));
     }
 
     // -------------------------------------------------------------
@@ -209,7 +233,7 @@ service cloud.firestore {
     // Destinations Collection (Catalog)
     // -------------------------------------------------------------
     match /destinations/{destId} {
-      allow read: if true; // Public travel catalog
+      allow read: if resource.data.isPublished == true || isMainAdmin();
       allow write: if isMainAdmin();
     }
 
@@ -220,8 +244,22 @@ service cloud.firestore {
       allow read: if resource.data.isPublished == true ||
         isMainAdmin() ||
         (resource.data.agencyId != null && isFranchiseAdmin(resource.data.agencyId));
-      allow write: if isMainAdmin() ||
-        (hasRole('franchise_admin') && request.resource.data.agencyId == request.auth.token.agencyId);
+      allow create: if isMainAdmin() || (
+        request.resource.data.agencyId is string &&
+        request.resource.data.agencyId.size() > 0 &&
+        isFranchiseAdmin(request.resource.data.agencyId)
+      );
+      allow update: if isMainAdmin() || (
+        resource.data.agencyId is string &&
+        resource.data.agencyId.size() > 0 &&
+        isFranchiseAdmin(resource.data.agencyId) &&
+        request.resource.data.agencyId == resource.data.agencyId
+      );
+      allow delete: if isMainAdmin() || (
+        resource.data.agencyId is string &&
+        resource.data.agencyId.size() > 0 &&
+        isFranchiseAdmin(resource.data.agencyId)
+      );
     }
 
     // -------------------------------------------------------------
