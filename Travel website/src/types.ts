@@ -48,3 +48,40 @@ export interface TravelOffer {
   expiry: string;
   bgGradient: string;
 }
+
+export interface UserProfile {
+  uid: string;
+  email: string;
+  displayName: string;
+  phoneNumber?: string;
+  role: string;
+  agencyId?: string;
+  preferences?: {
+    currency?: string;
+    language?: string;
+    theme?: 'light' | 'dark' | 'system';
+    notificationsEnabled?: boolean;
+  };
+  emergencyContacts?: Array<{
+    name: string;
+    relationship: string;
+    phoneNumber: string;
+  }>;
+  disabled?: boolean;
+  createdAt?: number;
+  updatedAt?: number;
+}
+
+export interface Trip {
+  id: string;
+  ownerId: string;
+  title: string;
+  description?: string;
+  destination: string;
+  startDate: string;
+  endDate: string;
+  visibility: 'private' | 'shared' | 'public';
+  participants: string[];
+  createdAt?: number;
+  updatedAt?: number;
+}

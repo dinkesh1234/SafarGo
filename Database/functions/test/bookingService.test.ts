@@ -443,4 +443,42 @@ describe("Booking Business Rules & Franchise Isolation Unit Tests", () => {
     expect(mockTransactionSet).not.toHaveBeenCalled();
     expect(mockRecordAuditLog).not.toHaveBeenCalled();
   });
+
+  it("rejects empty or invalid passengers and empty identifiers at the service layer", async () => {
+    await expect(
+      createBookingTransaction({
+        ...baseParams,
+        type: "package",
+        targetId: "pkg_valid",
+        passengers: [],
+      })
+    ).rejects.toMatchObject({ code: "invalid-argument" });
+
+    await expect(
+      createBookingTransaction({
+        ...baseParams,
+        idempotencyKey: "   ",
+        type: "package",
+        targetId: "pkg_valid",
+      })
+    ).rejects.toMatchObject({ code: "invalid-argument" });
+
+    expect(mockTransactionSet).not.toHaveBeenCalled();
+  });
+
+  it("rejects safely with already-exists when idempotency record has missing bookingId", async () => {
+    mockStore.set(`${COLLECTIONS.IDEMPOTENCY_KEYS}/${baseParams.idempotencyKey}`, {
+      userId: baseParams.userId,
+    });
+
+    await expect(
+      createBookingTransaction({
+        ...baseParams,
+        type: "package",
+        targetId: "pkg_1",
+      })
+    ).rejects.toMatchObject({ code: "already-exists" });
+
+    expect(mockTransactionSet).not.toHaveBeenCalled();
+  });
 });

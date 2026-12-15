@@ -11,6 +11,19 @@ export interface TriggerSafetySosResult {
   contactsDelivery: "not_configured";
 }
 
+function isValidCoordinate(lat: unknown, lng: unknown): boolean {
+  return (
+    typeof lat === "number" &&
+    Number.isFinite(lat) &&
+    lat >= -90 &&
+    lat <= 90 &&
+    typeof lng === "number" &&
+    Number.isFinite(lng) &&
+    lng >= -180 &&
+    lng <= 180
+  );
+}
+
 export async function triggerSafetySos(params: {
   callerUid: string;
   tripId?: string;
@@ -18,6 +31,12 @@ export async function triggerSafetySos(params: {
   latitude?: number;
   longitude?: number;
 }): Promise<TriggerSafetySosResult> {
+  const hasLatitude = params.latitude !== undefined;
+  const hasLongitude = params.longitude !== undefined;
+  if (hasLatitude !== hasLongitude || (hasLatitude && !isValidCoordinate(params.latitude, params.longitude))) {
+    throw new AppError("invalid-argument", "Both latitude and longitude must be valid coordinates.");
+  }
+
   const checkinRef = db.collection(COLLECTIONS.SAFETY_CHECKINS).doc();
   const now = Date.now();
 
@@ -60,7 +79,7 @@ export async function triggerSafetySos(params: {
   logger.info("Emergency SOS triggered", {
     alertId: checkin.id,
     callerUid: params.callerUid,
-    hasCoordinates: Boolean(params.latitude && params.longitude),
+    hasCoordinates: hasLatitude && hasLongitude,
     emergencyContactsCount: contactCount,
   });
 
@@ -81,6 +100,13 @@ export async function updateLiveLocationShare(params: {
   authorizedRecipientUids: string[];
   durationMinutes: number;
 }): Promise<LiveLocationShare> {
+  if (!isValidCoordinate(params.latitude, params.longitude)) {
+    throw new AppError("invalid-argument", "Valid latitude and longitude coordinates are required.");
+  }
+  if (typeof params.durationMinutes !== "number" || !Number.isFinite(params.durationMinutes) || params.durationMinutes <= 0) {
+    throw new AppError("invalid-argument", "durationMinutes must be a positive number.");
+  }
+
   const locationRef = db.collection(COLLECTIONS.LIVE_LOCATIONS).doc(params.callerUid);
   const now = Date.now();
   const expiresAt = now + params.durationMinutes * 60 * 1000;

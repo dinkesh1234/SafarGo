@@ -36,7 +36,8 @@ vi.mock("../src/config/firebase", () => {
   };
 });
 
-import { triggerSafetySos } from "../src/services/safetyService";
+import { triggerSafetySos, updateLiveLocationShare } from "../src/services/safetyService";
+import { logger } from "../src/utils/logger";
 
 describe("Safety SOS Service Unit Tests", () => {
   beforeEach(() => {
@@ -104,5 +105,70 @@ describe("Safety SOS Service Unit Tests", () => {
     });
     expect(mockNotifications).toHaveLength(1);
     expect(mockNotifications[0].data.body).toContain("Your emergency contacts were NOT notified automatically");
+  });
+
+  it("treats valid zero coordinates as present in SOS logs and rejects invalid coordinates", async () => {
+    const infoSpy = vi.spyOn(logger, "info");
+
+    await triggerSafetySos({
+      callerUid: "user_zero",
+      latitude: 0,
+      longitude: 0,
+    });
+
+    expect(infoSpy).toHaveBeenCalledWith(
+      "Emergency SOS triggered",
+      expect.objectContaining({ hasCoordinates: true })
+    );
+    infoSpy.mockRestore();
+
+    await expect(
+      triggerSafetySos({
+        callerUid: "user_zero",
+        latitude: 95,
+        longitude: 0,
+      })
+    ).rejects.toMatchObject({ code: "invalid-argument" });
+
+    await expect(
+      triggerSafetySos({
+        callerUid: "user_zero",
+        latitude: 10,
+      })
+    ).rejects.toMatchObject({ code: "invalid-argument" });
+  });
+
+  it("validates coordinates and durationMinutes in updateLiveLocationShare including zero coordinates", async () => {
+    const share = await updateLiveLocationShare({
+      callerUid: "user_1",
+      latitude: 0,
+      longitude: 0,
+      authorizedRecipientUids: ["user_2"],
+      durationMinutes: 15,
+    });
+
+    expect(share.latitude).toBe(0);
+    expect(share.longitude).toBe(0);
+    expect(share.authorizedRecipientUids).toEqual(["user_1", "user_2"]);
+
+    await expect(
+      updateLiveLocationShare({
+        callerUid: "user_1",
+        latitude: -91,
+        longitude: 0,
+        authorizedRecipientUids: [],
+        durationMinutes: 15,
+      })
+    ).rejects.toMatchObject({ code: "invalid-argument" });
+
+    await expect(
+      updateLiveLocationShare({
+        callerUid: "user_1",
+        latitude: 10,
+        longitude: 20,
+        authorizedRecipientUids: [],
+        durationMinutes: 0,
+      })
+    ).rejects.toMatchObject({ code: "invalid-argument" });
   });
 });

@@ -21,6 +21,27 @@ interface CreateBookingParams {
 }
 
 export async function createBookingTransaction(params: CreateBookingParams): Promise<Booking> {
+  if (!params.userId?.trim() || !params.idempotencyKey?.trim() || !params.targetId?.trim()) {
+    throw new AppError("invalid-argument", "userId, idempotencyKey, and targetId are required.");
+  }
+
+  if (!Array.isArray(params.passengers) || params.passengers.length === 0) {
+    throw new AppError("invalid-argument", "At least one passenger is required.");
+  }
+
+  for (const passenger of params.passengers) {
+    if (
+      !passenger ||
+      typeof passenger.fullName !== "string" ||
+      passenger.fullName.trim().length === 0 ||
+      typeof passenger.age !== "number" ||
+      !Number.isFinite(passenger.age) ||
+      passenger.age < 0
+    ) {
+      throw new AppError("invalid-argument", "Each passenger must have a valid name and non-negative age.");
+    }
+  }
+
   const idempotencyRef = db.collection(COLLECTIONS.IDEMPOTENCY_KEYS).doc(params.idempotencyKey);
   const bookingRef = db.collection(COLLECTIONS.BOOKINGS).doc();
 
@@ -29,13 +50,17 @@ export async function createBookingTransaction(params: CreateBookingParams): Pro
     const existingKeyDoc = await transaction.get(idempotencyRef);
     if (existingKeyDoc.exists) {
       const existingData = existingKeyDoc.data();
+      const existingBookingId = existingData?.bookingId;
       logger.warn("Duplicate booking request intercepted via idempotency key", {
         key: params.idempotencyKey,
-        bookingId: existingData?.bookingId,
+        bookingId: existingBookingId,
       });
+      if (typeof existingBookingId !== "string" || existingBookingId.trim().length === 0) {
+        throw new AppError("already-exists", "Request was already processed.");
+      }
       // Fetch and return the previously created booking
       const existingBookingDoc = await transaction.get(
-        db.collection(COLLECTIONS.BOOKINGS).doc(existingData?.bookingId)
+        db.collection(COLLECTIONS.BOOKINGS).doc(existingBookingId)
       );
       if (existingBookingDoc.exists) {
         return existingBookingDoc.data() as Booking;
