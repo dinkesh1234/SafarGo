@@ -23,6 +23,6 @@
 - [ ] Run one-time `bootstrapMainAdmin` workflow.
 
 ## Phase 3: Client Integration (Approved Future Phase)
-- [ ] Web Client integration (`Travel website` Firebase SDK setup & callable services).
+- [~] Web Client integration (`Travel website` — **DISCONTINUED** and removed from repository).
 - [ ] Android Client integration (`Travel app` Google Services plugin & Firebase KTX).
 - [ ] Future iOS Client integration.

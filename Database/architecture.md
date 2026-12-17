@@ -3,7 +3,7 @@
 > Version: 2.0 | Status: Implemented Serverless Baseline (Cloud Firestore & Firebase Functions v2)
 
 ## Purpose and Scope
-This document defines the serverless database architecture of SafarGo. It serves the SafarGo responsive website, Android application, and future iOS clients through one unified backend.
+This document defines the serverless database architecture of SafarGo. It serves the SafarGo Android application, the SafarGo AI/ML intelligence system, and future Admin/Agency modules through one unified backend. (The earlier traveler website has been discontinued.)
 
 ## Architectural Foundation
 - **Identity & Authentication**: Firebase Authentication (federated social logins, email/password, phone SMS).
@@ -25,7 +25,8 @@ This document defines the serverless database architecture of SafarGo. It serves
    - Group expense creation and mathematical split validation.
 
 ## Platform Compatibility
-- **Web App**: Direct Firebase JS SDK connection via HTTPS/WebSockets.
-- **Android App**: Google Play Services Firebase Android SDK (Kotlin coroutines, MVVM).
-- **iOS Client**: Compatible with Firebase iOS Swift SDK when client is implemented.
+- **Android App**: Firebase Android SDK (`Travel app`, Kotlin + XML, MVVM).
+- **AI/ML Intelligence System**: Planned integration with central Cloud Functions and Firestore (`AI/`).
+- **Admin & Agency/Franchise Systems**: Planned future modules (`Admin/`).
+- **Travel Website**: *DISCONTINUED* (removed from repository).
 - Cross-platform parity is maintained through identical collection contracts and function signatures.

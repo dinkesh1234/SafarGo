@@ -7,6 +7,7 @@ import { sanitizeObject } from "../src/utils/logger";
 const mockUsers = new Map<string, Record<string, unknown>>();
 const mockSetCustomUserClaims = vi.fn();
 const mockUpdateUser = vi.fn();
+const mockRevokeRefreshTokens = vi.fn();
 const mockAuditLog = vi.fn();
 
 vi.mock("../src/middleware/audit", () => ({
@@ -33,6 +34,7 @@ vi.mock("../src/config/firebase", () => ({
   auth: {
     setCustomUserClaims: (...args: unknown[]) => mockSetCustomUserClaims(...args),
     updateUser: (...args: unknown[]) => mockUpdateUser(...args),
+    revokeRefreshTokens: (...args: unknown[]) => mockRevokeRefreshTokens(...args),
   },
   getEnvironmentConfig: () => ({
     environment: "test",
@@ -191,6 +193,7 @@ describe("Auth Service Profile, Role & Account Deletion Tests", () => {
       disabled: true,
     });
     expect(mockUpdateUser).toHaveBeenCalledWith("user_del", { disabled: true });
+    expect(mockRevokeRefreshTokens).toHaveBeenCalledWith("user_del");
     expect(mockAuditLog).toHaveBeenCalledTimes(1);
   });
 });

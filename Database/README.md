@@ -1,6 +1,6 @@
 # SafarGo Serverless Backend (Firebase & Cloud Firestore)
 
-> **Shared Serverless Architecture for SafarGo Web, Android, and Future iOS Clients**
+> **Shared Serverless Architecture for SafarGo Android, AI/ML, and Future Admin/Agency Clients (Travel Website Discontinued)**
 
 ---
 
@@ -17,8 +17,8 @@ SafarGo uses a single, unified Firebase project to serve all client platforms:
 ```
                       +-----------------------------+
                       |       SafarGo Clients       |
-                      |  (Web React / Android Kotlin|
-                      |       / Future iOS)         |
+                      |  (Android Kotlin / AI/ML /  |
+                      |   Future Admin & Agency)    |
                       +--------------+--------------+
                                      |
                +---------------------+---------------------+
@@ -70,7 +70,7 @@ Database/
 │   └── test/                    # Vitest unit, validation, and security rules test suites
 ```
 
----
+--- 
 
 ## 3. Data Model & Firestore Collections
 
@@ -145,32 +145,8 @@ npm --prefix functions run test
 
 ## 7. Client Integration Guide
 
-### A. Web Application (`Travel website`)
-1. Install Firebase Client SDK:
-   ```bash
-   npm install firebase
-   ```
-2. Create `src/lib/firebase.ts`:
-   ```typescript
-   import { initializeApp } from "firebase/app";
-   import { getAuth } from "firebase/auth";
-   import { getFirestore } from "firebase/firestore";
-   import { getFunctions, httpsCallable } from "firebase/functions";
-
-   const firebaseConfig = {
-     apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-     authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
-     projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
-     storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
-     messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-     appId: import.meta.env.VITE_FIREBASE_APP_ID,
-   };
-
-   export const app = initializeApp(firebaseConfig);
-   export const auth = getAuth(app);
-   export const db = getFirestore(app);
-   export const functions = getFunctions(app);
-   ```
+### A. Web Application (`Travel website`) — DISCONTINUED
+> The traveler website has been permanently discontinued and removed from the repository. SafarGo's primary traveler client is the Android application (`Travel app`).
 
 ### B. Android Application (`Travel app`)
 1. In `Travel app/build.gradle.kts`:
@@ -205,8 +181,7 @@ When you are ready to provision the live Firebase project, follow these exact st
 1. **Create Firebase Project**:
    - Go to [Firebase Console](https://console.firebase.google.com/) and create a project named `safargo-prod` (and optionally `safargo-dev`).
 2. **Register Applications**:
-   - Add a **Web App** (copy credentials to `.env.local` for the website).
-   - Add an **Android App** (package name: `com.example.travelgenie`, SHA-1 fingerprint for Google Sign-In; download `google-services.json` into `Travel app/app/`).
+   - Add an **Android App** (package name: `com.example.travelgenie`, SHA-1 fingerprint for Google Sign-In; download `google-services.json` into `Travel app/app/`). *(Note: A previously registered Firebase Web App in Console belongs to the discontinued website and is pending separate external cleanup.)*
 3. **Enable Authentication**:
    - In Firebase Console > Authentication > Sign-in method: Enable **Email/Password** and **Google**.
 4. **Provision Cloud Firestore**:

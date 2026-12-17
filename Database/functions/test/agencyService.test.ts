@@ -3,6 +3,8 @@ import { COLLECTIONS, ROLES } from "../src/constants";
 
 const mockAgencies = new Map<string, Record<string, unknown>>();
 const mockMembers = new Map<string, Record<string, unknown>>();
+const mockUsers = new Map<string, Record<string, unknown>>();
+const mockSetCustomUserClaims = vi.fn();
 const mockAuditLog = vi.fn();
 
 vi.mock("../src/middleware/audit", () => ({
@@ -30,16 +32,22 @@ vi.mock("../src/config/firebase", () => {
           const id = docId ?? `${collectionName}_mock_${++idCounter}`;
           return {
             id,
-            set: async (data: Record<string, unknown>) => {
+            set: async (data: Record<string, unknown>, opts?: { merge?: boolean }) => {
               if (collectionName === COLLECTIONS.AGENCIES) {
                 mockAgencies.set(id, data);
               } else if (collectionName === COLLECTIONS.AGENCY_MEMBERS) {
                 mockMembers.set(id, data);
+              } else if (collectionName === COLLECTIONS.USERS) {
+                const existing = opts?.merge ? mockUsers.get(id) || {} : {};
+                mockUsers.set(id, { ...existing, ...data });
               }
             },
           };
         },
       }),
+    },
+    auth: {
+      setCustomUserClaims: (...args: unknown[]) => mockSetCustomUserClaims(...args),
     },
   };
 });
@@ -50,6 +58,8 @@ describe("Agency & Franchise Service Unit Tests", () => {
   beforeEach(() => {
     mockAgencies.clear();
     mockMembers.clear();
+    mockUsers.clear();
+    mockSetCustomUserClaims.mockReset();
     mockAuditLog.mockReset();
   });
 
@@ -130,6 +140,14 @@ describe("Agency & Franchise Service Unit Tests", () => {
 
     expect(member.id).toBe("agency_delhi_staff_1");
     expect(mockMembers.get("agency_delhi_staff_1")).toBeDefined();
+    expect(mockSetCustomUserClaims).toHaveBeenCalledWith("staff_1", {
+      role: "franchise_staff",
+      agencyId: "agency_delhi",
+    });
+    expect(mockUsers.get("staff_1")).toMatchObject({
+      role: "franchise_staff",
+      agencyId: "agency_delhi",
+    });
     expect(mockAuditLog).toHaveBeenCalledTimes(1);
   });
 });
