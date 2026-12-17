@@ -1,4 +1,4 @@
-import { db } from "../config/firebase";
+import { auth, db } from "../config/firebase";
 import { COLLECTIONS, ROLES } from "../constants";
 import { Agency, AgencyMember } from "../types";
 import { AppError } from "../utils/errors";
@@ -84,6 +84,7 @@ export async function addAgencyMember(params: {
     .collection(COLLECTIONS.AGENCY_MEMBERS)
     .doc(`${params.agencyId}_${params.memberUid}`);
 
+  const now = Date.now();
   const member: AgencyMember = {
     id: memberRef.id,
     agencyId: params.agencyId,
@@ -92,10 +93,24 @@ export async function addAgencyMember(params: {
     role: params.role,
     isActive: true,
     assignedBy: params.callerUid,
-    createdAt: Date.now(),
+    createdAt: now,
   };
 
   await memberRef.set(member);
+
+  // Sync Firebase Auth custom claims and user profile role/agencyId so rules & middleware align
+  await auth.setCustomUserClaims(params.memberUid, {
+    role: params.role,
+    agencyId: params.agencyId,
+  });
+  await db.collection(COLLECTIONS.USERS).doc(params.memberUid).set(
+    {
+      role: params.role,
+      agencyId: params.agencyId,
+      updatedAt: now,
+    },
+    { merge: true }
+  );
 
   await recordAuditLog({
     action: "ADD_AGENCY_MEMBER",

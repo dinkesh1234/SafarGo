@@ -146,6 +146,8 @@ export interface SafetyCheckin {
   tripId?: string;
   status: SosAlertStatus;
   message?: string;
+  latitude?: number;
+  longitude?: number;
   timestamp: number;
   expiresAt: number;
 }

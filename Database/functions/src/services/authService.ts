@@ -1,3 +1,4 @@
+import * as admin from "firebase-admin";
 import * as crypto from "crypto";
 import { db, auth, getEnvironmentConfig } from "../config/firebase";
 import { COLLECTIONS, ROLES, UserRole } from "../constants";
@@ -163,9 +164,9 @@ export async function setUserRole(params: {
 
   await auth.setCustomUserClaims(params.targetUid, claims);
 
-  const updatePayload: Partial<UserProfile> = {
+  const updatePayload: Record<string, unknown> = {
     role: params.role,
-    agencyId: params.agencyId || undefined,
+    agencyId: params.agencyId ? params.agencyId : admin.firestore.FieldValue.delete(),
     updatedAt: Date.now(),
   };
 
@@ -202,15 +203,18 @@ export async function handleAccountDeletionRequest(callerUid: string): Promise<v
     { merge: true }
   );
 
-  // Disable account in Firebase Auth
+  const actualRole = (userDoc.data()?.role as string) || ROLES.CUSTOMER;
+
+  // Disable account in Firebase Auth and revoke existing refresh tokens
   await auth.updateUser(callerUid, { disabled: true });
+  await auth.revokeRefreshTokens(callerUid);
 
   await recordAuditLog({
     action: "ACCOUNT_DELETION_REQUESTED",
     actorUid: callerUid,
-    actorRole: "user",
+    actorRole: actualRole,
     targetCollection: COLLECTIONS.USERS,
     targetId: callerUid,
-    metadata: { note: "Personal details redacted; account disabled" },
+    metadata: { note: "Personal details redacted; account disabled; refresh tokens revoked" },
   });
 }

@@ -40,6 +40,9 @@ class ProfileFragment : Fragment() {
         }
         scroll.addView(body)
         viewModel.profile.observe(viewLifecycleOwner) { render() }
+        viewModel.isSyncingProfile.observe(viewLifecycleOwner) { render() }
+        viewModel.profileSyncMessage.observe(viewLifecycleOwner) { render() }
+        viewModel.currentUserUid.observe(viewLifecycleOwner) { render() }
         return scroll
     }
 
@@ -88,6 +91,24 @@ class ProfileFragment : Fragment() {
         })
         top.addView(info)
         card.addView(top)
+
+        val syncMsg = viewModel.profileSyncMessage.value
+        val isSyncing = viewModel.isSyncingProfile.value == true
+        val uid = viewModel.currentUserUid.value
+        val statusText = when {
+            isSyncing -> "Syncing profile with SafarGo cloud..."
+            !syncMsg.isNullOrBlank() -> syncMsg
+            !uid.isNullOrBlank() -> "Firebase account connected"
+            else -> null
+        }
+        if (statusText != null) {
+            card.addView(TextView(ctx).apply {
+                text = statusText
+                textSize = 11f
+                setTextColor(ContextCompat.getColor(ctx, R.color.text_secondary))
+                setPadding(0, SafarGoUi.dp(ctx, 8), 0, 0)
+            })
+        }
 
         val btnRow = LinearLayout(ctx).apply {
             orientation = LinearLayout.HORIZONTAL

@@ -342,7 +342,7 @@ describe("Booking Business Rules & Franchise Isolation Unit Tests", () => {
       createdAt: 1000,
       updatedAt: 1000,
     };
-    mockStore.set(`${COLLECTIONS.IDEMPOTENCY_KEYS}/${baseParams.idempotencyKey}`, {
+    mockStore.set(`${COLLECTIONS.IDEMPOTENCY_KEYS}/${baseParams.userId}_${baseParams.idempotencyKey}`, {
       bookingId: "existing_booking_1",
       userId: baseParams.userId,
     });
@@ -384,6 +384,10 @@ describe("Booking Business Rules & Franchise Isolation Unit Tests", () => {
       });
 
       expect(mockTransactionUpdate).toHaveBeenCalledTimes(1);
+      if (testCase.status === BOOKING_STATUS.CONFIRMED) {
+        const updatePayload = mockTransactionUpdate.mock.calls[0][1] as Record<string, unknown>;
+        expect(updatePayload.paymentStatus).toBeUndefined();
+      }
       const notifCalls = mockTransactionSet.mock.calls.filter(([path]) =>
         String(path).startsWith(`${COLLECTIONS.NOTIFICATIONS}/`)
       );
@@ -467,7 +471,7 @@ describe("Booking Business Rules & Franchise Isolation Unit Tests", () => {
   });
 
   it("rejects safely with already-exists when idempotency record has missing bookingId", async () => {
-    mockStore.set(`${COLLECTIONS.IDEMPOTENCY_KEYS}/${baseParams.idempotencyKey}`, {
+    mockStore.set(`${COLLECTIONS.IDEMPOTENCY_KEYS}/${baseParams.userId}_${baseParams.idempotencyKey}`, {
       userId: baseParams.userId,
     });
 
@@ -478,6 +482,23 @@ describe("Booking Business Rules & Franchise Isolation Unit Tests", () => {
         targetId: "pkg_1",
       })
     ).rejects.toMatchObject({ code: "already-exists" });
+
+    expect(mockTransactionSet).not.toHaveBeenCalled();
+  });
+
+  it("rejects unpublished packages and destinations in createBookingTransaction", async () => {
+    mockStore.set(`${COLLECTIONS.TRAVEL_PACKAGES}/pkg_unpub`, {
+      pricePerPerson: 250,
+      isPublished: false,
+    });
+
+    await expect(
+      createBookingTransaction({
+        ...baseParams,
+        type: "package",
+        targetId: "pkg_unpub",
+      })
+    ).rejects.toMatchObject({ code: "failed-precondition" });
 
     expect(mockTransactionSet).not.toHaveBeenCalled();
   });

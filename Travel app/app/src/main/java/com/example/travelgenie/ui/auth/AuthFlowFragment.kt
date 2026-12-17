@@ -64,6 +64,23 @@ class AuthFlowFragment : Fragment() {
         rootScroll.addView(content)
         renderStep()
 
+        viewModel.authLoading.observe(viewLifecycleOwner) { loading ->
+            isLoading = loading == true
+            if (step == Step.LOGIN || step == Step.REGISTER || step == Step.FORGOT_PASSWORD) {
+                renderStep()
+            }
+        }
+        viewModel.authError.observe(viewLifecycleOwner) {
+            if (step == Step.LOGIN || step == Step.REGISTER || step == Step.FORGOT_PASSWORD) {
+                renderStep()
+            }
+        }
+        viewModel.authStatusMessage.observe(viewLifecycleOwner) {
+            if (step == Step.FORGOT_PASSWORD || step == Step.VERIFY_EMAIL) {
+                renderStep()
+            }
+        }
+
         Handler(Looper.getMainLooper()).postDelayed({
             if (isAdded && step == Step.SPLASH) {
                 step = Step.WELCOME
@@ -75,6 +92,7 @@ class AuthFlowFragment : Fragment() {
     }
 
     private fun goTo(next: Step) {
+        viewModel.clearAuthMessages()
         step = next
         renderStep()
     }
@@ -106,7 +124,6 @@ class AuthFlowFragment : Fragment() {
 
             Step.WELCOME -> {
                 val card = SafarGoUi.liquidGlassCard(ctx, 24)
-                card.addView(SafarGoUi.prototypeNoticeBanner(ctx, "Phase 1 Local Prototype Authentication — no live server account is created."))
                 card.addView(TextView(ctx).apply {
                     text = "Welcome to SafarGo"
                     textSize = 26f
@@ -124,7 +141,7 @@ class AuthFlowFragment : Fragment() {
                         bottomMargin = SafarGoUi.dp(ctx, 10)
                     }
                 })
-                card.addView(SafarGoUi.liquidGlassButton(ctx, "Sign In (Prototype)") { goTo(Step.LOGIN) }.apply {
+                card.addView(SafarGoUi.liquidGlassButton(ctx, "Sign In") { goTo(Step.LOGIN) }.apply {
                     layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
                 })
                 content.addView(card)
@@ -240,7 +257,7 @@ class AuthFlowFragment : Fragment() {
     private fun renderLogin() {
         val ctx = requireContext()
         val card = SafarGoUi.liquidGlassCard(ctx, 22)
-        card.addView(SafarGoUi.prototypeNoticeBanner(ctx, "Prototype Login: validates locally and enters the SafarGo workspace."))
+        card.addView(SafarGoUi.prototypeNoticeBanner(ctx, "Sign in with your SafarGo Firebase account."))
         card.addView(TextView(ctx).apply {
             text = "Sign In to SafarGo"
             textSize = 22f
@@ -249,8 +266,8 @@ class AuthFlowFragment : Fragment() {
             setPadding(0, 0, 0, SafarGoUi.dp(ctx, 14))
         })
 
-        val (emailBox, etEmail) = labeledInput("Email", "you@safargo.demo", draftEmail)
-        val (passBox, etPass) = labeledInput("Password", "Enter at least 6 characters", "123456", isPassword = true)
+        val (emailBox, etEmail) = labeledInput("Email", "you@example.com", draftEmail)
+        val (passBox, etPass) = labeledInput("Password", "Enter at least 6 characters", "", isPassword = true)
         var passwordVisible = false
         val togglePass = TextView(ctx).apply {
             text = "Show Password"
@@ -269,10 +286,16 @@ class AuthFlowFragment : Fragment() {
             }
         }
 
+        val currentError = viewModel.authError.value
         val tvError = TextView(ctx).apply {
             textSize = 12f
             setTextColor(ContextCompat.getColor(ctx, R.color.danger_red))
-            visibility = View.GONE
+            if (!currentError.isNullOrBlank()) {
+                text = currentError
+                visibility = View.VISIBLE
+            } else {
+                visibility = View.GONE
+            }
             setPadding(0, 0, 0, SafarGoUi.dp(ctx, 8))
         }
 
@@ -298,14 +321,7 @@ class AuthFlowFragment : Fragment() {
                     return@neoTactileButton
                 }
                 draftEmail = em
-                isLoading = true
-                renderStep()
-                Handler(Looper.getMainLooper()).postDelayed({
-                    isLoading = false
-                    if (isAdded) {
-                        viewModel.completePrototypeLogin(draftName, draftEmail)
-                    }
-                }, 350L)
+                viewModel.signInWithFirebase(em, pw)
             }.apply {
                 layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
                     bottomMargin = SafarGoUi.dp(ctx, 10)
@@ -334,7 +350,7 @@ class AuthFlowFragment : Fragment() {
     private fun renderRegister() {
         val ctx = requireContext()
         val card = SafarGoUi.liquidGlassCard(ctx, 22)
-        card.addView(SafarGoUi.prototypeNoticeBanner(ctx, "Prototype Registration: no real account is created on a server."))
+        card.addView(SafarGoUi.prototypeNoticeBanner(ctx, "Create your SafarGo account with Firebase Authentication."))
         card.addView(TextView(ctx).apply {
             text = "Create SafarGo Profile"
             textSize = 21f
@@ -344,12 +360,18 @@ class AuthFlowFragment : Fragment() {
         })
 
         val (nameBox, etName) = labeledInput("Full Name", "e.g., Aarav Mehta", draftName)
-        val (emailBox, etEmail) = labeledInput("Email", "you@safargo.demo", draftEmail)
+        val (emailBox, etEmail) = labeledInput("Email", "you@example.com", draftEmail)
         val (passBox, etPass) = labeledInput("Password", "At least 6 characters", "", isPassword = true)
+        val currentError = viewModel.authError.value
         val tvError = TextView(ctx).apply {
             textSize = 12f
             setTextColor(ContextCompat.getColor(ctx, R.color.danger_red))
-            visibility = View.GONE
+            if (!currentError.isNullOrBlank()) {
+                text = currentError
+                visibility = View.VISIBLE
+            } else {
+                visibility = View.GONE
+            }
             setPadding(0, 0, 0, SafarGoUi.dp(ctx, 8))
         }
 
@@ -357,33 +379,39 @@ class AuthFlowFragment : Fragment() {
         card.addView(emailBox)
         card.addView(passBox)
         card.addView(tvError)
-        card.addView(SafarGoUi.neoTactileButton(ctx, "Continue") {
-            val n = etName.text.toString().trim()
-            val em = etEmail.text.toString().trim()
-            val pw = etPass.text.toString()
-            if (n.length < 2) {
-                tvError.text = "Please enter your full name."
-                tvError.visibility = View.VISIBLE
-                return@neoTactileButton
-            }
-            if (!em.contains("@")) {
-                tvError.text = "Please enter a valid email."
-                tvError.visibility = View.VISIBLE
-                return@neoTactileButton
-            }
-            if (pw.length < 6) {
-                tvError.text = "Password must be at least 6 characters."
-                tvError.visibility = View.VISIBLE
-                return@neoTactileButton
-            }
-            draftName = n
-            draftEmail = em
-            goTo(Step.VERIFY_EMAIL)
-        }.apply {
-            layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
-                bottomMargin = SafarGoUi.dp(ctx, 8)
-            }
-        })
+        if (isLoading) {
+            card.addView(SafarGoUi.loadingIndicator(ctx, "Creating account..."))
+        } else {
+            card.addView(SafarGoUi.neoTactileButton(ctx, "Create Account") {
+                val n = etName.text.toString().trim()
+                val em = etEmail.text.toString().trim()
+                val pw = etPass.text.toString()
+                if (n.length < 2) {
+                    tvError.text = "Please enter your full name."
+                    tvError.visibility = View.VISIBLE
+                    return@neoTactileButton
+                }
+                if (!em.contains("@")) {
+                    tvError.text = "Please enter a valid email."
+                    tvError.visibility = View.VISIBLE
+                    return@neoTactileButton
+                }
+                if (pw.length < 6) {
+                    tvError.text = "Password must be at least 6 characters."
+                    tvError.visibility = View.VISIBLE
+                    return@neoTactileButton
+                }
+                draftName = n
+                draftEmail = em
+                viewModel.registerWithFirebase(n, em, pw) {
+                    viewModel.sendEmailVerification()
+                }
+            }.apply {
+                layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                    bottomMargin = SafarGoUi.dp(ctx, 8)
+                }
+            })
+        }
         card.addView(SafarGoUi.liquidGlassButton(ctx, "Back to Sign In") { goTo(Step.LOGIN) }.apply {
             layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
         })
@@ -394,36 +422,56 @@ class AuthFlowFragment : Fragment() {
         val ctx = requireContext()
         val card = SafarGoUi.liquidGlassCard(ctx, 22)
         card.addView(TextView(ctx).apply {
-            text = "Reset Password (Simulated)"
+            text = "Reset Password"
             textSize = 20f
             typeface = Typeface.DEFAULT_BOLD
             setTextColor(ContextCompat.getColor(ctx, R.color.text_primary))
             setPadding(0, 0, 0, SafarGoUi.dp(ctx, 8))
         })
-        val (emailBox, etEmail) = labeledInput("Email", "you@safargo.demo", draftEmail)
+        val (emailBox, etEmail) = labeledInput("Email", "you@example.com", draftEmail)
+        val statusErr = viewModel.authError.value
+        val statusOk = viewModel.authStatusMessage.value
         val tvStatus = TextView(ctx).apply {
             textSize = 12f
-            setTextColor(ContextCompat.getColor(ctx, R.color.primary_action))
-            visibility = View.GONE
+            when {
+                !statusErr.isNullOrBlank() -> {
+                    text = statusErr
+                    setTextColor(ContextCompat.getColor(ctx, R.color.danger_red))
+                    visibility = View.VISIBLE
+                }
+                !statusOk.isNullOrBlank() -> {
+                    text = statusOk
+                    setTextColor(ContextCompat.getColor(ctx, R.color.primary_action))
+                    visibility = View.VISIBLE
+                }
+                else -> {
+                    setTextColor(ContextCompat.getColor(ctx, R.color.primary_action))
+                    visibility = View.GONE
+                }
+            }
             setPadding(0, 0, 0, SafarGoUi.dp(ctx, 8))
         }
         card.addView(emailBox)
         card.addView(tvStatus)
-        card.addView(SafarGoUi.neoTactileButton(ctx, "Simulate Reset Link") {
-            val em = etEmail.text.toString().trim()
-            if (!em.contains("@")) {
-                tvStatus.text = "Enter a valid email address first."
-                tvStatus.setTextColor(ContextCompat.getColor(ctx, R.color.danger_red))
-            } else {
-                tvStatus.text = "Prototype notice: simulated reset preview prepared for $em (no email sent)."
-                tvStatus.setTextColor(ContextCompat.getColor(ctx, R.color.primary_action))
-            }
-            tvStatus.visibility = View.VISIBLE
-        }.apply {
-            layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
-                bottomMargin = SafarGoUi.dp(ctx, 8)
-            }
-        })
+        if (isLoading) {
+            card.addView(SafarGoUi.loadingIndicator(ctx, "Sending reset link..."))
+        } else {
+            card.addView(SafarGoUi.neoTactileButton(ctx, "Send Reset Link") {
+                val em = etEmail.text.toString().trim()
+                if (!em.contains("@")) {
+                    tvStatus.text = "Enter a valid email address first."
+                    tvStatus.setTextColor(ContextCompat.getColor(ctx, R.color.danger_red))
+                    tvStatus.visibility = View.VISIBLE
+                } else {
+                    draftEmail = em
+                    viewModel.sendPasswordReset(em)
+                }
+            }.apply {
+                layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                    bottomMargin = SafarGoUi.dp(ctx, 8)
+                }
+            })
+        }
         card.addView(SafarGoUi.liquidGlassButton(ctx, "Back to Sign In") { goTo(Step.LOGIN) }.apply {
             layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
         })

@@ -42,7 +42,8 @@ export async function createBookingTransaction(params: CreateBookingParams): Pro
     }
   }
 
-  const idempotencyRef = db.collection(COLLECTIONS.IDEMPOTENCY_KEYS).doc(params.idempotencyKey);
+  const scopedIdempotencyKey = `${params.userId}_${params.idempotencyKey}`;
+  const idempotencyRef = db.collection(COLLECTIONS.IDEMPOTENCY_KEYS).doc(scopedIdempotencyKey);
   const bookingRef = db.collection(COLLECTIONS.BOOKINGS).doc();
 
   // Run in a Firestore transaction to ensure idempotency and atomic booking creation
@@ -84,6 +85,9 @@ export async function createBookingTransaction(params: CreateBookingParams): Pro
     }
 
     const targetData = targetDoc.data();
+    if (targetData?.isPublished === false) {
+      throw new AppError("failed-precondition", `${entityLabel} is not published for booking.`);
+    }
     const rawPrice = targetData?.[priceField];
     if (typeof rawPrice !== "number" || !Number.isFinite(rawPrice) || rawPrice <= 0) {
       throw new AppError("failed-precondition", `${entityLabel} does not have a valid positive price.`);
@@ -191,10 +195,6 @@ export async function verifyAndConfirmProviderBooking(params: {
       providerConfirmedAt: now,
       updatedAt: now,
     };
-
-    if (params.status === BOOKING_STATUS.CONFIRMED) {
-      updatePayload.paymentStatus = PAYMENT_STATUS.PAID;
-    }
 
     transaction.update(bookingRef, updatePayload);
 

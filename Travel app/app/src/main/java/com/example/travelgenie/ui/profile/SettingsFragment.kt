@@ -123,7 +123,7 @@ class SettingsFragment : Fragment() {
 
         // Sign out
         body.addView(SafarGoUi.neoTactileButton(ctx, "Sign Out (Return to Auth)", isDanger = true) {
-            viewModel.signOutPrototype()
+            viewModel.signOut()
         })
     }
 }

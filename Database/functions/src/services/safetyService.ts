@@ -46,6 +46,7 @@ export async function triggerSafetySos(params: {
     tripId: params.tripId,
     status: SOS_ALERT_STATUS.ACTIVE,
     message: params.message || "EMERGENCY SOS: User triggered safety alert.",
+    ...(hasLatitude && hasLongitude ? { latitude: params.latitude, longitude: params.longitude } : {}),
     timestamp: now,
     expiresAt: now + 24 * 60 * 60 * 1000, // 24 hours retention
   };

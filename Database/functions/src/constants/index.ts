@@ -21,6 +21,7 @@ export const COLLECTIONS = {
 
 export const ROLES = {
   CUSTOMER: "customer",
+  FRANCHISE_STAFF: "franchise_staff",
   FRANCHISE_ADMIN: "franchise_admin",
   MAIN_ADMIN: "main_admin",
 } as const;

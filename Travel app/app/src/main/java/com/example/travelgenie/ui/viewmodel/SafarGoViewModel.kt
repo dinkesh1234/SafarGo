@@ -20,15 +20,49 @@ import com.example.travelgenie.data.model.TravelGroup
 import com.example.travelgenie.data.model.Trip
 import com.example.travelgenie.data.model.TripStatus
 import com.example.travelgenie.data.model.UserProfile
+import com.example.travelgenie.data.repository.AuthRepository
+import com.example.travelgenie.data.repository.AuthUser
+import com.example.travelgenie.data.repository.FirebaseAuthRepository
+import com.example.travelgenie.data.repository.FirebaseFirestoreRepository
+import com.example.travelgenie.data.repository.FirestoreRepository
 import com.example.travelgenie.data.repository.PrototypeSafarGoRepository
 import com.example.travelgenie.data.repository.SafarGoRepository
 
 class SafarGoViewModel(
-    private val repository: SafarGoRepository = PrototypeSafarGoRepository()
+    private val repository: SafarGoRepository = PrototypeSafarGoRepository(),
+    private val authRepository: AuthRepository? = createDefaultAuthRepository(),
+    private val firestoreRepository: FirestoreRepository? = createDefaultFirestoreRepository()
 ) : ViewModel() {
 
     private val _isAuthenticated = MutableLiveData(false)
     val isAuthenticated: LiveData<Boolean> = _isAuthenticated
+
+    private val _authLoading = MutableLiveData(false)
+    val authLoading: LiveData<Boolean> = _authLoading
+
+    private val _authError = MutableLiveData<String?>(null)
+    val authError: LiveData<String?> = _authError
+
+    private val _authStatusMessage = MutableLiveData<String?>(null)
+    val authStatusMessage: LiveData<String?> = _authStatusMessage
+
+    private val _isSyncingProfile = MutableLiveData(false)
+    val isSyncingProfile: LiveData<Boolean> = _isSyncingProfile
+
+    private val _profileSyncMessage = MutableLiveData<String?>(null)
+    val profileSyncMessage: LiveData<String?> = _profileSyncMessage
+
+    private val _currentUserUid = MutableLiveData<String?>(null)
+    val currentUserUid: LiveData<String?> = _currentUserUid
+
+    private val _isEmailVerified = MutableLiveData(false)
+    val isEmailVerified: LiveData<Boolean> = _isEmailVerified
+
+    private val _usingLiveDestinations = MutableLiveData(false)
+    val usingLiveDestinations: LiveData<Boolean> = _usingLiveDestinations
+
+    private var activeUid: String? = null
+    private var authListenerRemover: (() -> Unit)? = null
 
     private val _profile = MutableLiveData(repository.getInitialProfile())
     val profile: LiveData<UserProfile> = _profile
@@ -81,7 +115,212 @@ class SafarGoViewModel(
     private val _exploreCategory = MutableLiveData("All")
     val exploreCategory: LiveData<String> = _exploreCategory
 
-    // Auth / Onboarding (Local Prototype)
+    init {
+        authListenerRemover = authRepository?.addAuthStateListener { user ->
+            handleAuthStateChanged(user)
+        }
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        authListenerRemover?.invoke()
+        authListenerRemover = null
+    }
+
+    private fun handleAuthStateChanged(user: AuthUser?) {
+        if (user == null) {
+            activeUid = null
+            _currentUserUid.value = null
+            _isAuthenticated.value = false
+            _isEmailVerified.value = false
+            _profile.value = repository.getInitialProfile()
+            _trips.value = repository.getInitialTrips()
+            _notifications.value = repository.getInitialNotifications()
+            _profileSyncMessage.value = null
+            _isSyncingProfile.value = false
+            return
+        }
+
+        val uidChanged = activeUid != user.uid
+        activeUid = user.uid
+        _currentUserUid.value = user.uid
+        _isEmailVerified.value = user.isEmailVerified
+        _isAuthenticated.value = true
+
+        val current = _profile.value ?: repository.getInitialProfile()
+        _profile.value = current.copy(
+            name = user.displayName.ifBlank { current.name },
+            email = user.email.ifBlank { current.email }
+        )
+
+        if (uidChanged) {
+            syncUserDataFromFirestore(user)
+        }
+    }
+
+    private fun syncUserDataFromFirestore(user: AuthUser) {
+        val fs = firestoreRepository ?: return
+        val uid = user.uid
+        _isSyncingProfile.value = true
+        _profileSyncMessage.value = null
+
+        fs.fetchUserProfile(
+            uid = uid,
+            fallbackName = user.displayName,
+            fallbackEmail = user.email,
+            onSuccess = { loaded ->
+                if (activeUid != uid) return@fetchUserProfile
+                _profile.value = loaded
+                _isSyncingProfile.value = false
+            },
+            onError = { err ->
+                if (activeUid != uid) return@fetchUserProfile
+                _isSyncingProfile.value = false
+                _profileSyncMessage.value = err
+            }
+        )
+
+        fs.fetchPublishedDestinations(
+            onSuccess = { remoteDestinations ->
+                if (activeUid != uid) return@fetchPublishedDestinations
+                if (remoteDestinations.isNotEmpty()) {
+                    _destinations.value = remoteDestinations
+                    _usingLiveDestinations.value = true
+                }
+            },
+            onError = {
+                // Keep local fallback destinations if published query fails or is offline.
+            }
+        )
+
+        fs.fetchUserTrips(
+            uid = uid,
+            onSuccess = { remoteTrips ->
+                if (activeUid != uid) return@fetchUserTrips
+                if (remoteTrips.isNotEmpty()) {
+                    _trips.value = remoteTrips
+                    _selectedTripId.value = remoteTrips.first().id
+                }
+            },
+            onError = {
+                // Keep local prototype trips when no cloud trips exist or offline.
+            }
+        )
+
+        fs.fetchUserNotifications(
+            uid = uid,
+            onSuccess = { remoteNotifications ->
+                if (activeUid != uid) return@fetchUserNotifications
+                if (remoteNotifications.isNotEmpty()) {
+                    _notifications.value = remoteNotifications
+                }
+            },
+            onError = {
+                // Keep local fallback notifications if unavailable.
+            }
+        )
+    }
+
+    fun clearAuthMessages() {
+        _authError.value = null
+        _authStatusMessage.value = null
+    }
+
+    fun signInWithFirebase(email: String, password: String) {
+        val auth = authRepository
+        if (auth == null) {
+            _authError.value = "Firebase Authentication is not initialized."
+            return
+        }
+        _authLoading.value = true
+        _authError.value = null
+        _authStatusMessage.value = null
+
+        auth.signIn(
+            email = email,
+            password = password,
+            onSuccess = { user ->
+                _authLoading.value = false
+                handleAuthStateChanged(user)
+            },
+            onError = { err ->
+                _authLoading.value = false
+                _authError.value = err
+            }
+        )
+    }
+
+    fun registerWithFirebase(
+        fullName: String,
+        email: String,
+        password: String,
+        onRegistered: () -> Unit = {}
+    ) {
+        val auth = authRepository
+        if (auth == null) {
+            _authError.value = "Firebase Authentication is not initialized."
+            return
+        }
+        _authLoading.value = true
+        _authError.value = null
+        _authStatusMessage.value = null
+
+        auth.signUp(
+            fullName = fullName,
+            email = email,
+            password = password,
+            onSuccess = { user ->
+                _authLoading.value = false
+                val current = _profile.value ?: repository.getInitialProfile()
+                _profile.value = current.copy(
+                    name = fullName.trim().ifEmpty { user.displayName },
+                    email = user.email.ifEmpty { email.trim() }
+                )
+                onRegistered()
+            },
+            onError = { err ->
+                _authLoading.value = false
+                _authError.value = err
+            }
+        )
+    }
+
+    fun sendPasswordReset(email: String) {
+        val auth = authRepository
+        if (auth == null) {
+            _authError.value = "Firebase Authentication is not initialized."
+            return
+        }
+        _authLoading.value = true
+        _authError.value = null
+        _authStatusMessage.value = null
+
+        auth.sendPasswordReset(
+            email = email,
+            onSuccess = {
+                _authLoading.value = false
+                _authStatusMessage.value = "Password reset email sent to ${email.trim()}."
+            },
+            onError = { err ->
+                _authLoading.value = false
+                _authError.value = err
+            }
+        )
+    }
+
+    fun sendEmailVerification() {
+        val auth = authRepository ?: return
+        auth.sendEmailVerification(
+            onSuccess = {
+                _authStatusMessage.value = "Verification email sent. Please check your inbox."
+            },
+            onError = { err ->
+                _authError.value = err
+            }
+        )
+    }
+
+    // Auth / Onboarding
     fun completePrototypeLogin(name: String, email: String) {
         val current = _profile.value ?: repository.getInitialProfile()
         _profile.value = current.copy(
@@ -91,8 +330,13 @@ class SafarGoViewModel(
         _isAuthenticated.value = true
     }
 
+    fun signOut() {
+        authRepository?.signOut()
+        handleAuthStateChanged(null)
+    }
+
     fun signOutPrototype() {
-        _isAuthenticated.value = false
+        signOut()
     }
 
     // Explore & Destinations
@@ -177,6 +421,14 @@ class SafarGoViewModel(
             )
             _trips.value = listOf(created) + list
             _selectedTripId.value = created.id
+            activeUid?.let { uid ->
+                firestoreRepository?.createTrip(
+                    uid = uid,
+                    trip = created,
+                    onSuccess = {},
+                    onError = {}
+                )
+            }
         } else {
             _trips.value = list.map {
                 if (it.id == editingId) {
@@ -378,10 +630,19 @@ class SafarGoViewModel(
         _notifications.value = _notifications.value.orEmpty().map {
             if (it.id == id) it.copy(isRead = true) else it
         }
+        if (activeUid != null) {
+            firestoreRepository?.markNotificationRead(id, onSuccess = {}, onError = {})
+        }
     }
 
     fun markAllNotificationsRead() {
-        _notifications.value = _notifications.value.orEmpty().map { it.copy(isRead = true) }
+        val list = _notifications.value.orEmpty()
+        _notifications.value = list.map { it.copy(isRead = true) }
+        if (activeUid != null) {
+            list.filter { !it.isRead }.forEach { item ->
+                firestoreRepository?.markNotificationRead(item.id, onSuccess = {}, onError = {})
+            }
+        }
     }
 
     // Profile & Settings
@@ -392,23 +653,72 @@ class SafarGoViewModel(
         language: String
     ) {
         val current = _profile.value ?: return
-        _profile.value = current.copy(
+        val updated = current.copy(
             name = name.trim().ifEmpty { current.name },
             homeCity = homeCity.trim().ifEmpty { current.homeCity },
             travelStyle = travelStyle.trim().ifEmpty { current.travelStyle },
             language = language.trim().ifEmpty { current.language }
         )
+        _profile.value = updated
+        persistProfileToFirebase(updated, syncDisplayName = true)
     }
 
     fun setNotificationsEnabled(enabled: Boolean) {
-        _profile.value = _profile.value?.copy(notificationsEnabled = enabled)
+        val updated = _profile.value?.copy(notificationsEnabled = enabled) ?: return
+        _profile.value = updated
+        persistProfileToFirebase(updated, syncDisplayName = false)
     }
 
     fun setLocationSharingEnabled(enabled: Boolean) {
-        _profile.value = _profile.value?.copy(locationSharingEnabled = enabled)
+        val updated = _profile.value?.copy(locationSharingEnabled = enabled) ?: return
+        _profile.value = updated
+        persistProfileToFirebase(updated, syncDisplayName = false)
     }
 
     fun setThemeMode(mode: AppThemeMode) {
-        _profile.value = _profile.value?.copy(themeMode = mode)
+        val updated = _profile.value?.copy(themeMode = mode) ?: return
+        _profile.value = updated
+        persistProfileToFirebase(updated, syncDisplayName = false)
+    }
+
+    private fun persistProfileToFirebase(updated: UserProfile, syncDisplayName: Boolean) {
+        val uid = activeUid ?: return
+        if (syncDisplayName) {
+            authRepository?.updateDisplayName(updated.name, onSuccess = {}, onError = {})
+        }
+        _isSyncingProfile.value = true
+        _profileSyncMessage.value = null
+        firestoreRepository?.saveUserProfile(
+            uid = uid,
+            profile = updated,
+            onSuccess = {
+                if (activeUid != uid) return@saveUserProfile
+                _isSyncingProfile.value = false
+                _profileSyncMessage.value = "Profile saved to SafarGo cloud."
+            },
+            onError = { err ->
+                if (activeUid != uid) return@saveUserProfile
+                _isSyncingProfile.value = false
+                _profileSyncMessage.value = err
+            }
+        )
+    }
+
+    companion object {
+        private fun createDefaultAuthRepository(): AuthRepository? {
+            return try {
+                FirebaseAuthRepository()
+            } catch (_: IllegalStateException) {
+                null
+            }
+        }
+
+        private fun createDefaultFirestoreRepository(): FirestoreRepository? {
+            return try {
+                FirebaseFirestoreRepository()
+            } catch (_: IllegalStateException) {
+                null
+            }
+        }
     }
 }
