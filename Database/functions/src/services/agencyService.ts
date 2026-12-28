@@ -71,11 +71,14 @@ export async function addAgencyMember(params: {
   email: string;
   role: "franchise_admin" | "franchise_staff";
 }): Promise<AgencyMember> {
-  // Validate authorization: either Main Admin or Franchise Admin for this specific agency
+  // Validate authorization: either Main Admin or Franchise Admin for this specific agency.
+  // Only Main Admin may assign the franchise_admin role to prevent privilege escalation.
   if (params.callerRole === ROLES.MAIN_ADMIN) {
     // Authorized
   } else if (params.callerRole === ROLES.FRANCHISE_ADMIN && params.callerAgencyId === params.agencyId) {
-    // Authorized
+    if (params.role === ROLES.FRANCHISE_ADMIN) {
+      throw new AppError("permission-denied", "Only Main Admins may assign the franchise_admin role.");
+    }
   } else {
     throw new AppError("permission-denied", "Not authorized to manage staff for this agency.");
   }

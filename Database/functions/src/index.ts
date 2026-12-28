@@ -1,6 +1,15 @@
 import { onCall, HttpsError } from "firebase-functions/v2/https";
 import * as functionsV1 from "firebase-functions/v1";
-import { assertAuthenticated, assertMainAdmin, assertFranchiseAccess } from "./middleware/auth";
+import {
+  assertAuthenticated,
+  assertMainAdmin,
+  assertFranchiseAccess,
+  verifyAppCheck,
+} from "./middleware/auth";
+import { assertRateLimit } from "./middleware/rateLimit";
+
+// App Check readiness flag (defaults to false; do not enforce until Android App Check is configured)
+const ENFORCE_APP_CHECK = process.env.ENFORCE_APP_CHECK === "true";
 import { handleFunctionError } from "./utils/errors";
 import {
   UpdateProfileSchema,
@@ -13,6 +22,9 @@ import {
   AiItineraryRequestSchema,
   CreateBookingSchema,
   ConfirmBookingProviderSchema,
+  GetBookingSchema,
+  ListBookingsSchema,
+  CancelBookingSchema,
   CreateGroupExpenseSchema,
   TriggerSosSchema,
   UpdateLiveLocationSchema,
@@ -168,7 +180,14 @@ export const shareTrip = onCall(async (request) => {
 
 export const generateAiItinerarySuggestion = onCall(async (request) => {
   try {
-    assertAuthenticated(request);
+    verifyAppCheck(request, ENFORCE_APP_CHECK);
+    const caller = assertAuthenticated(request);
+    await assertRateLimit({
+      action: "generateAiItinerarySuggestion",
+      identifier: caller.uid,
+      maxRequests: 10,
+      windowMs: 60_000,
+    });
     const parsed = AiItineraryRequestSchema.safeParse(request.data);
     if (!parsed.success) {
       throw new HttpsError("invalid-argument", parsed.error.issues[0]?.message || "Invalid AI prompt input.");
@@ -187,7 +206,14 @@ export const generateAiItinerarySuggestion = onCall(async (request) => {
 
 export const createBooking = onCall(async (request) => {
   try {
+    verifyAppCheck(request, ENFORCE_APP_CHECK);
     const caller = assertAuthenticated(request);
+    await assertRateLimit({
+      action: "createBooking",
+      identifier: caller.uid,
+      maxRequests: 10,
+      windowMs: 60_000,
+    });
     const parsed = CreateBookingSchema.safeParse(request.data);
     if (!parsed.success) {
       throw new HttpsError("invalid-argument", parsed.error.issues[0]?.message || "Invalid booking payload.");
@@ -232,6 +258,77 @@ export const confirmBookingProvider = onCall(async (request) => {
     });
 
     return { success: true, message: "Booking confirmed with provider." };
+  } catch (err) {
+    handleFunctionError(err);
+  }
+});
+
+export const getBookingById = onCall(async (request) => {
+  try {
+    const caller = assertAuthenticated(request);
+    const parsed = GetBookingSchema.safeParse(request.data);
+    if (!parsed.success) {
+      throw new HttpsError("invalid-argument", parsed.error.issues[0]?.message || "Invalid input.");
+    }
+
+    const booking = await bookingService.getBookingById({
+      bookingId: parsed.data.bookingId,
+      callerUid: caller.uid,
+      callerRole: caller.role,
+      callerAgencyId: caller.agencyId,
+    });
+
+    return { success: true, booking };
+  } catch (err) {
+    handleFunctionError(err);
+  }
+});
+
+export const listBookings = onCall(async (request) => {
+  try {
+    const caller = assertAuthenticated(request);
+    const parsed = ListBookingsSchema.safeParse(request.data || {});
+    if (!parsed.success) {
+      throw new HttpsError("invalid-argument", parsed.error.issues[0]?.message || "Invalid input.");
+    }
+
+    const bookings = await bookingService.listBookings({
+      callerUid: caller.uid,
+      callerRole: caller.role,
+      callerAgencyId: caller.agencyId,
+      limit: parsed.data.limit,
+    });
+
+    return { success: true, bookings };
+  } catch (err) {
+    handleFunctionError(err);
+  }
+});
+
+export const cancelBooking = onCall(async (request) => {
+  try {
+    verifyAppCheck(request, ENFORCE_APP_CHECK);
+    const caller = assertAuthenticated(request);
+    await assertRateLimit({
+      action: "cancelBooking",
+      identifier: caller.uid,
+      maxRequests: 10,
+      windowMs: 60_000,
+    });
+    const parsed = CancelBookingSchema.safeParse(request.data);
+    if (!parsed.success) {
+      throw new HttpsError("invalid-argument", parsed.error.issues[0]?.message || "Invalid input.");
+    }
+
+    const booking = await bookingService.cancelBooking({
+      bookingId: parsed.data.bookingId,
+      callerUid: caller.uid,
+      callerRole: caller.role,
+      callerAgencyId: caller.agencyId,
+      reason: parsed.data.reason,
+    });
+
+    return { success: true, booking };
   } catch (err) {
     handleFunctionError(err);
   }
@@ -327,7 +424,14 @@ export const createGroupExpense = onCall(async (request) => {
 
 export const triggerSafetySos = onCall(async (request) => {
   try {
+    verifyAppCheck(request, ENFORCE_APP_CHECK);
     const caller = assertAuthenticated(request);
+    await assertRateLimit({
+      action: "triggerSafetySos",
+      identifier: caller.uid,
+      maxRequests: 5,
+      windowMs: 60_000,
+    });
     const parsed = TriggerSosSchema.safeParse(request.data);
     if (!parsed.success) {
       throw new HttpsError("invalid-argument", parsed.error.issues[0]?.message || "Invalid SOS payload.");
@@ -349,7 +453,14 @@ export const triggerSafetySos = onCall(async (request) => {
 
 export const updateLiveLocation = onCall(async (request) => {
   try {
+    verifyAppCheck(request, ENFORCE_APP_CHECK);
     const caller = assertAuthenticated(request);
+    await assertRateLimit({
+      action: "updateLiveLocation",
+      identifier: caller.uid,
+      maxRequests: 60,
+      windowMs: 60_000,
+    });
     const parsed = UpdateLiveLocationSchema.safeParse(request.data);
     if (!parsed.success) {
       throw new HttpsError("invalid-argument", parsed.error.issues[0]?.message || "Invalid location payload.");
