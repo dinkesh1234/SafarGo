@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://safargo.internal/schemas/dynamic_travel_data.schema.json",
+  "title": "SafarGo Dynamic Travel Data (Weather, Prices, Schedules, Availability)",
+  "version": "1.0.0",
+  "type": "object",
+  "required": [
+    "id",
+    "entity_id",
+    "data_type",
+    "payload",
+    "source_name",
+    "source_url",
+    "license",
+    "observed_at",
+    "expires_at",
+    "verification_status",
+    "schema_version"
+  ],
+  "properties": {
+    "id": { "type": "string", "minLength": 2 },
+    "entity_id": { "type": "string", "minLength": 2 },
+    "data_type": { "type": "string", "enum": ["weather", "price", "transport_schedule", "availability", "advisory"] },
+    "payload": { "type": "object" },
+    "source_name": { "type": "string" },
+    "source_url": { "type": "string", "pattern": "^https?://" },
+    "license": { "type": "string" },
+    "observed_at": { "type": "string" },
+    "expires_at": { "type": "string" },
+    "verification_status": { "type": "string", "enum": ["verified", "unverified", "synthetic_fixture"] },
+    "schema_version": { "type": "string", "const": "1.0.0" }
+  }
+}

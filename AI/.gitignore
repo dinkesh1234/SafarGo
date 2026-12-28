@@ -1,0 +1,34 @@
+# Python / virtual environments
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Model weights & generated artifacts
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.onnx
+*.gguf
+*.ckpt
+*.h5
+
+# Credentials & local secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Caches & temporary files
+.cache/
+tmp/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
