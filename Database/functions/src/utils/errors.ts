@@ -1,4 +1,5 @@
 import { HttpsError, FunctionsErrorCode } from "firebase-functions/v2/https";
+import { logger } from "./logger";
 
 export class AppError extends Error {
   public readonly code: FunctionsErrorCode;
@@ -24,7 +25,9 @@ export function handleFunctionError(err: unknown): never {
   if (err instanceof AppError) {
     throw err.toHttpsError();
   }
-  const errorMessage = err instanceof Error ? err.message : "An unexpected internal error occurred.";
-  throw new HttpsError("internal", errorMessage);
+  logger.error("Unhandled internal function error", {
+    error: err instanceof Error ? err.message : String(err),
+  });
+  throw new HttpsError("internal", "An unexpected internal error occurred.");
 }
 

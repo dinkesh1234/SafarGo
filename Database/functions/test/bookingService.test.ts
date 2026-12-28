@@ -20,9 +20,46 @@ vi.mock("../src/config/firebase", () => {
 
   return {
     db: {
-      collection: (collectionName: string) => ({
-        doc: (docId?: string) => makeDocRef(collectionName, docId ?? "generated_booking_id"),
-      }),
+      collection: (collectionName: string) => {
+        const makeQuery = (filters: Array<{ field: string; value: unknown }>, limitCount?: number) => ({
+          where: (field: string, _op: string, value: unknown) =>
+            makeQuery([...filters, { field, value }], limitCount),
+          orderBy: () => makeQuery(filters, limitCount),
+          limit: (n: number) => makeQuery(filters, n),
+          get: async () => {
+            let docs = Array.from(mockStore.entries())
+              .filter(([path]) => path.startsWith(`${collectionName}/`))
+              .map(([, data]) => data)
+              .filter((data) => filters.every((f) => data[f.field] === f.value))
+              .sort((a, b) => Number(b.createdAt ?? 0) - Number(a.createdAt ?? 0));
+            if (limitCount !== undefined) {
+              docs = docs.slice(0, limitCount);
+            }
+            return {
+              docs: docs.map((data) => ({ exists: true, data: () => data })),
+            };
+          },
+        });
+
+        return {
+          doc: (docId?: string) => {
+            const ref = makeDocRef(collectionName, docId ?? "generated_booking_id");
+            return {
+              ...ref,
+              get: async () => {
+                const docData = mockStore.get(ref.path);
+                return {
+                  exists: docData !== undefined,
+                  data: () => docData,
+                };
+              },
+            };
+          },
+          where: (field: string, _op: string, value: unknown) => makeQuery([{ field, value }]),
+          orderBy: () => makeQuery([]),
+          limit: (n: number) => makeQuery([], n),
+        };
+      },
       runTransaction: async (
         updateFunction: (tx: {
           get: (ref: { path: string }) => Promise<{ exists: boolean; data: () => Record<string, unknown> | undefined }>;
@@ -65,7 +102,13 @@ vi.mock("../src/config/firebase", () => {
   };
 });
 
-import { createBookingTransaction, verifyAndConfirmProviderBooking } from "../src/services/bookingService";
+import {
+  cancelBooking,
+  createBookingTransaction,
+  getBookingById,
+  listBookings,
+  verifyAndConfirmProviderBooking,
+} from "../src/services/bookingService";
 
 const baseParams = {
   userId: "user_1",
@@ -501,5 +544,208 @@ describe("Booking Business Rules & Franchise Isolation Unit Tests", () => {
     ).rejects.toMatchObject({ code: "failed-precondition" });
 
     expect(mockTransactionSet).not.toHaveBeenCalled();
+  });
+
+  it("enforces package maxParticipants availability in createBookingTransaction", async () => {
+    mockStore.set(`${COLLECTIONS.TRAVEL_PACKAGES}/pkg_small`, {
+      pricePerPerson: 250,
+      maxParticipants: 1,
+    });
+
+    await expect(
+      createBookingTransaction({
+        ...baseParams,
+        type: "package",
+        targetId: "pkg_small",
+      })
+    ).rejects.toMatchObject({ code: "failed-precondition" });
+
+    expect(mockTransactionSet).not.toHaveBeenCalled();
+  });
+
+  it("tracks cumulative bookedParticipants and releases seats on cancellation", async () => {
+    mockStore.set(`${COLLECTIONS.TRAVEL_PACKAGES}/pkg_cap`, {
+      pricePerPerson: 200,
+      maxParticipants: 4,
+      bookedParticipants: 2,
+    });
+
+    const created = await createBookingTransaction({
+      ...baseParams,
+      idempotencyKey: "idem_cap_1",
+      type: "package",
+      targetId: "pkg_cap",
+    });
+    expect(created.totalAmount).toBe(400);
+    expect(mockTransactionUpdate).toHaveBeenCalledWith(
+      `${COLLECTIONS.TRAVEL_PACKAGES}/pkg_cap`,
+      expect.objectContaining({ bookedParticipants: 4 })
+    );
+
+    // Simulate the reserved seats persisted in Firestore before attempting a second booking
+    mockStore.set(`${COLLECTIONS.TRAVEL_PACKAGES}/pkg_cap`, {
+      pricePerPerson: 200,
+      maxParticipants: 4,
+      bookedParticipants: 4,
+    });
+
+    await expect(
+      createBookingTransaction({
+        ...baseParams,
+        idempotencyKey: "idem_cap_2",
+        type: "package",
+        targetId: "pkg_cap",
+      })
+    ).rejects.toMatchObject({ code: "failed-precondition" });
+
+    mockTransactionUpdate.mockReset();
+    mockStore.set(`${COLLECTIONS.BOOKINGS}/bk_cap_cancel`, {
+      id: "bk_cap_cancel",
+      userId: "user_1",
+      type: "package",
+      targetId: "pkg_cap",
+      title: "Capacity Package",
+      bookingStatus: BOOKING_STATUS.PENDING,
+      paymentStatus: "unpaid",
+      passengerDetails: baseParams.passengers,
+    });
+
+    await cancelBooking({
+      bookingId: "bk_cap_cancel",
+      callerUid: "user_1",
+      callerRole: ROLES.CUSTOMER,
+    });
+
+    expect(mockTransactionUpdate).toHaveBeenCalledWith(
+      `${COLLECTIONS.TRAVEL_PACKAGES}/pkg_cap`,
+      expect.objectContaining({ bookedParticipants: 2 })
+    );
+  });
+
+  it("blocks invalid status transitions from refunded and failed bookings", async () => {
+    mockStore.set(`${COLLECTIONS.BOOKINGS}/book_refunded`, {
+      id: "book_refunded",
+      userId: "cust_1",
+      title: "Refunded Trip",
+      bookingStatus: BOOKING_STATUS.REFUNDED,
+    });
+
+    await expect(
+      verifyAndConfirmProviderBooking({
+        bookingId: "book_refunded",
+        providerReference: "prov_ref_9",
+        status: BOOKING_STATUS.CONFIRMED,
+        callerUid: "admin_1",
+        callerRole: ROLES.MAIN_ADMIN,
+      })
+    ).rejects.toMatchObject({ code: "failed-precondition" });
+
+    mockStore.set(`${COLLECTIONS.BOOKINGS}/book_failed`, {
+      id: "book_failed",
+      userId: "cust_1",
+      title: "Failed Trip",
+      bookingStatus: BOOKING_STATUS.FAILED,
+    });
+
+    await expect(
+      verifyAndConfirmProviderBooking({
+        bookingId: "book_failed",
+        providerReference: "prov_ref_10",
+        status: BOOKING_STATUS.CONFIRMED,
+        callerUid: "admin_1",
+        callerRole: ROLES.MAIN_ADMIN,
+      })
+    ).rejects.toMatchObject({ code: "failed-precondition" });
+  });
+
+  it("enforces user and agency authorization on getBookingById", async () => {
+    mockStore.set(`${COLLECTIONS.BOOKINGS}/bk_auth_1`, {
+      id: "bk_auth_1",
+      userId: "owner_1",
+      agencyId: "agency_delhi",
+      bookingStatus: BOOKING_STATUS.PENDING,
+    });
+
+    await expect(
+      getBookingById({ bookingId: "bk_auth_1", callerUid: "owner_1", callerRole: ROLES.CUSTOMER })
+    ).resolves.toMatchObject({ id: "bk_auth_1" });
+
+    await expect(
+      getBookingById({
+        bookingId: "bk_auth_1",
+        callerUid: "fa_delhi",
+        callerRole: ROLES.FRANCHISE_ADMIN,
+        callerAgencyId: "agency_delhi",
+      })
+    ).resolves.toMatchObject({ id: "bk_auth_1" });
+
+    await expect(
+      getBookingById({ bookingId: "bk_auth_1", callerUid: "other_user", callerRole: ROLES.CUSTOMER })
+    ).rejects.toMatchObject({ code: "permission-denied" });
+
+    await expect(
+      getBookingById({
+        bookingId: "bk_auth_1",
+        callerUid: "fa_mumbai",
+        callerRole: ROLES.FRANCHISE_ADMIN,
+        callerAgencyId: "agency_mumbai",
+      })
+    ).rejects.toMatchObject({ code: "permission-denied" });
+  });
+
+  it("scopes listBookings strictly by caller role and agency", async () => {
+    mockStore.set(`${COLLECTIONS.BOOKINGS}/bk_1`, {
+      id: "bk_1",
+      userId: "u1",
+      agencyId: "agency_delhi",
+      createdAt: 100,
+    });
+    mockStore.set(`${COLLECTIONS.BOOKINGS}/bk_2`, {
+      id: "bk_2",
+      userId: "u2",
+      agencyId: "agency_mumbai",
+      createdAt: 200,
+    });
+
+    const u1Bookings = await listBookings({ callerUid: "u1", callerRole: ROLES.CUSTOMER });
+    expect(u1Bookings.map((b) => b.id)).toEqual(["bk_1"]);
+
+    const delhiBookings = await listBookings({
+      callerUid: "fa_delhi",
+      callerRole: ROLES.FRANCHISE_ADMIN,
+      callerAgencyId: "agency_delhi",
+    });
+    expect(delhiBookings.map((b) => b.id)).toEqual(["bk_1"]);
+
+    const allBookings = await listBookings({ callerUid: "admin_1", callerRole: ROLES.MAIN_ADMIN });
+    expect(allBookings.map((b) => b.id)).toEqual(["bk_2", "bk_1"]);
+  });
+
+  it("cancels booking transactionally without forging paymentStatus or refund status", async () => {
+    mockStore.set(`${COLLECTIONS.BOOKINGS}/bk_cancel_1`, {
+      id: "bk_cancel_1",
+      userId: "u1",
+      agencyId: "agency_delhi",
+      title: "Goa Trip",
+      bookingStatus: BOOKING_STATUS.PENDING,
+      paymentStatus: "unpaid",
+    });
+
+    await expect(
+      cancelBooking({ bookingId: "bk_cancel_1", callerUid: "stranger", callerRole: ROLES.CUSTOMER })
+    ).rejects.toMatchObject({ code: "permission-denied" });
+
+    const cancelled = await cancelBooking({
+      bookingId: "bk_cancel_1",
+      callerUid: "u1",
+      callerRole: ROLES.CUSTOMER,
+      reason: "Plans changed",
+    });
+
+    expect(cancelled.bookingStatus).toBe(BOOKING_STATUS.CANCELLED);
+    expect(cancelled.paymentStatus).toBe("unpaid");
+    expect(mockTransactionUpdate).toHaveBeenCalledTimes(1);
+    expect(mockTransactionSet).toHaveBeenCalledTimes(1);
+    expect(mockRecordAuditLog).toHaveBeenCalledTimes(1);
   });
 });

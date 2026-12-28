@@ -128,6 +128,19 @@ describe("Agency & Franchise Service Unit Tests", () => {
       })
     ).rejects.toMatchObject({ code: "permission-denied" });
 
+    // Franchise admin must not be able to promote another user to franchise_admin
+    await expect(
+      addAgencyMember({
+        callerUid: "fa_delhi",
+        callerRole: ROLES.FRANCHISE_ADMIN,
+        callerAgencyId: "agency_delhi",
+        agencyId: "agency_delhi",
+        memberUid: "staff_2",
+        email: "peer@example.com",
+        role: "franchise_admin",
+      })
+    ).rejects.toMatchObject({ code: "permission-denied" });
+
     const member = await addAgencyMember({
       callerUid: "fa_delhi",
       callerRole: ROLES.FRANCHISE_ADMIN,

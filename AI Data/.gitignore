@@ -1,0 +1,40 @@
+# Large datasets & generated splits
+Raw/*
+!Raw/.gitkeep
+Cleaned/*
+!Cleaned/.gitkeep
+Verified/*
+!Verified/.gitkeep
+Training/*
+!Training/.gitkeep
+Validation/*
+!Validation/.gitkeep
+Evaluation/*
+!Evaluation/.gitkeep
+Knowledge/*
+!Knowledge/.gitkeep
+Metadata/*
+!Metadata/.gitkeep
+Quarantine/*
+!Quarantine/.gitkeep
+
+# Temporary, archive, & cache files
+*.parquet
+*.arrow
+*.db
+*.sqlite
+*.zip
+*.tar.gz
+*.pbf
+*.osm
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+
+# Credentials & sensitive data (must never be stored here)
+.env
+.env.*
+*.pem
+*.key
+secrets/

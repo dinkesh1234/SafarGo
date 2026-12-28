@@ -106,6 +106,19 @@ export const ConfirmBookingProviderSchema = z.object({
   status: z.enum([BOOKING_STATUS.CONFIRMED, BOOKING_STATUS.FAILED, BOOKING_STATUS.CANCELLED]),
 });
 
+export const GetBookingSchema = z.object({
+  bookingId: z.string().trim().min(1, "Booking ID is required"),
+});
+
+export const ListBookingsSchema = z.object({
+  limit: z.number().int().min(1).max(100).default(20),
+});
+
+export const CancelBookingSchema = z.object({
+  bookingId: z.string().trim().min(1, "Booking ID is required"),
+  reason: z.string().trim().max(300).optional(),
+});
+
 // --- Group Expense Schemas ---
 export const SplitItemSchema = z.object({
   userId: z.string().trim().min(1),

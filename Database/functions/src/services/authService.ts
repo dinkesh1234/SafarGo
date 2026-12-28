@@ -7,14 +7,26 @@ import { AppError } from "../utils/errors";
 import { recordAuditLog } from "../middleware/audit";
 import { logger } from "../utils/logger";
 
+function isAlreadyExistsError(err: unknown): boolean {
+  if (!err || typeof err !== "object") return false;
+  const record = err as { code?: unknown; message?: unknown };
+  return (
+    record.code === 6 ||
+    record.code === "already-exists" ||
+    record.code === "ALREADY_EXISTS" ||
+    (typeof record.message === "string" && record.message.toUpperCase().includes("ALREADY_EXISTS"))
+  );
+}
+
 export async function initializeUserProfile(userRecord: {
   uid: string;
   email?: string;
   displayName?: string;
   phoneNumber?: string;
-}): Promise<void> {
+}): Promise<{ created: boolean; durationMs: number }> {
+  const startedAt = Date.now();
   const userRef = db.collection(COLLECTIONS.USERS).doc(userRecord.uid);
-  const now = Date.now();
+  const now = startedAt;
 
   const profile: UserProfile = {
     uid: userRecord.uid,
@@ -34,10 +46,53 @@ export async function initializeUserProfile(userRecord: {
     updatedAt: now,
   };
 
-  await userRef.set(profile, { merge: true });
-  // Also set default custom claim
+  // Use atomic create() for zero-read idempotency: retries will not overwrite
+  // updated preferences, createdAt, or promoted custom roles.
+  try {
+    await userRef.create(profile);
+  } catch (err) {
+    if (isAlreadyExistsError(err)) {
+      // Repair path: if a prior invocation created the Firestore doc but failed
+      // before setting custom claims, populate the missing role claim without
+      // overwriting or downgrading an existing promoted role.
+      if (typeof auth.getUser === "function") {
+        try {
+          const authUser = await auth.getUser(userRecord.uid);
+          if (!authUser.customClaims?.role) {
+            const existingDoc = await userRef.get();
+            const existingData = existingDoc.data() as Partial<UserProfile> | undefined;
+            const roleToRestore = existingData?.role || ROLES.CUSTOMER;
+            const claims: Record<string, unknown> = { role: roleToRestore };
+            if (existingData?.agencyId) {
+              claims.agencyId = existingData.agencyId;
+            }
+            await auth.setCustomUserClaims(userRecord.uid, claims);
+            logger.info("Repaired missing custom claims on retry", {
+              uid: userRecord.uid,
+              role: roleToRestore,
+            });
+          }
+        } catch (repairErr) {
+          logger.error("Failed to verify/repair custom claims on retry", {
+            uid: userRecord.uid,
+            error: repairErr instanceof Error ? repairErr.message : String(repairErr),
+          });
+        }
+      }
+      const durationMs = Date.now() - startedAt;
+      logger.info("User profile already initialized; skipping duplicate provisioning", {
+        uid: userRecord.uid,
+        durationMs,
+      });
+      return { created: false, durationMs };
+    }
+    throw err;
+  }
+
   await auth.setCustomUserClaims(userRecord.uid, { role: ROLES.CUSTOMER });
-  logger.info("Initialized user profile and claims", { uid: userRecord.uid });
+  const durationMs = Date.now() - startedAt;
+  logger.info("Initialized user profile and claims", { uid: userRecord.uid, durationMs });
+  return { created: true, durationMs };
 }
 
 export async function updateUserProfile(
@@ -49,8 +104,9 @@ export async function updateUserProfile(
     emergencyContacts?: UserProfile["emergencyContacts"];
   }
 ): Promise<void> {
+  const startedAt = Date.now();
   const updatePayload: Record<string, unknown> = {
-    updatedAt: Date.now(),
+    updatedAt: startedAt,
   };
 
   if (data.displayName !== undefined) updatePayload.displayName = data.displayName;
@@ -59,7 +115,7 @@ export async function updateUserProfile(
   if (data.emergencyContacts !== undefined) updatePayload.emergencyContacts = data.emergencyContacts;
 
   await db.collection(COLLECTIONS.USERS).doc(uid).set(updatePayload, { merge: true });
-  logger.info("User profile updated", { uid });
+  logger.info("User profile updated", { uid, durationMs: Date.now() - startedAt });
 }
 
 function safeTimingCompare(input: string, target: string): boolean {
@@ -162,15 +218,31 @@ export async function setUserRole(params: {
     claims.agencyId = params.agencyId;
   }
 
-  await auth.setCustomUserClaims(params.targetUid, claims);
-
   const updatePayload: Record<string, unknown> = {
     role: params.role,
     agencyId: params.agencyId ? params.agencyId : admin.firestore.FieldValue.delete(),
     updatedAt: Date.now(),
   };
 
-  await db.collection(COLLECTIONS.USERS).doc(params.targetUid).set(updatePayload, { merge: true });
+  const [claimsResult, profileResult] = await Promise.allSettled([
+    auth.setCustomUserClaims(params.targetUid, claims),
+    db.collection(COLLECTIONS.USERS).doc(params.targetUid).set(updatePayload, { merge: true }),
+  ]);
+
+  if (claimsResult.status === "rejected" || profileResult.status === "rejected") {
+    logger.error("Partial failure in setUserRole", {
+      targetUid: params.targetUid,
+      role: params.role,
+      claimsUpdated: claimsResult.status === "fulfilled",
+      profileUpdated: profileResult.status === "fulfilled",
+    });
+    if (claimsResult.status === "rejected") {
+      throw claimsResult.reason;
+    }
+    if (profileResult.status === "rejected") {
+      throw profileResult.reason;
+    }
+  }
 
   await recordAuditLog({
     action: "ASSIGN_ROLE",
@@ -190,24 +262,42 @@ export async function handleAccountDeletionRequest(callerUid: string): Promise<v
     throw new AppError("not-found", "User profile not found.");
   }
 
-  // Soft-delete user profile to preserve booking audit trails while redacting personal details
-  await userRef.set(
-    {
-      displayName: "Deleted User",
-      email: "deleted@safargo.internal",
-      phoneNumber: null,
-      emergencyContacts: [],
-      disabled: true,
-      updatedAt: Date.now(),
-    },
-    { merge: true }
-  );
-
   const actualRole = (userDoc.data()?.role as string) || ROLES.CUSTOMER;
 
-  // Disable account in Firebase Auth and revoke existing refresh tokens
-  await auth.updateUser(callerUid, { disabled: true });
-  await auth.revokeRefreshTokens(callerUid);
+  // Soft-delete profile, disable Auth user, and revoke refresh tokens in parallel
+  // with explicit partial-failure reporting.
+  const [profileResult, disableResult, revokeResult] = await Promise.allSettled([
+    userRef.set(
+      {
+        displayName: "Deleted User",
+        email: "deleted@safargo.internal",
+        phoneNumber: null,
+        emergencyContacts: [],
+        disabled: true,
+        updatedAt: Date.now(),
+      },
+      { merge: true }
+    ),
+    auth.updateUser(callerUid, { disabled: true }),
+    auth.revokeRefreshTokens(callerUid),
+  ]);
+
+  if (
+    profileResult.status === "rejected" ||
+    disableResult.status === "rejected" ||
+    revokeResult.status === "rejected"
+  ) {
+    logger.error("Partial failure in handleAccountDeletionRequest", {
+      callerUid,
+      profileRedacted: profileResult.status === "fulfilled",
+      authDisabled: disableResult.status === "fulfilled",
+      tokensRevoked: revokeResult.status === "fulfilled",
+    });
+    const firstFailure = [disableResult, revokeResult, profileResult].find(
+      (r): r is PromiseRejectedResult => r.status === "rejected"
+    );
+    throw firstFailure ? firstFailure.reason : new Error("Account deletion incomplete.");
+  }
 
   await recordAuditLog({
     action: "ACCOUNT_DELETION_REQUESTED",
