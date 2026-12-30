@@ -68,6 +68,18 @@ def _scan_value(value: Any, path: str, findings: list[str]) -> None:
                 findings.append(f"{label}:{path}")
 
 
+def redact_pii_text(text: str) -> tuple[str, bool]:
+    """Redact phone/email/secret PII substrings inside free-text metadata fields."""
+    changed = False
+    out = text
+    for _, pattern in _SECRET_PATTERNS:
+        replaced = pattern.sub("[REDACTED]", out)
+        if replaced != out:
+            changed = True
+            out = replaced
+    return out, changed
+
+
 def scan_and_filter_privacy(record: dict[str, Any]) -> tuple[bool, list[str]]:
     """Return (is_clean, findings). Any finding flags the record for quarantine."""
     findings: list[str] = []

@@ -1,0 +1,97 @@
+{
+  "country": "India",
+  "state": "Sikkim",
+  "state_qid": "Q1505",
+  "local_lang": "ne",
+  "osm_area_iso": "IN-SK",
+  "geonames_admin1": "29",
+  "ourairports_regions": [
+    "IN-SK"
+  ],
+  "bounding_box": {
+    "min_lat": 27.03,
+    "max_lat": 28.17,
+    "min_lon": 87.96,
+    "max_lon": 88.97
+  },
+  "districts": [
+    { "name": "Gangtok", "division": "Sikkim", "qid": "Q113956160", "aliases": ["Gangtok district", "Gangtok", "East Sikkim", "East Sikkim district", "East District", "गान्तोक", "གང་ཏོག་"] },
+    { "name": "Gyalshing", "division": "Sikkim", "qid": "Q611357", "aliases": ["Gyalshing district", "Gyalshing", "Geyzing", "West Sikkim", "West Sikkim district", "West District", "Pelling", "Yuksom"] },
+    { "name": "Mangan", "division": "Sikkim", "qid": "Q1784149", "aliases": ["Mangan district", "Mangan", "North Sikkim", "North Sikkim district", "North District", "Lachung", "Lachen", "Dzongu"] },
+    { "name": "Namchi", "division": "Sikkim", "qid": "Q1805051", "aliases": ["Namchi district", "Namchi", "South Sikkim", "South Sikkim district", "South District", "Ravangla"] },
+    { "name": "Pakyong", "division": "Sikkim", "qid": "Q108803704", "aliases": ["Pakyong district", "Pakyong", "Rongli", "Rhenock", "Aritar", "Zuluk"] },
+    { "name": "Soreng", "division": "Sikkim", "qid": "Q112939132", "aliases": ["Soreng district", "Soreng", "Dentam", "Barsey"] }
+  ],
+  "categories": {
+    "fort": ["Q57821", "Q23413", "Q16748868"],
+    "religious": ["Q44539", "Q842858", "Q32815", "Q16970", "Q5393308", "Q44613", "Q337986"],
+    "cave": ["Q35509"],
+    "waterfall": ["Q34038"],
+    "lake_river": ["Q23397", "Q131681"],
+    "mountain_trek": ["Q8502", "Q46831", "Q39816"],
+    "hill_station": ["Q1170319"],
+    "museum": ["Q33506"],
+    "wildlife_sanctuary": ["Q179049", "Q22698"],
+    "national_park": ["Q46169"],
+    "monument": ["Q4989906", "Q839954", "Q570116"],
+    "garden_park": ["Q22698", "Q167346"]
+  },
+  "district_discovery_qids": [
+    "Q57821", "Q23413", "Q16748868", "Q842858", "Q44539", "Q44613", "Q337986",
+    "Q35509", "Q34038", "Q23397", "Q131681", "Q8502", "Q33506", "Q46169",
+    "Q179049", "Q4989906", "Q570116", "Q839954", "Q1170319", "Q32815", "Q16970"
+  ],
+  "type_qid_to_category": {
+    "Q57821": "fort", "Q23413": "fort", "Q16748868": "fort",
+    "Q842858": "religious", "Q44539": "religious", "Q32815": "religious", "Q16970": "religious", "Q5393308": "religious", "Q44613": "religious", "Q337986": "religious",
+    "Q35509": "cave", "Q34038": "waterfall",
+    "Q23397": "lake_river", "Q131681": "lake_river",
+    "Q8502": "mountain_trek", "Q46831": "mountain_trek", "Q39816": "mountain_trek",
+    "Q1170319": "hill_station", "Q33506": "museum",
+    "Q179049": "wildlife_sanctuary", "Q22698": "garden_park", "Q167346": "garden_park",
+    "Q46169": "national_park", "Q4989906": "monument", "Q839954": "heritage_site", "Q570116": "tourist_attraction"
+  },
+  "extra_osm_batches": [
+    [
+      "sikkim_monasteries_passes_glaciers_and_lakes",
+      "tourist_attraction",
+      "nwr[\"natural\"~\"glacier|cave_entrance|hot_spring|spring\"][\"name\"](area.region);nwr[\"mountain_pass\"=\"yes\"][\"name\"](area.region);nwr[\"tourism\"][\"name\"~\"Rumtek|Pemayangtse|Enchey|Tashiding|Dubdi|Ralang|Phodong|Tsomgo|Changu|Gurudongmar|Khecheopalri|Yumthang|Nathu|Jelep|Zuluk|Rabdentse|Singshore|Buddha Park|Namgyal|Do Drul|Zemu|Kangchenjunga\",i](area.region);nwr[\"historic\"][\"name\"~\"Monastery|Gompa|Chorten|Stupa|Ruins|Palace|Coronation|Memorial|Monument|Heritage\",i](area.region);"
+    ],
+    [
+      "sikkim_villages_homestays_and_border_passes",
+      "tourist_attraction",
+      "nwr[\"place\"~\"town|village\"][\"name\"~\"Pelling|Yuksom|Lachung|Lachen|Ravangla|Zuluk|Aritar|Dzongu|Rinchenpong|Kaluk|Okhrey|Uttarey|Hee|Bermiok|Kewzing|Temi|Borong\",i](area.region);nwr[\"barrier\"=\"border_control\"][\"name\"](area.region);nwr[\"tourism\"=\"homestay\"][\"name\"](area.region);"
+    ]
+  ],
+  "flagship_qids": {
+    "Q2605019": "national_park",
+    "Q82019": "mountain_trek",
+    "Q499714": "mountain_trek",
+    "Q2594853": "mountain_trek",
+    "Q8061162": "mountain_trek",
+    "Q542864": "lake_river",
+    "Q2264090": "lake_river",
+    "Q3214979": "lake_river",
+    "Q1546234": "religious",
+    "Q7161856": "religious",
+    "Q5375417": "religious",
+    "Q7687208": "religious",
+    "Q5310691": "religious",
+    "Q7286865": "religious",
+    "Q7186635": "religious",
+    "Q4984160": "religious",
+    "Q2710202": "museum",
+    "Q1244570": "heritage_site",
+    "Q7161579": "hill_station",
+    "Q3065077": "hill_station",
+    "Q3635042": "hill_station",
+    "Q4791117": "hill_station",
+    "Q28173156": "tourist_attraction",
+    "Q7126092": "transportation",
+    "Q17051622": "wildlife_sanctuary",
+    "Q3471769": "wildlife_sanctuary",
+    "Q7497442": "wildlife_sanctuary",
+    "Q16896392": "wildlife_sanctuary",
+    "Q106257541": "wildlife_sanctuary"
+  }
+}

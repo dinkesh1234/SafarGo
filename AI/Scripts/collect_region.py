@@ -110,8 +110,15 @@ def collect_region(
         )
         candidate = cdir / "geoBoundaries-IND-ADM2_simplified.geojson"
         bpath = candidate if candidate.is_file() else None
-    # Prefer current official OSM admin_level=5 polygons if cached for the region (e.g. Rajasthan 41 districts).
-    osm_poly_path = region_paths.cache_dir / f"osm_{state.lower()}_districts.json"
+    # Prefer current official OSM admin_level=5 polygons if cached for the region (e.g. Rajasthan 41, MP 55, UP 75 districts).
+    raw_low = state.lower()
+    slug_low = raw_low.replace(" ", "_")
+    cand_raw = region_paths.cache_dir / f"osm_{raw_low}_districts.json"
+    cand_slug = region_paths.cache_dir / f"osm_{slug_low}_districts.json"
+    if cand_raw.is_file() and (not cand_slug.is_file() or cand_raw.stat().st_size >= cand_slug.stat().st_size):
+        osm_poly_path = cand_raw
+    else:
+        osm_poly_path = cand_slug
     if osm_poly_path.is_file():
         from Processing.regional_verifier import build_updated_gujarat_boundary_index
 
@@ -144,6 +151,7 @@ def collect_region(
                 limit=wikidata_limit,
                 per_district_limit=per_district_wikidata_limit,
                 existing_records=existing,
+                resume=bool(existing),
             )
             wd_records = res.records
             if verify_wikimedia and wd_records:
@@ -192,8 +200,14 @@ def collect_region(
 
         area_iso = region_config.get("osm_area_iso", "IN-MH")
         if not skip_osm:
+            from Collectors.osm_collector import DEFAULT_OVERPASS_BATCHES
+
+            extra_raw = region_config.get("extra_osm_batches") or []
+            osm_batches = None
+            if extra_raw:
+                osm_batches = list(DEFAULT_OVERPASS_BATCHES) + [tuple(b) for b in extra_raw]
             osm = OSMOverpassCollector(cache_dir=region_paths.cache_dir, area_iso=area_iso, country=country, state=state)
-            source_batches["openstreetmap"] = osm.collect().records
+            source_batches["openstreetmap"] = osm.collect(batches=osm_batches).records
         elif region_paths.raw_file("openstreetmap").is_file():
             source_batches["openstreetmap"] = load_jsonl(region_paths.raw_file("openstreetmap"))
 

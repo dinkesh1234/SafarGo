@@ -1,0 +1,92 @@
+{
+  "country": "India",
+  "state": "Mizoram",
+  "state_qid": "Q1502",
+  "local_lang": "lus",
+  "osm_area_iso": "IN-MZ",
+  "geonames_admin1": "31",
+  "ourairports_regions": [
+    "IN-MZ"
+  ],
+  "bounding_box": {
+    "min_lat": 21.92,
+    "max_lat": 24.55,
+    "min_lon": 92.24,
+    "max_lon": 93.46
+  },
+  "districts": [
+    { "name": "Aizawl", "division": "Northern & Central Mizoram", "qid": "Q1947322", "aliases": ["Aizawl district", "Aizawl", "Aijal"] },
+    { "name": "Champhai", "division": "Eastern Mizoram", "qid": "Q1965256", "aliases": ["Champhai district", "Champhai"] },
+    { "name": "Hnahthial", "division": "Southern Mizoram", "qid": "Q86882590", "aliases": ["Hnahthial district", "Hnahthial"] },
+    { "name": "Khawzawl", "division": "Eastern Mizoram", "qid": "Q86882591", "aliases": ["Khawzawl district", "Khawzawl"] },
+    { "name": "Kolasib", "division": "Northern & Central Mizoram", "qid": "Q1947343", "aliases": ["Kolasib district", "Kolasib"] },
+    { "name": "Lawngtlai", "division": "Southern Mizoram", "qid": "Q2086209", "aliases": ["Lawngtlai district", "Lawngtlai", "Chakma Autonomous District Council", "Lai Autonomous District Council"] },
+    { "name": "Lunglei", "division": "Southern Mizoram", "qid": "Q1947352", "aliases": ["Lunglei district", "Lunglei"] },
+    { "name": "Mamit", "division": "Western Mizoram", "qid": "Q751531", "aliases": ["Mamit district", "Mamit"] },
+    { "name": "Saitual", "division": "Northern & Central Mizoram", "qid": "Q86882593", "aliases": ["Saitual district", "Saitual"] },
+    { "name": "Serchhip", "division": "Northern & Central Mizoram", "qid": "Q2086190", "aliases": ["Serchhip district", "Serchhip", "Thenzawl"] },
+    { "name": "Siaha", "division": "Southern Mizoram", "qid": "Q1821714", "aliases": ["Siaha district", "Siaha", "Saiha", "Saiha district", "Mara Autonomous District Council"] }
+  ],
+  "categories": {
+    "fort": ["Q57821", "Q23413", "Q16748868"],
+    "religious": ["Q44539", "Q842858", "Q32815", "Q16970", "Q5393308", "Q44613", "Q337986"],
+    "cave": ["Q35509"],
+    "waterfall": ["Q34038"],
+    "lake_river": ["Q23397", "Q131681"],
+    "mountain_trek": ["Q8502", "Q46831", "Q39816"],
+    "hill_station": ["Q1170319"],
+    "museum": ["Q33506"],
+    "wildlife_sanctuary": ["Q179049", "Q22698"],
+    "national_park": ["Q46169"],
+    "monument": ["Q4989906", "Q839954", "Q570116"],
+    "garden_park": ["Q22698", "Q167346"]
+  },
+  "district_discovery_qids": [
+    "Q57821", "Q23413", "Q16748868", "Q842858", "Q44539", "Q44613", "Q337986",
+    "Q35509", "Q34038", "Q23397", "Q131681", "Q8502", "Q33506", "Q46169",
+    "Q179049", "Q4989906", "Q570116", "Q839954", "Q1170319", "Q32815", "Q16970"
+  ],
+  "type_qid_to_category": {
+    "Q57821": "fort", "Q23413": "fort", "Q16748868": "fort",
+    "Q842858": "religious", "Q44539": "religious", "Q32815": "religious", "Q16970": "religious", "Q5393308": "religious", "Q44613": "religious", "Q337986": "religious",
+    "Q35509": "cave", "Q34038": "waterfall",
+    "Q23397": "lake_river", "Q131681": "lake_river",
+    "Q8502": "mountain_trek", "Q46831": "mountain_trek", "Q39816": "mountain_trek",
+    "Q1170319": "hill_station", "Q33506": "museum",
+    "Q179049": "wildlife_sanctuary", "Q22698": "garden_park", "Q167346": "garden_park",
+    "Q46169": "national_park", "Q4989906": "monument", "Q839954": "heritage_site", "Q570116": "tourist_attraction"
+  },
+  "extra_osm_batches": [
+    [
+      "mizoram_caves_falls_heritage_and_churches",
+      "tourist_attraction",
+      "nwr[\"natural\"=\"cave_entrance\"][\"name\"](area.region);nwr[\"tourism\"][\"name\"~\"Dil|Tlang|Puk|Mual|Vantawng|Phawngpui|Reiek|Hmuifang|Vangchhia|Dampa|Murlen|Lengteng\",i](area.region);nwr[\"historic\"][\"name\"~\"Lung|Memorial|Menhir|Kawtchhuah|Monument|Mual|Tomb|Cave\",i](area.region);"
+    ],
+    [
+      "mizoram_villages_and_border_posts",
+      "tourist_attraction",
+      "nwr[\"place\"~\"town|village\"][\"name\"~\"Reiek|Hmuifang|Thenzawl|Vangchhia|Falkawn|Zokhawthar|Sialsuk|Phullen|Bairabi|Vairengte\",i](area.region);nwr[\"barrier\"=\"border_control\"][\"name\"](area.region);nwr[\"tourism\"=\"homestay\"][\"name\"](area.region);"
+    ]
+  ],
+  "flagship_qids": {
+    "Q15266124": "national_park",
+    "Q3334361": "national_park",
+    "Q3457187": "wildlife_sanctuary",
+    "Q16894124": "wildlife_sanctuary",
+    "Q38386": "waterfall",
+    "Q43278325": "waterfall",
+    "Q7375552": "lake_river",
+    "Q7126625": "lake_river",
+    "Q7310056": "mountain_trek",
+    "Q5873696": "mountain_trek",
+    "Q15215349": "mountain_trek",
+    "Q56247759": "cave",
+    "Q70832804": "heritage_site",
+    "Q6884655": "monument",
+    "Q26218153": "museum",
+    "Q16168962": "religious",
+    "Q134501840": "religious",
+    "Q192379": "hill_station",
+    "Q861388": "hill_station"
+  }
+}

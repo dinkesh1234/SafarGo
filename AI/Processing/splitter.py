@@ -13,8 +13,12 @@ _NORM_RE = re.compile(r"[^a-z0-9]+")
 
 def _norm_title_folded(text: str) -> str:
     decomposed = unicodedata.normalize("NFKD", text)
-    stripped = "".join(ch for ch in decomposed if not unicodedata.combining(ch))
-    return " ".join("".join(ch if ch.isalnum() else " " for ch in stripped.lower()).split())
+    cleaned = "".join(
+        ch for ch in decomposed
+        if not (unicodedata.combining(ch) and 0x0300 <= ord(ch) <= 0x036F)
+    )
+    cleaned = unicodedata.normalize("NFC", cleaned)
+    return " ".join("".join(ch if (ch.isalnum() or unicodedata.category(ch).startswith("M")) else " " for ch in cleaned.lower()).split())
 
 
 def _extract_coords(rec: dict[str, Any]) -> tuple[float, float] | None:

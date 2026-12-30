@@ -1,0 +1,443 @@
+{
+  "country": "India",
+  "state": "Odisha",
+  "state_qid": "Q22048",
+  "local_lang": "or",
+  "osm_area_iso": "IN-OD",
+  "geonames_admin1": "21",
+  "ourairports_regions": [
+    "IN-OR"
+  ],
+  "bounding_box": {
+    "min_lat": 17.78,
+    "max_lat": 22.57,
+    "min_lon": 81.39,
+    "max_lon": 87.49
+  },
+  "districts": [
+    {
+      "name": "Balasore",
+      "division": "Central Division",
+      "qid": "Q2022279",
+      "aliases": [
+        "Balasore district",
+        "Balasore",
+        "Baleshwar",
+        "Baleshwar district"
+      ]
+    },
+    {
+      "name": "Bhadrak",
+      "division": "Central Division",
+      "qid": "Q685638",
+      "aliases": [
+        "Bhadrak district",
+        "Bhadrak"
+      ]
+    },
+    {
+      "name": "Cuttack",
+      "division": "Central Division",
+      "qid": "Q2022256",
+      "aliases": [
+        "Cuttack district",
+        "Cuttack"
+      ]
+    },
+    {
+      "name": "Jagatsinghpur",
+      "division": "Central Division",
+      "qid": "Q971581",
+      "aliases": [
+        "Jagatsinghpur district",
+        "Jagatsinghpur",
+        "Jagatsinghapur",
+        "Jagatsinghapur district"
+      ]
+    },
+    {
+      "name": "Jajpur",
+      "division": "Central Division",
+      "qid": "Q2087771",
+      "aliases": [
+        "Jajpur district",
+        "Jajpur",
+        "Jajapur",
+        "Jajapur district"
+      ]
+    },
+    {
+      "name": "Kendrapara",
+      "division": "Central Division",
+      "qid": "Q2299172",
+      "aliases": [
+        "Kendrapara district",
+        "Kendrapara"
+      ]
+    },
+    {
+      "name": "Khordha",
+      "division": "Central Division",
+      "qid": "Q662818",
+      "aliases": [
+        "Khordha district",
+        "Khordha",
+        "Khurda",
+        "Khurda district",
+        "Bhubaneswar"
+      ]
+    },
+    {
+      "name": "Mayurbhanj",
+      "division": "Central Division",
+      "qid": "Q1914546",
+      "aliases": [
+        "Mayurbhanj district",
+        "Mayurbhanj"
+      ]
+    },
+    {
+      "name": "Nayagarh",
+      "division": "Central Division",
+      "qid": "Q2367388",
+      "aliases": [
+        "Nayagarh district",
+        "Nayagarh"
+      ]
+    },
+    {
+      "name": "Puri",
+      "division": "Central Division",
+      "qid": "Q1817158",
+      "aliases": [
+        "Puri district",
+        "Puri"
+      ]
+    },
+    {
+      "name": "Angul",
+      "division": "Northern Division",
+      "qid": "Q1772807",
+      "aliases": [
+        "Angul district",
+        "Angul",
+        "Anugul",
+        "Anugul district"
+      ]
+    },
+    {
+      "name": "Balangir",
+      "division": "Northern Division",
+      "qid": "Q804642",
+      "aliases": [
+        "Balangir district",
+        "Balangir",
+        "Bolangir",
+        "Bolangir district"
+      ]
+    },
+    {
+      "name": "Bargarh",
+      "division": "Northern Division",
+      "qid": "Q808140",
+      "aliases": [
+        "Bargarh district",
+        "Bargarh"
+      ]
+    },
+    {
+      "name": "Deogarh",
+      "division": "Northern Division",
+      "qid": "Q2269639",
+      "aliases": [
+        "Deogarh district",
+        "Deogarh",
+        "Debagarh",
+        "Debagarh district"
+      ]
+    },
+    {
+      "name": "Dhenkanal",
+      "division": "Northern Division",
+      "qid": "Q1948389",
+      "aliases": [
+        "Dhenkanal district",
+        "Dhenkanal"
+      ]
+    },
+    {
+      "name": "Jharsuguda",
+      "division": "Northern Division",
+      "qid": "Q569181",
+      "aliases": [
+        "Jharsuguda district",
+        "Jharsuguda"
+      ]
+    },
+    {
+      "name": "Kendujhar",
+      "division": "Northern Division",
+      "qid": "Q2085428",
+      "aliases": [
+        "Kendujhar district",
+        "Kendujhar",
+        "Keonjhar",
+        "Keonjhar district"
+      ]
+    },
+    {
+      "name": "Sambalpur",
+      "division": "Northern Division",
+      "qid": "Q1267306",
+      "aliases": [
+        "Sambalpur district",
+        "Sambalpur"
+      ]
+    },
+    {
+      "name": "Subarnapur",
+      "division": "Northern Division",
+      "qid": "Q1473957",
+      "aliases": [
+        "Subarnapur district",
+        "Subarnapur",
+        "Sonepur",
+        "Sonepur district"
+      ]
+    },
+    {
+      "name": "Sundargarh",
+      "division": "Northern Division",
+      "qid": "Q2296047",
+      "aliases": [
+        "Sundargarh district",
+        "Sundargarh",
+        "Sundergarh",
+        "Sundergarh district"
+      ]
+    },
+    {
+      "name": "Boudh",
+      "division": "Southern Division",
+      "qid": "Q2363639",
+      "aliases": [
+        "Boudh district",
+        "Boudh",
+        "Baudh",
+        "Baudh district"
+      ]
+    },
+    {
+      "name": "Gajapati",
+      "division": "Southern Division",
+      "qid": "Q1947292",
+      "aliases": [
+        "Gajapati district",
+        "Gajapati"
+      ]
+    },
+    {
+      "name": "Ganjam",
+      "division": "Southern Division",
+      "qid": "Q776213",
+      "aliases": [
+        "Ganjam district",
+        "Ganjam"
+      ]
+    },
+    {
+      "name": "Kalahandi",
+      "division": "Southern Division",
+      "qid": "Q1876588",
+      "aliases": [
+        "Kalahandi district",
+        "Kalahandi"
+      ]
+    },
+    {
+      "name": "Kandhamal",
+      "division": "Southern Division",
+      "qid": "Q2085500",
+      "aliases": [
+        "Kandhamal district",
+        "Kandhamal",
+        "Phulbani"
+      ]
+    },
+    {
+      "name": "Koraput",
+      "division": "Southern Division",
+      "qid": "Q1947300",
+      "aliases": [
+        "Koraput district",
+        "Koraput"
+      ]
+    },
+    {
+      "name": "Malkangiri",
+      "division": "Southern Division",
+      "qid": "Q5122619",
+      "aliases": [
+        "Malkangiri district",
+        "Malkangiri"
+      ]
+    },
+    {
+      "name": "Nabarangpur",
+      "division": "Southern Division",
+      "qid": "Q2396798",
+      "aliases": [
+        "Nabarangpur district",
+        "Nabarangpur",
+        "Nabarangapur",
+        "Nabarangapur district"
+      ]
+    },
+    {
+      "name": "Nuapada",
+      "division": "Southern Division",
+      "qid": "Q1810550",
+      "aliases": [
+        "Nuapada district",
+        "Nuapada"
+      ]
+    },
+    {
+      "name": "Rayagada",
+      "division": "Southern Division",
+      "qid": "Q2577997",
+      "aliases": [
+        "Rayagada district",
+        "Rayagada"
+      ]
+    }
+  ],
+  "categories": {
+    "fort": [
+      "Q57821",
+      "Q23413",
+      "Q16748868"
+    ],
+    "religious": [
+      "Q44539",
+      "Q842858",
+      "Q32815",
+      "Q16970",
+      "Q5393308"
+    ],
+    "cave": [
+      "Q35509"
+    ],
+    "beach": [
+      "Q40080"
+    ],
+    "waterfall": [
+      "Q34038"
+    ],
+    "lake_river": [
+      "Q23397",
+      "Q131681"
+    ],
+    "mountain_trek": [
+      "Q8502",
+      "Q46831"
+    ],
+    "hill_station": [
+      "Q1170319"
+    ],
+    "museum": [
+      "Q33506"
+    ],
+    "wildlife_sanctuary": [
+      "Q179049",
+      "Q22698"
+    ],
+    "national_park": [
+      "Q46169"
+    ],
+    "monument": [
+      "Q4989906",
+      "Q839954",
+      "Q570116"
+    ],
+    "garden_park": [
+      "Q22698",
+      "Q167346"
+    ]
+  },
+  "district_discovery_qids": [
+    "Q57821",
+    "Q23413",
+    "Q16748868",
+    "Q842858",
+    "Q44539",
+    "Q35509",
+    "Q34038",
+    "Q23397",
+    "Q131681",
+    "Q8502",
+    "Q33506",
+    "Q46169",
+    "Q179049",
+    "Q4989906",
+    "Q570116",
+    "Q839954",
+    "Q1170319",
+    "Q32815",
+    "Q16970"
+  ],
+  "type_qid_to_category": {
+    "Q57821": "fort",
+    "Q23413": "fort",
+    "Q16748868": "fort",
+    "Q842858": "religious",
+    "Q44539": "religious",
+    "Q32815": "religious",
+    "Q16970": "religious",
+    "Q5393308": "religious",
+    "Q35509": "cave",
+    "Q40080": "beach",
+    "Q34038": "waterfall",
+    "Q23397": "lake_river",
+    "Q131681": "lake_river",
+    "Q8502": "mountain_trek",
+    "Q46831": "mountain_trek",
+    "Q1170319": "hill_station",
+    "Q33506": "museum",
+    "Q179049": "wildlife_sanctuary",
+    "Q22698": "garden_park",
+    "Q167346": "garden_park",
+    "Q46169": "national_park",
+    "Q4989906": "monument",
+    "Q839954": "heritage_site",
+    "Q570116": "tourist_attraction"
+  },
+  "flagship_qids": {
+    "Q1678260": "religious",
+    "Q752091": "heritage_site",
+    "Q2365530": "religious",
+    "Q2047322": "lake_river",
+    "Q61529": "national_park",
+    "Q2580141": "national_park",
+    "Q3536413": "cave",
+    "Q3498218": "heritage_site",
+    "Q7261228": "beach",
+    "Q24952226": "beach",
+    "Q1747725": "beach",
+    "Q3631650": "beach",
+    "Q6507638": "religious",
+    "Q3635669": "religious",
+    "Q2275145": "tourist_attraction",
+    "Q7077853": "museum",
+    "Q1940209": "lake_river",
+    "Q5222803": "hill_station",
+    "Q38797": "waterfall",
+    "Q5312103": "waterfall",
+    "Q7426314": "wildlife_sanctuary",
+    "Q3635691": "fort",
+    "Q3635704": "heritage_site",
+    "Q3445538": "heritage_site",
+    "Q5717871": "religious",
+    "Q5619720": "cave"
+  }
+}

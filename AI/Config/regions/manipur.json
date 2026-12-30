@@ -1,0 +1,101 @@
+{
+  "country": "India",
+  "state": "Manipur",
+  "state_qid": "Q1193",
+  "local_lang": "mni",
+  "osm_area_iso": "IN-MN",
+  "geonames_admin1": "17",
+  "ourairports_regions": [
+    "IN-MN"
+  ],
+  "bounding_box": {
+    "min_lat": 23.80,
+    "max_lat": 25.72,
+    "min_lon": 92.95,
+    "max_lon": 94.82
+  },
+  "districts": [
+    { "name": "Bishnupur", "division": "Valley Region", "qid": "Q938190", "aliases": ["Bishnupur district", "Bishnupur", "Bishenpur", "Moirang", "ꯂꯃꯥꯡꯗꯣꯡ ꯄꯅꯥ"] },
+    { "name": "Chandel", "division": "Hill Region", "qid": "Q2301769", "aliases": ["Chandel district", "Chandel", "ꯆꯥꯟꯗꯦꯜ ꯄꯅꯥ"] },
+    { "name": "Churachandpur", "division": "Hill Region", "qid": "Q2577281", "aliases": ["Churachandpur district", "Churachandpur", "Lamka", "ꯆꯨꯔꯆꯥꯟꯗꯄꯨꯔ ꯄꯅꯥ"] },
+    { "name": "Imphal East", "division": "Valley Region", "qid": "Q1916666", "aliases": ["Imphal East district", "Imphal East", "Porompat", "ꯅꯣꯡꯄꯣꯛ ꯏꯝꯐꯥꯜ ꯄꯅꯥ"] },
+    { "name": "Imphal West", "division": "Valley Region", "qid": "Q1822188", "aliases": ["Imphal West district", "Imphal West", "Lamphelpat", "Imphal", "ꯅꯣꯡꯆꯨꯞ ꯏꯝꯐꯥꯜ ꯄꯅꯥ"] },
+    { "name": "Jiribam", "division": "Valley Region", "qid": "Q28419387", "aliases": ["Jiribam district", "Jiribam", "ꯖꯤꯔꯤꯕꯥꯝ ꯄꯅꯥ"] },
+    { "name": "Kakching", "division": "Valley Region", "qid": "Q28173825", "aliases": ["Kakching district", "Kakching", "ꯀꯥꯛꯆꯤꯡ"] },
+    { "name": "Kamjong", "division": "Hill Region", "qid": "Q28419390", "aliases": ["Kamjong district", "Kamjong", "ꯀꯥꯝꯖꯣꯡ ꯄꯅꯥ"] },
+    { "name": "Kangpokpi", "division": "Hill Region", "qid": "Q28419386", "aliases": ["Kangpokpi district", "Kangpokpi", "Sadar Hills", "ꯀꯥꯡꯄꯣꯛꯄꯤ ꯄꯅꯥ"] },
+    { "name": "Noney", "division": "Hill Region", "qid": "Q28419389", "aliases": ["Noney district", "Noney", "Longmai", "ꯅꯣꯅꯦ ꯄꯅꯥ"] },
+    { "name": "Pherzawl", "division": "Hill Region", "qid": "Q28173809", "aliases": ["Pherzawl district", "Pherzawl", "ꯐꯦꯔꯓꯥꯎꯜ ꯄꯅꯥ"] },
+    { "name": "Senapati", "division": "Hill Region", "qid": "Q2301706", "aliases": ["Senapati district", "Senapati", "ꯁꯦꯅꯥꯄꯇꯤ ꯄꯅꯥ"] },
+    { "name": "Tamenglong", "division": "Hill Region", "qid": "Q2301717", "aliases": ["Tamenglong district", "Tamenglong", "ꯇꯃꯦꯡꯂꯣꯡ ꯄꯅꯥ"] },
+    { "name": "Tengnoupal", "division": "Hill Region", "qid": "Q28419388", "aliases": ["Tengnoupal district", "Tengnoupal", "Moreh", "ꯇꯦꯡꯅꯧꯄꯜ ꯄꯅꯥ"] },
+    { "name": "Thoubal", "division": "Valley Region", "qid": "Q2086198", "aliases": ["Thoubal district", "Thoubal", "ꯊꯧꯕꯥꯜ ꯄꯅꯥ"] },
+    { "name": "Ukhrul", "division": "Hill Region", "qid": "Q735101", "aliases": ["Ukhrul district", "Ukhrul", "ꯎꯈ꯭ꯔꯨꯜ ꯄꯅꯥ"] }
+  ],
+  "categories": {
+    "fort": ["Q57821", "Q23413", "Q16748868"],
+    "religious": ["Q44539", "Q842858", "Q32815", "Q16970", "Q5393308", "Q44613", "Q337986"],
+    "cave": ["Q35509"],
+    "waterfall": ["Q34038"],
+    "lake_river": ["Q23397", "Q131681"],
+    "mountain_trek": ["Q8502", "Q46831", "Q39816"],
+    "hill_station": ["Q1170319"],
+    "museum": ["Q33506"],
+    "wildlife_sanctuary": ["Q179049", "Q22698"],
+    "national_park": ["Q46169"],
+    "monument": ["Q4989906", "Q839954", "Q570116"],
+    "garden_park": ["Q22698", "Q167346"]
+  },
+  "district_discovery_qids": [
+    "Q57821", "Q23413", "Q16748868", "Q842858", "Q44539", "Q44613", "Q337986",
+    "Q35509", "Q34038", "Q23397", "Q131681", "Q8502", "Q33506", "Q46169",
+    "Q179049", "Q4989906", "Q570116", "Q839954", "Q1170319", "Q32815", "Q16970"
+  ],
+  "type_qid_to_category": {
+    "Q57821": "fort", "Q23413": "fort", "Q16748868": "fort",
+    "Q842858": "religious", "Q44539": "religious", "Q32815": "religious", "Q16970": "religious", "Q5393308": "religious", "Q44613": "religious", "Q337986": "religious",
+    "Q35509": "cave", "Q34038": "waterfall",
+    "Q23397": "lake_river", "Q131681": "lake_river",
+    "Q8502": "mountain_trek", "Q46831": "mountain_trek", "Q39816": "mountain_trek",
+    "Q1170319": "hill_station", "Q33506": "museum",
+    "Q179049": "wildlife_sanctuary", "Q22698": "garden_park", "Q167346": "garden_park",
+    "Q46169": "national_park", "Q4989906": "monument", "Q839954": "heritage_site", "Q570116": "tourist_attraction"
+  },
+  "extra_osm_batches": [
+    [
+      "manipur_lakes_phumdis_caves_and_culture",
+      "tourist_attraction",
+      "nwr[\"natural\"=\"wetland\"][\"name\"](area.region);nwr[\"natural\"=\"cave_entrance\"][\"name\"](area.region);nwr[\"tourism\"][\"name\"~\"Loktak|Phumdi|Kangla|Shirui|Dzuko|Sendra|Andro|Keithel|Memorial|View\",i](area.region);nwr[\"historic\"][\"name\"~\"Kangla|INA|Memorial|Monument|Palace|Shrine|Cemetery|Heritage\",i](area.region);"
+    ],
+    [
+      "manipur_villages_and_border_posts",
+      "tourist_attraction",
+      "nwr[\"place\"~\"town|village\"][\"name\"~\"Andro|Moirang|Sendra|Moreh|Ukhrul|Mao|Dzuko|Shirui|Khongjom|Nambol|Thoubal|Kakching\",i](area.region);nwr[\"barrier\"=\"border_control\"][\"name\"](area.region);nwr[\"tourism\"=\"homestay\"][\"name\"](area.region);"
+    ]
+  ],
+  "flagship_qids": {
+    "Q2995601": "lake_river",
+    "Q1737898": "national_park",
+    "Q3364480": "national_park",
+    "Q12060953": "fort",
+    "Q16254715": "fort",
+    "Q114121847": "fort",
+    "Q110460281": "wildlife_sanctuary",
+    "Q110501212": "museum",
+    "Q110516565": "museum",
+    "Q110530824": "museum",
+    "Q19840225": "monument",
+    "Q7503489": "religious",
+    "Q70203257": "religious",
+    "Q56218537": "religious",
+    "Q107667796": "religious",
+    "Q85758458": "religious",
+    "Q28406607": "religious",
+    "Q26780100": "mountain_trek",
+    "Q26780665": "mountain_trek",
+    "Q26786275": "mountain_trek",
+    "Q96381974": "food_culture",
+    "Q208097": "hill_station",
+    "Q2247550": "transportation"
+  }
+}

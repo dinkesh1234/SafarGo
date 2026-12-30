@@ -1,0 +1,476 @@
+{
+  "country": "India",
+  "state": "Bihar",
+  "state_qid": "Q1165",
+  "local_lang": "hi",
+  "osm_area_iso": "IN-BR",
+  "geonames_admin1": "34",
+  "ourairports_regions": [
+    "IN-BR"
+  ],
+  "bounding_box": {
+    "min_lat": 24.28,
+    "max_lat": 27.53,
+    "min_lon": 83.32,
+    "max_lon": 88.3
+  },
+  "districts": [
+    {
+      "name": "Banka",
+      "division": "Bhagalpur Division",
+      "qid": "Q43097",
+      "aliases": [
+        "Banka district",
+        "Bānka"
+      ]
+    },
+    {
+      "name": "Bhagalpur",
+      "division": "Bhagalpur Division",
+      "qid": "Q49155",
+      "aliases": [
+        "Bhagalpur district"
+      ]
+    },
+    {
+      "name": "Darbhanga",
+      "division": "Darbhanga Division",
+      "qid": "Q49160",
+      "aliases": [
+        "Darbhanga district"
+      ]
+    },
+    {
+      "name": "Madhubani",
+      "division": "Darbhanga Division",
+      "qid": "Q77474",
+      "aliases": [
+        "Madhubani district"
+      ]
+    },
+    {
+      "name": "Samastipur",
+      "division": "Darbhanga Division",
+      "qid": "Q100117",
+      "aliases": [
+        "Samastipur district"
+      ]
+    },
+    {
+      "name": "Madhepura",
+      "division": "Kosi Division",
+      "qid": "Q77746",
+      "aliases": [
+        "Madhepura district"
+      ]
+    },
+    {
+      "name": "Saharsa",
+      "division": "Kosi Division",
+      "qid": "Q100120",
+      "aliases": [
+        "Saharsa district"
+      ]
+    },
+    {
+      "name": "Supaul",
+      "division": "Kosi Division",
+      "qid": "Q100139",
+      "aliases": [
+        "Supaul district"
+      ]
+    },
+    {
+      "name": "Arwal",
+      "division": "Magadh Division",
+      "qid": "Q42917",
+      "aliases": [
+        "Arwal district"
+      ]
+    },
+    {
+      "name": "Aurangabad",
+      "division": "Magadh Division",
+      "qid": "Q43086",
+      "aliases": [
+        "Aurangabad district"
+      ]
+    },
+    {
+      "name": "Gaya",
+      "division": "Magadh Division",
+      "qid": "Q49173",
+      "aliases": [
+        "Gaya district",
+        "Gayā"
+      ]
+    },
+    {
+      "name": "Jehanabad",
+      "division": "Magadh Division",
+      "qid": "Q49176",
+      "aliases": [
+        "Jehanabad district",
+        "Jahānābād"
+      ]
+    },
+    {
+      "name": "Nawada",
+      "division": "Magadh Division",
+      "qid": "Q100067",
+      "aliases": [
+        "Nawada district",
+        "Nawāda"
+      ]
+    },
+    {
+      "name": "Begusarai",
+      "division": "Munger Division",
+      "qid": "Q49157",
+      "aliases": [
+        "Begusarai district"
+      ]
+    },
+    {
+      "name": "Jamui",
+      "division": "Munger Division",
+      "qid": "Q49168",
+      "aliases": [
+        "Jamui district"
+      ]
+    },
+    {
+      "name": "Khagaria",
+      "division": "Munger Division",
+      "qid": "Q49175",
+      "aliases": [
+        "Khagaria district"
+      ]
+    },
+    {
+      "name": "Lakhisarai",
+      "division": "Munger Division",
+      "qid": "Q77505",
+      "aliases": [
+        "Lakhisarai district"
+      ]
+    },
+    {
+      "name": "Munger",
+      "division": "Munger Division",
+      "qid": "Q77452",
+      "aliases": [
+        "Munger district",
+        "Monghyr"
+      ]
+    },
+    {
+      "name": "Sheikhpura",
+      "division": "Munger Division",
+      "qid": "Q100093",
+      "aliases": [
+        "Sheikhpura district"
+      ]
+    },
+    {
+      "name": "Bhojpur",
+      "division": "Patna Division",
+      "qid": "Q49153",
+      "aliases": [
+        "Bhojpur district",
+        "Arrah",
+        "Ara"
+      ]
+    },
+    {
+      "name": "Buxar",
+      "division": "Patna Division",
+      "qid": "Q49161",
+      "aliases": [
+        "Buxar district"
+      ]
+    },
+    {
+      "name": "Kaimur",
+      "division": "Patna Division",
+      "qid": "Q77367",
+      "aliases": [
+        "Kaimur district",
+        "Kaimur (Bhabua)",
+        "Bhabua"
+      ]
+    },
+    {
+      "name": "Nalanda",
+      "division": "Patna Division",
+      "qid": "Q77633",
+      "aliases": [
+        "Nalanda district",
+        "Nālanda",
+        "Bihar Sharif"
+      ]
+    },
+    {
+      "name": "Patna",
+      "division": "Patna Division",
+      "qid": "Q100077",
+      "aliases": [
+        "Patna district"
+      ]
+    },
+    {
+      "name": "Rohtas",
+      "division": "Patna Division",
+      "qid": "Q100085",
+      "aliases": [
+        "Rohtas district",
+        "Rohtās",
+        "Sasaram"
+      ]
+    },
+    {
+      "name": "Araria",
+      "division": "Purnia Division",
+      "qid": "Q42901",
+      "aliases": [
+        "Araria district"
+      ]
+    },
+    {
+      "name": "Katihar",
+      "division": "Purnia Division",
+      "qid": "Q77568",
+      "aliases": [
+        "Katihar district"
+      ]
+    },
+    {
+      "name": "Kishanganj",
+      "division": "Purnia Division",
+      "qid": "Q77375",
+      "aliases": [
+        "Kishanganj district"
+      ]
+    },
+    {
+      "name": "Purnia",
+      "division": "Purnia Division",
+      "qid": "Q100082",
+      "aliases": [
+        "Purnia district",
+        "Purnea",
+        "Purnea district"
+      ]
+    },
+    {
+      "name": "Gopalganj",
+      "division": "Saran Division",
+      "qid": "Q49171",
+      "aliases": [
+        "Gopalganj district"
+      ]
+    },
+    {
+      "name": "Saran",
+      "division": "Saran Division",
+      "qid": "Q100146",
+      "aliases": [
+        "Saran district",
+        "Saran District",
+        "Chapra",
+        "Chhapra"
+      ]
+    },
+    {
+      "name": "Siwan",
+      "division": "Saran Division",
+      "qid": "Q100131",
+      "aliases": [
+        "Siwan district"
+      ]
+    },
+    {
+      "name": "East Champaran",
+      "division": "Tirhut Division",
+      "qid": "Q49159",
+      "aliases": [
+        "East Champaran district",
+        "East Champaran District",
+        "Purba Champaran",
+        "Purbi Champaran",
+        "Motihari"
+      ]
+    },
+    {
+      "name": "Muzaffarpur",
+      "division": "Tirhut Division",
+      "qid": "Q77731",
+      "aliases": [
+        "Muzaffarpur district"
+      ]
+    },
+    {
+      "name": "Sheohar",
+      "division": "Tirhut Division",
+      "qid": "Q100095",
+      "aliases": [
+        "Sheohar district"
+      ]
+    },
+    {
+      "name": "Sitamarhi",
+      "division": "Tirhut Division",
+      "qid": "Q100144",
+      "aliases": [
+        "Sitamarhi district",
+        "Sītāmarhi"
+      ]
+    },
+    {
+      "name": "Vaishali",
+      "division": "Tirhut Division",
+      "qid": "Q100130",
+      "aliases": [
+        "Vaishali district",
+        "Hajipur"
+      ]
+    },
+    {
+      "name": "West Champaran",
+      "division": "Tirhut Division",
+      "qid": "Q100124",
+      "aliases": [
+        "West Champaran district",
+        "Pashchim Champaran",
+        "Pashchimi Champaran",
+        "Bettiah"
+      ]
+    }
+  ],
+  "categories": {
+    "fort": [
+      "Q57821",
+      "Q23413",
+      "Q16748868"
+    ],
+    "religious": [
+      "Q44539",
+      "Q842858",
+      "Q32815",
+      "Q16970",
+      "Q5393308"
+    ],
+    "cave": [
+      "Q35509"
+    ],
+    "beach": [
+      "Q40080"
+    ],
+    "waterfall": [
+      "Q34038"
+    ],
+    "lake_river": [
+      "Q23397",
+      "Q131681"
+    ],
+    "mountain_trek": [
+      "Q8502",
+      "Q46831"
+    ],
+    "hill_station": [
+      "Q1170319"
+    ],
+    "museum": [
+      "Q33506"
+    ],
+    "wildlife_sanctuary": [
+      "Q179049",
+      "Q22698"
+    ],
+    "national_park": [
+      "Q46169"
+    ],
+    "monument": [
+      "Q4989906",
+      "Q839954",
+      "Q570116"
+    ],
+    "garden_park": [
+      "Q22698",
+      "Q167346"
+    ]
+  },
+  "district_discovery_qids": [
+    "Q57821",
+    "Q23413",
+    "Q16748868",
+    "Q842858",
+    "Q44539",
+    "Q35509",
+    "Q34038",
+    "Q23397",
+    "Q131681",
+    "Q8502",
+    "Q33506",
+    "Q46169",
+    "Q179049",
+    "Q4989906",
+    "Q570116",
+    "Q839954",
+    "Q1170319",
+    "Q32815",
+    "Q16970"
+  ],
+  "type_qid_to_category": {
+    "Q57821": "fort",
+    "Q23413": "fort",
+    "Q16748868": "fort",
+    "Q842858": "religious",
+    "Q44539": "religious",
+    "Q32815": "religious",
+    "Q16970": "religious",
+    "Q5393308": "religious",
+    "Q35509": "cave",
+    "Q40080": "beach",
+    "Q34038": "waterfall",
+    "Q23397": "lake_river",
+    "Q131681": "lake_river",
+    "Q8502": "mountain_trek",
+    "Q46831": "mountain_trek",
+    "Q1170319": "hill_station",
+    "Q33506": "museum",
+    "Q179049": "wildlife_sanctuary",
+    "Q22698": "garden_park",
+    "Q167346": "garden_park",
+    "Q46169": "national_park",
+    "Q4989906": "monument",
+    "Q839954": "heritage_site",
+    "Q570116": "tourist_attraction"
+  },
+  "flagship_qids": {
+    "Q4513": "religious",
+    "Q216243": "heritage_site",
+    "Q1634624": "heritage_site",
+    "Q7935996": "religious",
+    "Q30924": "religious",
+    "Q3630493": "monument",
+    "Q15961638": "museum",
+    "Q7818641": "monument",
+    "Q11946159": "fort",
+    "Q2428291": "national_park",
+    "Q863683": "heritage_site",
+    "Q19595682": "religious",
+    "Q1311736": "cave",
+    "Q30587895": "heritage_site",
+    "Q1509463": "heritage_site",
+    "Q3634793": "religious",
+    "Q38316": "waterfall",
+    "Q6935790": "religious",
+    "Q1428044": "museum",
+    "Q12062183": "fort",
+    "Q6365748": "wildlife_sanctuary",
+    "Q15198953": "wildlife_sanctuary",
+    "Q12433982": "religious",
+    "Q7560931": "tourist_attraction"
+  }
+}

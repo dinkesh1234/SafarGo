@@ -1,0 +1,97 @@
+{
+  "country": "India",
+  "state": "Meghalaya",
+  "state_qid": "Q1195",
+  "local_lang": "kha",
+  "osm_area_iso": "IN-ML",
+  "geonames_admin1": "18",
+  "ourairports_regions": [
+    "IN-ML"
+  ],
+  "bounding_box": {
+    "min_lat": 24.98,
+    "max_lat": 26.17,
+    "min_lon": 89.76,
+    "max_lon": 92.85
+  },
+  "districts": [
+    { "name": "East Garo Hills", "division": "Garo Hills Division", "qid": "Q2085455", "aliases": ["East Garo Hills district", "East Garo Hills", "Williamnagar"] },
+    { "name": "East Jaintia Hills", "division": "Jaintia Hills Division", "qid": "Q15923776", "aliases": ["East Jaintia Hills district", "East Jaintia Hills", "Khliehriat"] },
+    { "name": "East Khasi Hills", "division": "Khasi Hills Division", "qid": "Q1945304", "aliases": ["East Khasi Hills district", "East Khasi Hills", "Shillong", "Sohra", "Cherrapunji"] },
+    { "name": "Eastern West Khasi Hills", "division": "Khasi Hills Division", "qid": "Q110442602", "aliases": ["Eastern West Khasi Hills district", "Eastern West Khasi Hills", "Mairang"] },
+    { "name": "North Garo Hills", "division": "Garo Hills Division", "qid": "Q7055466", "aliases": ["North Garo Hills district", "North Garo Hills", "Resubelpara"] },
+    { "name": "Ri-Bhoi", "division": "Khasi Hills Division", "qid": "Q1884672", "aliases": ["Ri-Bhoi district", "Ri-Bhoi", "Ri Bhoi", "Nongpoh"] },
+    { "name": "South Garo Hills", "division": "Garo Hills Division", "qid": "Q2329228", "aliases": ["South Garo Hills district", "South Garo Hills", "Baghmara"] },
+    { "name": "South West Garo Hills", "division": "Garo Hills Division", "qid": "Q15961576", "aliases": ["South West Garo Hills district", "South West Garo Hills", "Ampati"] },
+    { "name": "South West Khasi Hills", "division": "Khasi Hills Division", "qid": "Q15923741", "aliases": ["South West Khasi Hills district", "South West Khasi Hills", "Mawkyrwat"] },
+    { "name": "West Garo Hills", "division": "Garo Hills Division", "qid": "Q2329181", "aliases": ["West Garo Hills district", "West Garo Hills", "Tura"] },
+    { "name": "West Jaintia Hills", "division": "Jaintia Hills Division", "qid": "Q13181190", "aliases": ["West Jaintia Hills district", "West Jaintia Hills", "Jowai"] },
+    { "name": "West Khasi Hills", "division": "Khasi Hills Division", "qid": "Q2064752", "aliases": ["West Khasi Hills district", "West Khasi Hills", "Nongstoin"] }
+  ],
+  "categories": {
+    "fort": ["Q57821", "Q23413", "Q16748868"],
+    "religious": ["Q44539", "Q842858", "Q32815", "Q16970", "Q5393308", "Q44613", "Q337986"],
+    "cave": ["Q35509"],
+    "waterfall": ["Q34038"],
+    "lake_river": ["Q23397", "Q131681"],
+    "mountain_trek": ["Q8502", "Q46831", "Q39816"],
+    "hill_station": ["Q1170319"],
+    "museum": ["Q33506"],
+    "wildlife_sanctuary": ["Q179049", "Q22698"],
+    "national_park": ["Q46169"],
+    "monument": ["Q4989906", "Q839954", "Q570116"],
+    "garden_park": ["Q22698", "Q167346"]
+  },
+  "district_discovery_qids": [
+    "Q57821", "Q23413", "Q16748868", "Q842858", "Q44539", "Q44613", "Q337986",
+    "Q35509", "Q34038", "Q23397", "Q131681", "Q8502", "Q33506", "Q46169",
+    "Q179049", "Q4989906", "Q570116", "Q839954", "Q1170319", "Q32815", "Q16970"
+  ],
+  "type_qid_to_category": {
+    "Q57821": "fort", "Q23413": "fort", "Q16748868": "fort",
+    "Q842858": "religious", "Q44539": "religious", "Q32815": "religious", "Q16970": "religious", "Q5393308": "religious", "Q44613": "religious", "Q337986": "religious",
+    "Q35509": "cave", "Q34038": "waterfall",
+    "Q23397": "lake_river", "Q131681": "lake_river",
+    "Q8502": "mountain_trek", "Q46831": "mountain_trek", "Q39816": "mountain_trek",
+    "Q1170319": "hill_station", "Q33506": "museum",
+    "Q179049": "wildlife_sanctuary", "Q22698": "garden_park", "Q167346": "garden_park",
+    "Q46169": "national_park", "Q4989906": "monument", "Q839954": "heritage_site", "Q570116": "tourist_attraction"
+  },
+  "extra_osm_batches": [
+    [
+      "living_root_bridges_and_caves",
+      "tourist_attraction",
+      "nwr[\"man_made\"=\"bridge\"][\"name\"~\"Root|Jingkieng\",i](area.region);nwr[\"bridge\"][\"name\"~\"Living Root|Root Bridge|Jingkieng\",i](area.region);nwr[\"natural\"=\"cave_entrance\"](area.region);nwr[\"tourism\"][\"name\"~\"Sacred|Grove|Root Bridge|Monolith|Canyon\",i](area.region);"
+    ],
+    [
+      "monasteries_and_tea_estates",
+      "tourist_attraction",
+      "nwr[\"amenity\"=\"monastery\"][\"name\"](area.region);nwr[\"crop\"=\"tea\"][\"name\"](area.region);nwr[\"landuse\"=\"farmland\"][\"name\"~\"Tea|Estate\",i](area.region);"
+    ]
+  ],
+  "flagship_qids": {
+    "Q207752": "hill_station",
+    "Q211030": "hill_station",
+    "Q2708616": "hill_station",
+    "Q2317186": "hill_station",
+    "Q2070576": "hill_station",
+    "Q5242368": "lake_river",
+    "Q81301325": "lake_river",
+    "Q4475482": "lake_river",
+    "Q104833932": "lake_river",
+    "Q65040366": "lake_river",
+    "Q3631209": "waterfall",
+    "Q38373": "waterfall",
+    "Q85758968": "waterfall",
+    "Q12459431": "waterfall",
+    "Q6794437": "tourist_attraction",
+    "Q6794444": "wildlife_sanctuary",
+    "Q126488341": "cave",
+    "Q24906656": "cave",
+    "Q6436676": "cave",
+    "Q2979712": "national_park",
+    "Q3174875": "national_park",
+    "Q17059185": "religious",
+    "Q65328625": "mountain_trek"
+  }
+}

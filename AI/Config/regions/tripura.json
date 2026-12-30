@@ -1,0 +1,91 @@
+{
+  "country": "India",
+  "state": "Tripura",
+  "state_qid": "Q1363",
+  "local_lang": "bn",
+  "osm_area_iso": "IN-TR",
+  "geonames_admin1": "26",
+  "ourairports_regions": [
+    "IN-TR"
+  ],
+  "bounding_box": {
+    "min_lat": 22.89,
+    "max_lat": 24.58,
+    "min_lon": 91.10,
+    "max_lon": 92.39
+  },
+  "districts": [
+    { "name": "Dhalai", "division": "Tripura", "qid": "Q2086546", "aliases": ["Dhalai district", "Dhalai", "Ambassa", "ধলাই জেলা", "ধলাই"] },
+    { "name": "Gomati", "division": "Tripura", "qid": "Q16086497", "aliases": ["Gomati district", "Gomati", "Udaipur", "গোমতী জেলা", "গোমতী"] },
+    { "name": "Khowai", "division": "Tripura", "qid": "Q16086680", "aliases": ["Khowai district", "Khowai", "খোয়াই জেলা", "খোয়াই"] },
+    { "name": "North Tripura", "division": "Tripura", "qid": "Q1920978", "aliases": ["North Tripura district", "North Tripura District", "North Tripura", "Dharmanagar", "উত্তর ত্রিপুরা জেলা", "উত্তর ত্রিপুরা"] },
+    { "name": "Sepahijala", "division": "Tripura", "qid": "Q16086076", "aliases": ["Sepahijala district", "Sepahijala", "Sipahijala", "Sipahijula", "Bishramganj", "সিপাহীজলা জেলা", "সিপাহীজলা"] },
+    { "name": "South Tripura", "division": "Tripura", "qid": "Q1822159", "aliases": ["South Tripura district", "South Tripura District", "South Tripura", "Belonia", "দক্ষিণ ত্রিপুরা জেলা", "দক্ষিণ ত্রিপুরা"] },
+    { "name": "Unakoti", "division": "Tripura", "qid": "Q16087996", "aliases": ["Unakoti district", "Unakoti", "Unokoti", "Kailashahar", "ঊনকোটি জেলা", "ঊনকোটি"] },
+    { "name": "West Tripura", "division": "Tripura", "qid": "Q1947570", "aliases": ["West Tripura district", "West Tripura District", "West Tripura", "Agartala", "পশ্চিম ত্রিপুরা জেলা", "পশ্চিম ত্রিপুরা"] }
+  ],
+  "categories": {
+    "fort": ["Q57821", "Q23413", "Q16748868"],
+    "religious": ["Q44539", "Q842858", "Q32815", "Q16970", "Q5393308", "Q44613", "Q337986"],
+    "cave": ["Q35509"],
+    "waterfall": ["Q34038"],
+    "lake_river": ["Q23397", "Q131681"],
+    "mountain_trek": ["Q8502", "Q46831", "Q39816"],
+    "hill_station": ["Q1170319"],
+    "museum": ["Q33506"],
+    "wildlife_sanctuary": ["Q179049", "Q22698"],
+    "national_park": ["Q46169"],
+    "monument": ["Q4989906", "Q839954", "Q570116"],
+    "garden_park": ["Q22698", "Q167346"]
+  },
+  "district_discovery_qids": [
+    "Q57821", "Q23413", "Q16748868", "Q842858", "Q44539", "Q44613", "Q337986",
+    "Q35509", "Q34038", "Q23397", "Q131681", "Q8502", "Q33506", "Q46169",
+    "Q179049", "Q4989906", "Q570116", "Q839954", "Q1170319", "Q32815", "Q16970"
+  ],
+  "type_qid_to_category": {
+    "Q57821": "fort", "Q23413": "fort", "Q16748868": "fort",
+    "Q842858": "religious", "Q44539": "religious", "Q32815": "religious", "Q16970": "religious", "Q5393308": "religious", "Q44613": "religious", "Q337986": "religious",
+    "Q35509": "cave", "Q34038": "waterfall",
+    "Q23397": "lake_river", "Q131681": "lake_river",
+    "Q8502": "mountain_trek", "Q46831": "mountain_trek", "Q39816": "mountain_trek",
+    "Q1170319": "hill_station", "Q33506": "museum",
+    "Q179049": "wildlife_sanctuary", "Q22698": "garden_park", "Q167346": "garden_park",
+    "Q46169": "national_park", "Q4989906": "monument", "Q839954": "heritage_site", "Q570116": "tourist_attraction"
+  },
+  "extra_osm_batches": [
+    [
+      "tripura_palaces_rock_carvings_and_lakes",
+      "tourist_attraction",
+      "nwr[\"natural\"=\"cave_entrance\"][\"name\"](area.region);nwr[\"tourism\"][\"name\"~\"Unakoti|Neermahal|Ujjayanta|Chabimura|Devtamura|Pilak|Jampui|Dumboor|Rudrasagar|Kunjaban|Matabari|Sepahijala|Tepania|Sagar Mahal|Kamalasagar|Boxanagar|Venuban|Clouded Leopard|Rajbari|Trishna|Gumti|Rowa\",i](area.region);nwr[\"historic\"][\"name\"~\"Palace|Rajbari|Neermahal|Ujjayanta|Unakoti|Pilak|Chabimura|Boxanagar|Monument|Memorial|Heritage|Temple|Vihar|Ruins\",i](area.region);"
+    ],
+    [
+      "tripura_border_posts_and_villages",
+      "tourist_attraction",
+      "nwr[\"place\"~\"town|village\"][\"name\"~\"Melaghar|Udaipur|Kailashahar|Dharmanagar|Jampui|Vanghmun|Sabroom|Belonia|Sonamura|Ambassa|Kamalpur|Khowai|Bishramganj|Jolaibari|Boxanagar\",i](area.region);nwr[\"barrier\"=\"border_control\"][\"name\"](area.region);nwr[\"tourism\"=\"homestay\"][\"name\"](area.region);"
+    ]
+  ],
+  "flagship_qids": {
+    "Q5135742": "national_park",
+    "Q7285897": "national_park",
+    "Q7525566": "wildlife_sanctuary",
+    "Q5618257": "wildlife_sanctuary",
+    "Q7371766": "wildlife_sanctuary",
+    "Q7844042": "wildlife_sanctuary",
+    "Q3360985": "monument",
+    "Q3360963": "monument",
+    "Q24932448": "museum",
+    "Q7882256": "heritage_site",
+    "Q17069744": "heritage_site",
+    "Q55606892": "heritage_site",
+    "Q17051736": "mountain_trek",
+    "Q4898151": "mountain_trek",
+    "Q6148155": "hill_station",
+    "Q7843873": "religious",
+    "Q5087990": "religious",
+    "Q56199594": "religious",
+    "Q7377525": "lake_river",
+    "Q6355686": "lake_river",
+    "Q3498094": "transportation"
+  }
+}

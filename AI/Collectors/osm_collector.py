@@ -98,6 +98,12 @@ DEFAULT_OVERPASS_BATCHES: list[tuple[str, str, str]] = [
         "transportation",
         'nwr["amenity"="fuel"]["name"](area.region);',
     ),
+    (
+        "mountain_passes_valleys",
+        "mountain_trek",
+        'nwr["natural"~"valley|saddle|glacier|ridge"]["name"](area.region);'
+        'nwr["mountain_pass"="yes"]["name"](area.region);',
+    ),
 ]
 
 
@@ -118,6 +124,8 @@ def classify_osm_tags(tags: dict[str, str], fallback_category: str) -> tuple[str
         return ("monument", f"historic.{historic}")
     if historic in ("archaeological_site", "heritage", "ruins", "stepwell", "city_gate"):
         return ("heritage_site", f"historic.{historic}")
+    if historic == "wayside_shrine":
+        return ("religious", "historic.wayside_shrine")
     if tourism == "museum" or tourism == "gallery":
         return ("museum", f"tourism.{tourism}")
     if tourism in ("hotel", "resort", "guest_house", "hostel", "motel", "chalet", "camp_site", "alpine_hut", "wilderness_hut", "caravan_site"):
@@ -130,8 +138,9 @@ def classify_osm_tags(tags: dict[str, str], fallback_category: str) -> tuple[str
         return ("waterfall", "waterfall")
     if natural == "cave_entrance":
         return ("cave", "natural.cave_entrance")
-    if natural in ("peak", "cliff", "volcano"):
-        return ("mountain_trek", f"natural.{natural}")
+    if natural in ("peak", "cliff", "volcano", "valley", "saddle", "glacier", "ridge") or (tags.get("mountain_pass") or "").lower() == "yes":
+        sub = f"natural.{natural}" if natural in ("peak", "cliff", "volcano", "valley", "saddle", "glacier", "ridge") else "mountain_pass"
+        return ("mountain_trek", sub)
     if natural == "water" or waterway == "dam" or natural in ("spring", "hot_spring"):
         return ("lake_river", natural or waterway)
     if boundary == "national_park":
@@ -290,9 +299,20 @@ class OSMOverpassCollector(BaseCollector):
         name_gu = (tags.get("name:gu") or "").strip() or None
         name_hi = (tags.get("name:hi") or "").strip() or None
         alt_raw = tags.get("alt_name") or tags.get("old_name") or ""
-        alts = sorted({a.strip() for a in alt_raw.split(";") if a.strip()})
+        alts_set = {a.strip() for a in alt_raw.split(";") if a.strip()}
         if tags.get("name") and tags["name"].strip() != name_en:
-            alts = sorted(set(alts) | {tags["name"].strip()})
+            alts_set.add(tags["name"].strip())
+        # Preserve native regional-script names without altering the v2.0.0 schema.
+        for lang_code in (
+            "kn", "ta", "te", "ml", "kok", "or", "bn", "pa", "as",
+            "kha", "grt", "ne", "bo", "him", "mni", "lus", "brx",
+            "nag", "njo", "njm", "nsm", "nbe", "trp",
+            "sip", "lep", "twm", "kkf",
+        ):
+            lv = (tags.get(f"name:{lang_code}") or "").strip()
+            if lv and lv != name_en:
+                alts_set.add(lv)
+        alts = sorted(alts_set)
 
         elev_m: float | None = None
         if tags.get("ele"):

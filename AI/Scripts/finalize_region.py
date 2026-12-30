@@ -31,7 +31,7 @@ if str(AI_ROOT) not in sys.path:
 
 from Config.paths import AIDataPaths
 from Processing.massive_pipeline import SOURCE_PRIORITY, _write_csv_safe
-from Processing.privacy_filter import scan_and_filter_privacy
+from Processing.privacy_filter import redact_pii_text, scan_and_filter_privacy
 from Processing.regional_pipeline import score_regional_quality
 from Processing.regional_verifier import haversine_km
 from Processing.schema_validator import load_schema, validate_record
@@ -52,13 +52,15 @@ POI_NON_LOCALITY_CATEGORIES: frozenset[str] = frozenset({
 
 _NON_TRAVEL_LODGING_TOKENS = (
     "girls pg", "boys pg", "pg hostel", "boys hostel", "girls hostel",
+    "ladies hostel", "mens hostel", "men's hostel", "gents hostel", "working women",
     "pg college", "government pg", "co housing", "co-op", "chs",
     "housing society", "apartment", "apartments", "flats", "flat ", "tenement",
 )
 _LODGING_KEEP_TOKENS = (
     "hotel", "resort", "lodge", "inn", "motel", "guest house", "guesthouse",
     "homestay", "home stay", "dharamshala", "dharamsala", "b&b", "palace",
-    "haveli", "villa", "cottage", "camp", "retreat",
+    "haveli", "villa", "cottage", "camp", "retreat", "holiday", "service ",
+    "serviced", "backpacker", "zostel", "studio", "furnished",
 )
 _HERITAGE_INTERSECTION_TOKENS = ("choraha", "chauraha", "tiraha", "crossing")
 _HERITAGE_KEEP_TOKENS = (
@@ -69,12 +71,17 @@ _HERITAGE_KEEP_TOKENS = (
 
 
 def fold_diacritics(text: str | None) -> str:
-    """Lowercase ASCII-folded normalization so 'Galāi Sāgar' matches 'Galai Sagar'."""
+    """Lowercase Unicode-safe normalization: strips Latin diacritics without mangling Indic scripts."""
     if not text:
         return ""
     decomposed = unicodedata.normalize("NFKD", text)
-    ascii_only = "".join(ch for ch in decomposed if not unicodedata.combining(ch))
-    return " ".join("".join(ch if ch.isalnum() else " " for ch in ascii_only.lower()).split())
+    # Strip combining diacritics strictly in Latin combining blocks so Indic vowel marks stay intact.
+    cleaned = "".join(
+        ch for ch in decomposed
+        if not (unicodedata.combining(ch) and 0x0300 <= ord(ch) <= 0x036F)
+    )
+    cleaned = unicodedata.normalize("NFC", cleaned)
+    return " ".join("".join(ch if (ch.isalnum() or unicodedata.category(ch).startswith("M")) else " " for ch in cleaned.lower()).split())
 
 
 def load_locality_labels(
@@ -101,7 +108,10 @@ def load_locality_labels(
                         gn_ppl_labels[p[0].strip()] = (hi, gu)
 
     osm_place_labels: dict[str, tuple[str | None, str | None]] = {}
-    op_file = rp.metadata_dir / "verification_sources" / f"osm_{rp.state.lower()}_places_bulk.json"
+    state_slug = rp.state.lower().replace(" ", "_")
+    op_file = rp.metadata_dir / "verification_sources" / f"osm_{state_slug}_places_bulk.json"
+    if not op_file.is_file():
+        op_file = rp.metadata_dir / "verification_sources" / f"osm_{rp.state.lower()}_places_bulk.json"
     if op_file.is_file():
         data = json.loads(op_file.read_text(encoding="utf-8"))
         for el in data.get("elements") or []:
@@ -132,7 +142,7 @@ def is_false_locality_evidence(
 def is_remaining_poi_noise(rec: dict[str, Any]) -> tuple[bool, str]:
     nl = f" {(rec.get('name') or '').lower()} "
     if str(rec.get("id") or "").startswith("ov_"):
-        if rec.get("category") == "accommodation" and rec.get("subcategory") == "lodging":
+        if rec.get("category") == "accommodation" and rec.get("subcategory") in ("lodging", "hostel", "lodge"):
             if any(b in nl for b in _NON_TRAVEL_LODGING_TOKENS) and not any(k in nl for k in _LODGING_KEEP_TOKENS):
                 return True, "non_travel_student_pg_or_college_in_lodging"
         if rec.get("category") == "heritage_site":
@@ -225,7 +235,14 @@ def finalize_region(
     region_config: dict[str, Any],
     data_paths: AIDataPaths | None = None,
     dataset_version: str = "2.3.0",
-    preserve_states: tuple[str, ...] = ("Maharashtra", "Gujarat"),
+    preserve_states: tuple[str, ...] = (
+        "Gujarat", "Rajasthan", "Maharashtra", "Madhya Pradesh",
+        "Uttar Pradesh", "Bihar", "Jharkhand", "Chhattisgarh",
+        "Odisha", "West Bengal", "Telangana", "Andhra Pradesh",
+        "Karnataka", "Tamil Nadu", "Kerala", "Goa", "Punjab", "Haryana",
+        "Himachal Pradesh", "Uttarakhand", "Assam", "Meghalaya",
+        "Manipur", "Mizoram", "Nagaland", "Tripura",
+    ),
 ) -> dict[str, Any]:
     paths = data_paths or AIDataPaths.from_root()
     country = region_config["country"]
@@ -315,7 +332,7 @@ def finalize_region(
                 rec["last_verification_timestamp"] = None
                 actions["downgraded_after_locality_fix"] += 1
 
-        # 3. Rajasthan confirmed Salasar Balaji (wd_Q3764808) 3-source GPS consensus fix (idempotent)
+        # 3. Confirmed multi-source coordinate conflict consensus fixes (idempotent)
         if state_low == "rajasthan" and rid == "wd_Q3764808" and rec.get("conflicts"):
             old_coords = [rec["latitude"], rec["longitude"]]
             rec["latitude"] = 27.72585
@@ -335,6 +352,44 @@ def finalize_region(
             rec["verification_status"] = "CROSS_SOURCE_VERIFIED"
             rec["last_verification_timestamp"] = now_iso
             actions["salasar_balaji_conflict_resolved"] += 1
+        elif state_low == "jharkhand" and rid == "wd_Q3694612" and rec.get("conflicts"):
+            old_coords = [rec["latitude"], rec["longitude"]]
+            rec["latitude"] = 23.450583
+            rec["longitude"] = 85.666114
+            rec["conflicts"] = []
+            rec["verification_evidence"] = list(rec.get("verification_evidence") or []) + [{
+                "type": "conflict_resolved",
+                "reason": "multi_source_exact_waterfall_consensus",
+                "kept_source": "openstreetmap",
+                "alternate_source": "wikidata",
+                "ref_id": "2827211755",
+                "url": "https://www.openstreetmap.org/node/2827211755",
+                "distance_km": 1.65,
+                "details": f"Updated rounded Wikidata coord {old_coords} to 3-source consensus: OSM osm_n2827211755 (23.450583, 85.666114), GeoNames gn_11627646 (23.45059, 85.66612), Overture ov_943d50a3 (23.450136, 85.666771).",
+                "checked_at": now_iso,
+            }]
+            rec["verification_status"] = "CROSS_SOURCE_VERIFIED"
+            rec["last_verification_timestamp"] = now_iso
+            actions["hundru_falls_conflict_resolved"] += 1
+        elif state_low == "odisha" and rid == "wd_Q3635669" and rec.get("conflicts"):
+            old_coords = [rec["latitude"], rec["longitude"]]
+            rec["latitude"] = 20.242687
+            rec["longitude"] = 85.840503
+            rec["conflicts"] = []
+            rec["verification_evidence"] = list(rec.get("verification_evidence") or []) + [{
+                "type": "conflict_resolved",
+                "reason": "multi_source_exact_temple_consensus",
+                "kept_source": "openstreetmap",
+                "alternate_source": "wikidata",
+                "ref_id": "1337725739",
+                "url": "https://www.openstreetmap.org/way/1337725739",
+                "distance_km": 1.19,
+                "details": f"Updated Wikidata coord {old_coords} (~1.19 km east) to 3-source Old Town Bhubaneswar consensus: OSM osm_w1337725739 (20.242687, 85.840503), Wikipedia Q3635669 (20.2427, 85.840392), Overture ov_b725a0d3 (20.242682, 85.840454), adjacent to Siddheswara Temple wd_Q22813712.",
+                "checked_at": now_iso,
+            }]
+            rec["verification_status"] = "CROSS_SOURCE_VERIFIED"
+            rec["last_verification_timestamp"] = now_iso
+            actions["muktesvara_deula_conflict_resolved"] += 1
 
         if rid in ("wd_Q125314936", "wd_Q140632171", "wd_Q140644956"):
             temple_rechecks[rid] = {
@@ -354,6 +409,15 @@ def finalize_region(
     seen_ids: set[str] = set()
     dup_ids = schema_errors = privacy_hits = single_no_ev = 0
     for ent in deduped:
+        # Redact any upstream PII (e.g. phone numbers embedded in OSM/Overture matched names) in evidence text.
+        if ent.get("verification_evidence"):
+            for ev in ent["verification_evidence"]:
+                for k, v in list(ev.items()):
+                    if isinstance(v, str) and k not in ("ref_id", "url", "checked_at", "type", "source", "provider", "license"):
+                        cleaned_v, did_redact = redact_pii_text(v)
+                        if did_redact:
+                            ev[k] = cleaned_v
+                            actions["privacy_evidence_pii_redacted"] += 1
         ent["data_quality_score"] = score_regional_quality(ent)
         if ent["id"] in seen_ids:
             dup_ids += 1

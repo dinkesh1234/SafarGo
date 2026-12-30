@@ -1,0 +1,86 @@
+{
+  "country": "India",
+  "state": "Goa",
+  "state_qid": "Q1171",
+  "local_lang": "kok",
+  "osm_area_iso": "IN-GA",
+  "geonames_admin1": "33",
+  "ourairports_regions": [
+    "IN-GA"
+  ],
+  "bounding_box": {
+    "min_lat": 14.75,
+    "max_lat": 15.80,
+    "min_lon": 73.68,
+    "max_lon": 74.34
+  },
+  "districts": [
+    { "name": "North Goa", "division": "Goa State", "qid": "Q108234", "aliases": ["North Goa district", "North Goa", "उत्तर गोवा"] },
+    { "name": "South Goa", "division": "Goa State", "qid": "Q108244", "aliases": ["South Goa district", "South Goa", "दक्षिण गोवा"] },
+    { "name": "Kushavati", "division": "Goa State", "qid": "Q137802695", "aliases": ["Kushavati district", "Kushavati", "Quepem", "कुशावती"] }
+  ],
+  "categories": {
+    "fort": ["Q57821", "Q23413", "Q16748868"],
+    "religious": ["Q44539", "Q842858", "Q32815", "Q16970", "Q5393308"],
+    "cave": ["Q35509"],
+    "beach": ["Q40080"],
+    "waterfall": ["Q34038"],
+    "lake_river": ["Q23397", "Q131681"],
+    "mountain_trek": ["Q8502", "Q46831"],
+    "hill_station": ["Q1170319"],
+    "museum": ["Q33506"],
+    "wildlife_sanctuary": ["Q179049", "Q22698"],
+    "national_park": ["Q46169"],
+    "monument": ["Q4989906", "Q839954", "Q570116"],
+    "garden_park": ["Q22698", "Q167346"]
+  },
+  "district_discovery_qids": [
+    "Q57821", "Q23413", "Q16748868", "Q842858", "Q44539",
+    "Q35509", "Q34038", "Q23397", "Q131681", "Q8502",
+    "Q33506", "Q46169", "Q179049", "Q4989906", "Q570116",
+    "Q839954", "Q1170319", "Q32815", "Q16970"
+  ],
+  "type_qid_to_category": {
+    "Q57821": "fort", "Q23413": "fort", "Q16748868": "fort",
+    "Q842858": "religious", "Q44539": "religious", "Q32815": "religious", "Q16970": "religious", "Q5393308": "religious",
+    "Q35509": "cave", "Q40080": "beach", "Q34038": "waterfall",
+    "Q23397": "lake_river", "Q131681": "lake_river",
+    "Q8502": "mountain_trek", "Q46831": "mountain_trek",
+    "Q1170319": "hill_station", "Q33506": "museum",
+    "Q179049": "wildlife_sanctuary", "Q22698": "garden_park", "Q167346": "garden_park",
+    "Q46169": "national_park", "Q4989906": "monument", "Q839954": "heritage_site", "Q570116": "tourist_attraction"
+  },
+  "flagship_qids": {
+    "Q4841379": "beach",
+    "Q861976": "beach",
+    "Q4765908": "beach",
+    "Q2048357": "beach",
+    "Q3440760": "beach",
+    "Q3553247": "beach",
+    "Q4784002": "beach",
+    "Q6912471": "beach",
+    "Q14201574": "beach",
+    "Q858424": "beach",
+    "Q4991900": "fort",
+    "Q5073352": "fort",
+    "Q2248527": "fort",
+    "Q5015741": "fort",
+    "Q4121270": "fort",
+    "Q391123": "religious",
+    "Q2942482": "religious",
+    "Q4789425": "religious",
+    "Q7489022": "religious",
+    "Q37545": "waterfall",
+    "Q2397554": "national_park",
+    "Q4806672": "wildlife_sanctuary",
+    "Q5175367": "wildlife_sanctuary",
+    "Q16887542": "wildlife_sanctuary",
+    "Q4941423": "wildlife_sanctuary",
+    "Q6826847": "wildlife_sanctuary",
+    "Q553907": "heritage_site",
+    "Q5575115": "museum",
+    "Q5283830": "tourist_attraction",
+    "Q5104961": "tourist_attraction",
+    "Q123706047": "lake_river"
+  }
+}

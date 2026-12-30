@@ -1,0 +1,354 @@
+{
+  "country": "India",
+  "state": "Jharkhand",
+  "state_qid": "Q1184",
+  "local_lang": "hi",
+  "osm_area_iso": "IN-JH",
+  "geonames_admin1": "38",
+  "ourairports_regions": [
+    "IN-JH"
+  ],
+  "bounding_box": {
+    "min_lat": 21.97,
+    "max_lat": 25.33,
+    "min_lon": 83.32,
+    "max_lon": 87.96
+  },
+  "districts": [
+    {
+      "name": "East Singhbhum",
+      "division": "Kolhan Division",
+      "qid": "Q2452921",
+      "aliases": [
+        "East Singhbhum district",
+        "Purbi Singhbhum",
+        "Purbi Singhbhum district",
+        "Jamshedpur",
+        "Singhbhum East"
+      ]
+    },
+    {
+      "name": "Seraikela Kharsawan",
+      "division": "Kolhan Division",
+      "qid": "Q2362658",
+      "aliases": [
+        "Seraikela Kharsawan district",
+        "Seraikela-Kharsawan",
+        "Saraikela Kharsawan",
+        "Saraikela-Kharsawan"
+      ]
+    },
+    {
+      "name": "West Singhbhum",
+      "division": "Kolhan Division",
+      "qid": "Q1950527",
+      "aliases": [
+        "West Singhbhum district",
+        "Pashchimi Singhbhum",
+        "Pashchimi Singhbhum district",
+        "Chaibasa",
+        "Singhbhum West"
+      ]
+    },
+    {
+      "name": "Bokaro",
+      "division": "North Chotanagpur Division",
+      "qid": "Q2295925",
+      "aliases": [
+        "Bokaro district"
+      ]
+    },
+    {
+      "name": "Chatra",
+      "division": "North Chotanagpur Division",
+      "qid": "Q1979499",
+      "aliases": [
+        "Chatra district"
+      ]
+    },
+    {
+      "name": "Dhanbad",
+      "division": "North Chotanagpur Division",
+      "qid": "Q2240791",
+      "aliases": [
+        "Dhanbad district"
+      ]
+    },
+    {
+      "name": "Giridih",
+      "division": "North Chotanagpur Division",
+      "qid": "Q2302065",
+      "aliases": [
+        "Giridih district"
+      ]
+    },
+    {
+      "name": "Hazaribagh",
+      "division": "North Chotanagpur Division",
+      "qid": "Q1945416",
+      "aliases": [
+        "Hazaribagh district",
+        "Hazaribag",
+        "Hazaribag district"
+      ]
+    },
+    {
+      "name": "Koderma",
+      "division": "North Chotanagpur Division",
+      "qid": "Q2085480",
+      "aliases": [
+        "Koderma district",
+        "Kodarma",
+        "Kodarma district"
+      ]
+    },
+    {
+      "name": "Ramgarh",
+      "division": "North Chotanagpur Division",
+      "qid": "Q2663612",
+      "aliases": [
+        "Ramgarh district"
+      ]
+    },
+    {
+      "name": "Garhwa",
+      "division": "Palamu Division",
+      "qid": "Q2302076",
+      "aliases": [
+        "Garhwa district"
+      ]
+    },
+    {
+      "name": "Latehar",
+      "division": "Palamu Division",
+      "qid": "Q2244762",
+      "aliases": [
+        "Latehar district"
+      ]
+    },
+    {
+      "name": "Palamu",
+      "division": "Palamu Division",
+      "qid": "Q1797254",
+      "aliases": [
+        "Palamu district",
+        "Palamau",
+        "Daltonganj"
+      ]
+    },
+    {
+      "name": "Deoghar",
+      "division": "Santhal Pargana Division",
+      "qid": "Q2030017",
+      "aliases": [
+        "Deoghar district",
+        "Deogarh"
+      ]
+    },
+    {
+      "name": "Dumka",
+      "division": "Santhal Pargana Division",
+      "qid": "Q2577657",
+      "aliases": [
+        "Dumka district"
+      ]
+    },
+    {
+      "name": "Godda",
+      "division": "Santhal Pargana Division",
+      "qid": "Q638980",
+      "aliases": [
+        "Godda district"
+      ]
+    },
+    {
+      "name": "Jamtara",
+      "division": "Santhal Pargana Division",
+      "qid": "Q2980986",
+      "aliases": [
+        "Jamtara district"
+      ]
+    },
+    {
+      "name": "Pakur",
+      "division": "Santhal Pargana Division",
+      "qid": "Q2295930",
+      "aliases": [
+        "Pakur district",
+        "Pakaur",
+        "Pakaur district"
+      ]
+    },
+    {
+      "name": "Sahebganj",
+      "division": "Santhal Pargana Division",
+      "qid": "Q767878",
+      "aliases": [
+        "Sahebganj district",
+        "Sahibganj",
+        "Sahibganj district"
+      ]
+    },
+    {
+      "name": "Gumla",
+      "division": "South Chotanagpur Division",
+      "qid": "Q2295865",
+      "aliases": [
+        "Gumla district"
+      ]
+    },
+    {
+      "name": "Khunti",
+      "division": "South Chotanagpur Division",
+      "qid": "Q367344",
+      "aliases": [
+        "Khunti district"
+      ]
+    },
+    {
+      "name": "Lohardaga",
+      "division": "South Chotanagpur Division",
+      "qid": "Q1948301",
+      "aliases": [
+        "Lohardaga district"
+      ]
+    },
+    {
+      "name": "Ranchi",
+      "division": "South Chotanagpur Division",
+      "qid": "Q1947380",
+      "aliases": [
+        "Ranchi district"
+      ]
+    },
+    {
+      "name": "Simdega",
+      "division": "South Chotanagpur Division",
+      "qid": "Q2597889",
+      "aliases": [
+        "Simdega district"
+      ]
+    }
+  ],
+  "categories": {
+    "fort": [
+      "Q57821",
+      "Q23413",
+      "Q16748868"
+    ],
+    "religious": [
+      "Q44539",
+      "Q842858",
+      "Q32815",
+      "Q16970",
+      "Q5393308"
+    ],
+    "cave": [
+      "Q35509"
+    ],
+    "beach": [
+      "Q40080"
+    ],
+    "waterfall": [
+      "Q34038"
+    ],
+    "lake_river": [
+      "Q23397",
+      "Q131681"
+    ],
+    "mountain_trek": [
+      "Q8502",
+      "Q46831"
+    ],
+    "hill_station": [
+      "Q1170319"
+    ],
+    "museum": [
+      "Q33506"
+    ],
+    "wildlife_sanctuary": [
+      "Q179049",
+      "Q22698"
+    ],
+    "national_park": [
+      "Q46169"
+    ],
+    "monument": [
+      "Q4989906",
+      "Q839954",
+      "Q570116"
+    ],
+    "garden_park": [
+      "Q22698",
+      "Q167346"
+    ]
+  },
+  "district_discovery_qids": [
+    "Q57821",
+    "Q23413",
+    "Q16748868",
+    "Q842858",
+    "Q44539",
+    "Q35509",
+    "Q34038",
+    "Q23397",
+    "Q131681",
+    "Q8502",
+    "Q33506",
+    "Q46169",
+    "Q179049",
+    "Q4989906",
+    "Q570116",
+    "Q839954",
+    "Q1170319",
+    "Q32815",
+    "Q16970"
+  ],
+  "type_qid_to_category": {
+    "Q57821": "fort",
+    "Q23413": "fort",
+    "Q16748868": "fort",
+    "Q842858": "religious",
+    "Q44539": "religious",
+    "Q32815": "religious",
+    "Q16970": "religious",
+    "Q5393308": "religious",
+    "Q35509": "cave",
+    "Q40080": "beach",
+    "Q34038": "waterfall",
+    "Q23397": "lake_river",
+    "Q131681": "lake_river",
+    "Q8502": "mountain_trek",
+    "Q46831": "mountain_trek",
+    "Q1170319": "hill_station",
+    "Q33506": "museum",
+    "Q179049": "wildlife_sanctuary",
+    "Q22698": "garden_park",
+    "Q167346": "garden_park",
+    "Q46169": "national_park",
+    "Q4989906": "monument",
+    "Q839954": "heritage_site",
+    "Q570116": "tourist_attraction"
+  },
+  "flagship_qids": {
+    "Q3694612": "waterfall",
+    "Q37918": "waterfall",
+    "Q38094": "waterfall",
+    "Q37423": "waterfall",
+    "Q2663264": "national_park",
+    "Q21099460": "mountain_trek",
+    "Q155776": "religious",
+    "Q12436050": "hill_station",
+    "Q12433409": "wildlife_sanctuary",
+    "Q3595683": "wildlife_sanctuary",
+    "Q4500786": "religious",
+    "Q3445863": "lake_river",
+    "Q41459629": "garden_park",
+    "Q41458481": "lake_river",
+    "Q30623350": "lake_river",
+    "Q24907856": "heritage_site",
+    "Q37433": "religious",
+    "Q15209592": "religious",
+    "Q23808358": "museum"
+  }
+}

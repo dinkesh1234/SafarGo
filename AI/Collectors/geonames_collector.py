@@ -203,7 +203,7 @@ class GeoNamesCollector(BaseCollector):
                     if self.local_lang == "gu":
                         name_gu_val = gujarati[0] if gujarati else None
                         name_hi_val = devanagari[0] if devanagari else None
-                    elif self.local_lang == "hi":
+                    elif self.local_lang in ("hi", "pa", "ml", "kn", "ta", "te", "or", "bn", "as", "kha", "grt", "mni", "lus", "nag", "trp", "sip", "lep", "twm", "kkf"):
                         name_hi_val = devanagari[0] if devanagari else None
                         name_gu_val = gujarati[0] if gujarati else None
                     else:

@@ -1,0 +1,803 @@
+{
+  "country": "India",
+  "state": "Uttar Pradesh",
+  "state_qid": "Q1498",
+  "local_lang": "hi",
+  "osm_area_iso": "IN-UP",
+  "geonames_admin1": "36",
+  "ourairports_regions": [
+    "IN-UP"
+  ],
+  "bounding_box": {
+    "min_lat": 23.87,
+    "max_lat": 30.42,
+    "min_lon": 77.08,
+    "max_lon": 84.64
+  },
+  "districts": [
+    {
+      "name": "Agra",
+      "division": "Agra Division",
+      "qid": "Q606343",
+      "aliases": [
+        "Agra district",
+        "Āgra"
+      ]
+    },
+    {
+      "name": "Firozabad",
+      "division": "Agra Division",
+      "qid": "Q1946950",
+      "aliases": [
+        "Firozabad district",
+        "Firozābād"
+      ]
+    },
+    {
+      "name": "Mainpuri",
+      "division": "Agra Division",
+      "qid": "Q1816657",
+      "aliases": [
+        "Mainpuri district"
+      ]
+    },
+    {
+      "name": "Mathura",
+      "division": "Agra Division",
+      "qid": "Q1773422",
+      "aliases": [
+        "Mathura district"
+      ]
+    },
+    {
+      "name": "Aligarh",
+      "division": "Aligarh Division",
+      "qid": "Q766918",
+      "aliases": [
+        "Aligarh district"
+      ]
+    },
+    {
+      "name": "Etah",
+      "division": "Aligarh Division",
+      "qid": "Q1773429",
+      "aliases": [
+        "Etah district"
+      ]
+    },
+    {
+      "name": "Hathras",
+      "division": "Aligarh Division",
+      "qid": "Q1814892",
+      "aliases": [
+        "Hathras district",
+        "Mahamaya Nagar",
+        "Mahamaya Nagar district"
+      ]
+    },
+    {
+      "name": "Kasganj",
+      "division": "Aligarh Division",
+      "qid": "Q890800",
+      "aliases": [
+        "Kasganj district",
+        "Kanshiram Nagar",
+        "Kanshi Ram Nagar"
+      ]
+    },
+    {
+      "name": "Ambedkar Nagar",
+      "division": "Ayodhya Division",
+      "qid": "Q456764",
+      "aliases": [
+        "Ambedkar Nagar district"
+      ]
+    },
+    {
+      "name": "Amethi",
+      "division": "Ayodhya Division",
+      "qid": "Q1071494",
+      "aliases": [
+        "Amethi district",
+        "Chhatrapati Shahuji Maharaj Nagar"
+      ]
+    },
+    {
+      "name": "Ayodhya",
+      "division": "Ayodhya Division",
+      "qid": "Q1814132",
+      "aliases": [
+        "Ayodhya district",
+        "Faizabad",
+        "Faizabad district"
+      ]
+    },
+    {
+      "name": "Barabanki",
+      "division": "Ayodhya Division",
+      "qid": "Q633114",
+      "aliases": [
+        "Barabanki district",
+        "Bara Banki",
+        "Bara Banki district"
+      ]
+    },
+    {
+      "name": "Sultanpur",
+      "division": "Ayodhya Division",
+      "qid": "Q1356154",
+      "aliases": [
+        "Sultanpur district"
+      ]
+    },
+    {
+      "name": "Azamgarh",
+      "division": "Azamgarh Division",
+      "qid": "Q793553",
+      "aliases": [
+        "Azamgarh district"
+      ]
+    },
+    {
+      "name": "Ballia",
+      "division": "Azamgarh Division",
+      "qid": "Q584644",
+      "aliases": [
+        "Ballia district"
+      ]
+    },
+    {
+      "name": "Mau",
+      "division": "Azamgarh Division",
+      "qid": "Q1518847",
+      "aliases": [
+        "Mau district"
+      ]
+    },
+    {
+      "name": "Bareilly",
+      "division": "Bareilly Division",
+      "qid": "Q1797378",
+      "aliases": [
+        "Bareilly district"
+      ]
+    },
+    {
+      "name": "Budaun",
+      "division": "Bareilly Division",
+      "qid": "Q1815262",
+      "aliases": [
+        "Budaun district",
+        "Badaun",
+        "Badaun district"
+      ]
+    },
+    {
+      "name": "Pilibhit",
+      "division": "Bareilly Division",
+      "qid": "Q2980705",
+      "aliases": [
+        "Pilibhit district"
+      ]
+    },
+    {
+      "name": "Shahjahanpur",
+      "division": "Bareilly Division",
+      "qid": "Q1812557",
+      "aliases": [
+        "Shahjahanpur district",
+        "Shāhjahānpur",
+        "Shajahanpur"
+      ]
+    },
+    {
+      "name": "Basti",
+      "division": "Basti Division",
+      "qid": "Q715267",
+      "aliases": [
+        "Basti district"
+      ]
+    },
+    {
+      "name": "Sant Kabir Nagar",
+      "division": "Basti Division",
+      "qid": "Q1945445",
+      "aliases": [
+        "Sant Kabir Nagar district",
+        "Sant Kabīr Nagar"
+      ]
+    },
+    {
+      "name": "Siddharthnagar",
+      "division": "Basti Division",
+      "qid": "Q1815339",
+      "aliases": [
+        "Siddharthnagar district",
+        "Siddharth Nagar",
+        "Siddharth Nagar district"
+      ]
+    },
+    {
+      "name": "Banda",
+      "division": "Chitrakoot Division",
+      "qid": "Q2131759",
+      "aliases": [
+        "Banda district"
+      ]
+    },
+    {
+      "name": "Chitrakoot",
+      "division": "Chitrakoot Division",
+      "qid": "Q2089141",
+      "aliases": [
+        "Chitrakoot district"
+      ]
+    },
+    {
+      "name": "Hamirpur",
+      "division": "Chitrakoot Division",
+      "qid": "Q2019757",
+      "aliases": [
+        "Hamirpur district"
+      ]
+    },
+    {
+      "name": "Mahoba",
+      "division": "Chitrakoot Division",
+      "qid": "Q1815322",
+      "aliases": [
+        "Mahoba district"
+      ]
+    },
+    {
+      "name": "Bahraich",
+      "division": "Devipatan Division",
+      "qid": "Q1812548",
+      "aliases": [
+        "Bahraich district"
+      ]
+    },
+    {
+      "name": "Balrampur",
+      "division": "Devipatan Division",
+      "qid": "Q1948380",
+      "aliases": [
+        "Balrampur district"
+      ]
+    },
+    {
+      "name": "Gonda",
+      "division": "Devipatan Division",
+      "qid": "Q1937857",
+      "aliases": [
+        "Gonda district"
+      ]
+    },
+    {
+      "name": "Shravasti",
+      "division": "Devipatan Division",
+      "qid": "Q1945458",
+      "aliases": [
+        "Shravasti district",
+        "Shrawasti",
+        "Shrawasti district"
+      ]
+    },
+    {
+      "name": "Deoria",
+      "division": "Gorakhpur Division",
+      "qid": "Q731746",
+      "aliases": [
+        "Deoria district"
+      ]
+    },
+    {
+      "name": "Gorakhpur",
+      "division": "Gorakhpur Division",
+      "qid": "Q1144349",
+      "aliases": [
+        "Gorakhpur district"
+      ]
+    },
+    {
+      "name": "Kushinagar",
+      "division": "Gorakhpur Division",
+      "qid": "Q1840355",
+      "aliases": [
+        "Kushinagar district",
+        "Kushi Nagar"
+      ]
+    },
+    {
+      "name": "Maharajganj",
+      "division": "Gorakhpur Division",
+      "qid": "Q1356139",
+      "aliases": [
+        "Maharajganj district",
+        "Mahrajganj",
+        "Mahrajganj district"
+      ]
+    },
+    {
+      "name": "Jalaun",
+      "division": "Jhansi Division",
+      "qid": "Q2089115",
+      "aliases": [
+        "Jalaun district"
+      ]
+    },
+    {
+      "name": "Jhansi",
+      "division": "Jhansi Division",
+      "qid": "Q1937885",
+      "aliases": [
+        "Jhansi district"
+      ]
+    },
+    {
+      "name": "Lalitpur",
+      "division": "Jhansi Division",
+      "qid": "Q1947336",
+      "aliases": [
+        "Lalitpur district"
+      ]
+    },
+    {
+      "name": "Auraiya",
+      "division": "Kanpur Division",
+      "qid": "Q1812533",
+      "aliases": [
+        "Auraiya district"
+      ]
+    },
+    {
+      "name": "Etawah",
+      "division": "Kanpur Division",
+      "qid": "Q1815288",
+      "aliases": [
+        "Etawah district"
+      ]
+    },
+    {
+      "name": "Farrukhabad",
+      "division": "Kanpur Division",
+      "qid": "Q1897251",
+      "aliases": [
+        "Farrukhabad district"
+      ]
+    },
+    {
+      "name": "Kannauj",
+      "division": "Kanpur Division",
+      "qid": "Q627979",
+      "aliases": [
+        "Kannauj district"
+      ]
+    },
+    {
+      "name": "Kanpur Dehat",
+      "division": "Kanpur Division",
+      "qid": "Q610612",
+      "aliases": [
+        "Kanpur Dehat district",
+        "Ramabai Nagar"
+      ]
+    },
+    {
+      "name": "Kanpur Nagar",
+      "division": "Kanpur Division",
+      "qid": "Q2089152",
+      "aliases": [
+        "Kanpur Nagar district",
+        "Kanpur Nagar District",
+        "Kanpur",
+        "Kanpur district"
+      ]
+    },
+    {
+      "name": "Hardoi",
+      "division": "Lucknow Division",
+      "qid": "Q1772822",
+      "aliases": [
+        "Hardoi district"
+      ]
+    },
+    {
+      "name": "Lakhimpur Kheri",
+      "division": "Lucknow Division",
+      "qid": "Q1755447",
+      "aliases": [
+        "Lakhimpur Kheri district",
+        "Kheri",
+        "Kheri district"
+      ]
+    },
+    {
+      "name": "Lucknow",
+      "division": "Lucknow Division",
+      "qid": "Q1773416",
+      "aliases": [
+        "Lucknow district"
+      ]
+    },
+    {
+      "name": "Raebareli",
+      "division": "Lucknow Division",
+      "qid": "Q1321157",
+      "aliases": [
+        "Raebareli district",
+        "Rae Bareli",
+        "Rae Bareli district"
+      ]
+    },
+    {
+      "name": "Sitapur",
+      "division": "Lucknow Division",
+      "qid": "Q1812539",
+      "aliases": [
+        "Sitapur district"
+      ]
+    },
+    {
+      "name": "Unnao",
+      "division": "Lucknow Division",
+      "qid": "Q1937875",
+      "aliases": [
+        "Unnao district"
+      ]
+    },
+    {
+      "name": "Bagpat",
+      "division": "Meerut Division",
+      "qid": "Q1797363",
+      "aliases": [
+        "Bagpat district",
+        "Baghpat",
+        "Baghpat district"
+      ]
+    },
+    {
+      "name": "Bulandshahr",
+      "division": "Meerut Division",
+      "qid": "Q1752328",
+      "aliases": [
+        "Bulandshahr district"
+      ]
+    },
+    {
+      "name": "Gautam Buddh Nagar",
+      "division": "Meerut Division",
+      "qid": "Q1785950",
+      "aliases": [
+        "Gautam Buddh Nagar district",
+        "Gautam Buddha Nagar",
+        "Noida"
+      ]
+    },
+    {
+      "name": "Ghaziabad",
+      "division": "Meerut Division",
+      "qid": "Q1773444",
+      "aliases": [
+        "Ghaziabad district",
+        "Ghāziābād"
+      ]
+    },
+    {
+      "name": "Hapur",
+      "division": "Meerut Division",
+      "qid": "Q5653340",
+      "aliases": [
+        "Hapur district",
+        "Panchsheel Nagar"
+      ]
+    },
+    {
+      "name": "Meerut",
+      "division": "Meerut Division",
+      "qid": "Q1764627",
+      "aliases": [
+        "Meerut district"
+      ]
+    },
+    {
+      "name": "Bhadohi",
+      "division": "Mirzapur Division",
+      "qid": "Q127533",
+      "aliases": [
+        "Bhadohi district",
+        "Sant Ravidas Nagar",
+        "Sant Ravidas Nagar (Bhadohi)",
+        "Sant Ravidas Nagar district"
+      ]
+    },
+    {
+      "name": "Mirzapur",
+      "division": "Mirzapur Division",
+      "qid": "Q1143894",
+      "aliases": [
+        "Mirzapur district",
+        "Mirzāpur"
+      ]
+    },
+    {
+      "name": "Sonbhadra",
+      "division": "Mirzapur Division",
+      "qid": "Q607798",
+      "aliases": [
+        "Sonbhadra district",
+        "Sonebhadra"
+      ]
+    },
+    {
+      "name": "Amroha",
+      "division": "Moradabad Division",
+      "qid": "Q1891677",
+      "aliases": [
+        "Amroha district",
+        "Jyotiba Phule Nagar",
+        "Jyotiba Phule Nagar district"
+      ]
+    },
+    {
+      "name": "Bijnor",
+      "division": "Moradabad Division",
+      "qid": "Q1937865",
+      "aliases": [
+        "Bijnor district"
+      ]
+    },
+    {
+      "name": "Moradabad",
+      "division": "Moradabad Division",
+      "qid": "Q1345006",
+      "aliases": [
+        "Moradabad district",
+        "Morādābād"
+      ]
+    },
+    {
+      "name": "Rampur",
+      "division": "Moradabad Division",
+      "qid": "Q1815331",
+      "aliases": [
+        "Rampur district"
+      ]
+    },
+    {
+      "name": "Sambhal",
+      "division": "Moradabad Division",
+      "qid": "Q3000436",
+      "aliases": [
+        "Sambhal district",
+        "Bhimnagar"
+      ]
+    },
+    {
+      "name": "Fatehpur",
+      "division": "Prayagraj Division",
+      "qid": "Q1946829",
+      "aliases": [
+        "Fatehpur district"
+      ]
+    },
+    {
+      "name": "Kaushambi",
+      "division": "Prayagraj Division",
+      "qid": "Q1946937",
+      "aliases": [
+        "Kaushambi district",
+        "Kaushāmbi"
+      ]
+    },
+    {
+      "name": "Pratapgarh",
+      "division": "Prayagraj Division",
+      "qid": "Q1473962",
+      "aliases": [
+        "Pratapgarh district"
+      ]
+    },
+    {
+      "name": "Prayagraj",
+      "division": "Prayagraj Division",
+      "qid": "Q1773426",
+      "aliases": [
+        "Prayagraj district",
+        "Allahabad",
+        "Allahabad district"
+      ]
+    },
+    {
+      "name": "Muzaffarnagar",
+      "division": "Saharanpur Division",
+      "qid": "Q2365710",
+      "aliases": [
+        "Muzaffarnagar district"
+      ]
+    },
+    {
+      "name": "Saharanpur",
+      "division": "Saharanpur Division",
+      "qid": "Q1797326",
+      "aliases": [
+        "Saharanpur district",
+        "Sahāranpur"
+      ]
+    },
+    {
+      "name": "Shamli",
+      "division": "Saharanpur Division",
+      "qid": "Q2999938",
+      "aliases": [
+        "Shamli district",
+        "Prabuddha Nagar"
+      ]
+    },
+    {
+      "name": "Chandauli",
+      "division": "Varanasi Division",
+      "qid": "Q2733369",
+      "aliases": [
+        "Chandauli district"
+      ]
+    },
+    {
+      "name": "Ghazipur",
+      "division": "Varanasi Division",
+      "qid": "Q1287993",
+      "aliases": [
+        "Ghazipur district"
+      ]
+    },
+    {
+      "name": "Jaunpur",
+      "division": "Varanasi Division",
+      "qid": "Q1356060",
+      "aliases": [
+        "Jaunpur district"
+      ]
+    },
+    {
+      "name": "Varanasi",
+      "division": "Varanasi Division",
+      "qid": "Q1321140",
+      "aliases": [
+        "Varanasi district",
+        "Banaras",
+        "Benares",
+        "Kashi"
+      ]
+    }
+  ],
+  "categories": {
+    "fort": [
+      "Q57821",
+      "Q23413",
+      "Q16748868"
+    ],
+    "religious": [
+      "Q44539",
+      "Q842858",
+      "Q32815",
+      "Q16970",
+      "Q5393308"
+    ],
+    "cave": [
+      "Q35509"
+    ],
+    "beach": [
+      "Q40080"
+    ],
+    "waterfall": [
+      "Q34038"
+    ],
+    "lake_river": [
+      "Q23397",
+      "Q131681"
+    ],
+    "mountain_trek": [
+      "Q8502",
+      "Q46831"
+    ],
+    "hill_station": [
+      "Q1170319"
+    ],
+    "museum": [
+      "Q33506"
+    ],
+    "wildlife_sanctuary": [
+      "Q179049",
+      "Q22698"
+    ],
+    "national_park": [
+      "Q46169"
+    ],
+    "monument": [
+      "Q4989906",
+      "Q839954",
+      "Q570116"
+    ],
+    "garden_park": [
+      "Q22698",
+      "Q167346"
+    ]
+  },
+  "district_discovery_qids": [
+    "Q57821",
+    "Q23413",
+    "Q16748868",
+    "Q842858",
+    "Q44539",
+    "Q35509",
+    "Q34038",
+    "Q23397",
+    "Q131681",
+    "Q8502",
+    "Q33506",
+    "Q46169",
+    "Q179049",
+    "Q4989906",
+    "Q570116",
+    "Q839954",
+    "Q1170319",
+    "Q32815",
+    "Q16970"
+  ],
+  "type_qid_to_category": {
+    "Q57821": "fort",
+    "Q23413": "fort",
+    "Q16748868": "fort",
+    "Q842858": "religious",
+    "Q44539": "religious",
+    "Q32815": "religious",
+    "Q16970": "religious",
+    "Q5393308": "religious",
+    "Q35509": "cave",
+    "Q40080": "beach",
+    "Q34038": "waterfall",
+    "Q23397": "lake_river",
+    "Q131681": "lake_river",
+    "Q8502": "mountain_trek",
+    "Q46831": "mountain_trek",
+    "Q1170319": "hill_station",
+    "Q33506": "museum",
+    "Q179049": "wildlife_sanctuary",
+    "Q22698": "garden_park",
+    "Q167346": "garden_park",
+    "Q46169": "national_park",
+    "Q4989906": "monument",
+    "Q839954": "heritage_site",
+    "Q570116": "tourist_attraction"
+  },
+  "flagship_qids": {
+    "Q9141": "monument",
+    "Q171857": "fort",
+    "Q179046": "heritage_site",
+    "Q3675": "religious",
+    "Q3630402": "religious",
+    "Q324394": "heritage_site",
+    "Q96401169": "religious",
+    "Q2654257": "religious",
+    "Q771105": "fort",
+    "Q3630998": "monument",
+    "Q4118173": "monument",
+    "Q7379279": "monument",
+    "Q12429726": "fort",
+    "Q253455": "national_park",
+    "Q3630572": "religious",
+    "Q16609019": "religious",
+    "Q416646": "monument",
+    "Q3630997": "fort",
+    "Q5116225": "fort",
+    "Q7193996": "wildlife_sanctuary",
+    "Q6375178": "wildlife_sanctuary",
+    "Q24908179": "religious",
+    "Q1985137": "heritage_site",
+    "Q943139": "religious",
+    "Q459714": "heritage_site",
+    "Q955652": "heritage_site",
+    "Q2594448": "heritage_site",
+    "Q1654883": "religious"
+  }
+}
