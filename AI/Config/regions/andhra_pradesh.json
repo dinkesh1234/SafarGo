@@ -1,0 +1,417 @@
+{
+  "country": "India",
+  "state": "Andhra Pradesh",
+  "state_qid": "Q1159",
+  "local_lang": "te",
+  "osm_area_iso": "IN-AP",
+  "geonames_admin1": "02",
+  "ourairports_regions": [
+    "IN-AP"
+  ],
+  "bounding_box": {
+    "min_lat": 12.62,
+    "max_lat": 19.16,
+    "min_lon": 76.76,
+    "max_lon": 84.77
+  },
+  "districts": [
+    {
+      "name": "Alluri Sitharama Raju",
+      "division": "Andhra Pradesh State",
+      "qid": "Q110714850",
+      "aliases": [
+        "Alluri Sitharama Raju district",
+        "Alluri Sitharama Raju",
+        "ASR",
+        "Alluri Sitarama Raju"
+      ]
+    },
+    {
+      "name": "Anakapalli",
+      "division": "Andhra Pradesh State",
+      "qid": "Q110714857",
+      "aliases": [
+        "Anakapalli district",
+        "Anakapalli"
+      ]
+    },
+    {
+      "name": "Ananthapuramu",
+      "division": "Andhra Pradesh State",
+      "qid": "Q15212",
+      "aliases": [
+        "Ananthapuramu district",
+        "Ananthapuramu",
+        "Anantapur",
+        "Anantapuramu",
+        "Anantapur district"
+      ]
+    },
+    {
+      "name": "Annamayya",
+      "division": "Andhra Pradesh State",
+      "qid": "Q110714854",
+      "aliases": [
+        "Annamayya district",
+        "Annamayya"
+      ]
+    },
+    {
+      "name": "Bapatla",
+      "division": "Andhra Pradesh State",
+      "qid": "Q110876712",
+      "aliases": [
+        "Bapatla district",
+        "Bapatla"
+      ]
+    },
+    {
+      "name": "Chittoor",
+      "division": "Andhra Pradesh State",
+      "qid": "Q15213",
+      "aliases": [
+        "Chittoor district",
+        "Chittoor"
+      ]
+    },
+    {
+      "name": "Dr. B.R. Ambedkar Konaseema",
+      "division": "Andhra Pradesh State",
+      "qid": "Q110714859",
+      "aliases": [
+        "Dr. B.R. Ambedkar Konaseema district",
+        "Dr. B.R. Ambedkar Konaseema",
+        "Konaseema",
+        "Dr. B. R. Ambedkar Konaseema",
+        "Dr B R Ambedkar Konaseema"
+      ]
+    },
+    {
+      "name": "East Godavari",
+      "division": "Andhra Pradesh State",
+      "qid": "Q15338",
+      "aliases": [
+        "East Godavari district",
+        "East Godavari"
+      ]
+    },
+    {
+      "name": "Eluru",
+      "division": "Andhra Pradesh State",
+      "qid": "Q110714851",
+      "aliases": [
+        "Eluru district",
+        "Eluru"
+      ]
+    },
+    {
+      "name": "Guntur",
+      "division": "Andhra Pradesh State",
+      "qid": "Q15341",
+      "aliases": [
+        "Guntur district",
+        "Guntur"
+      ]
+    },
+    {
+      "name": "Kakinada",
+      "division": "Andhra Pradesh State",
+      "qid": "Q110714860",
+      "aliases": [
+        "Kakinada district",
+        "Kakinada"
+      ]
+    },
+    {
+      "name": "Krishna",
+      "division": "Andhra Pradesh State",
+      "qid": "Q15382",
+      "aliases": [
+        "Krishna district",
+        "Krishna"
+      ]
+    },
+    {
+      "name": "Kurnool",
+      "division": "Andhra Pradesh State",
+      "qid": "Q15381",
+      "aliases": [
+        "Kurnool district",
+        "Kurnool"
+      ]
+    },
+    {
+      "name": "Markapuram",
+      "division": "Andhra Pradesh State",
+      "qid": "Q137785857",
+      "aliases": [
+        "Markapuram district",
+        "Markapuram",
+        "Markapur"
+      ]
+    },
+    {
+      "name": "NTR",
+      "division": "Andhra Pradesh State",
+      "qid": "Q110876763",
+      "aliases": [
+        "NTR district",
+        "NTR",
+        "Vijayawada"
+      ]
+    },
+    {
+      "name": "Nandyal",
+      "division": "Andhra Pradesh State",
+      "qid": "Q110714861",
+      "aliases": [
+        "Nandyal district",
+        "Nandyal"
+      ]
+    },
+    {
+      "name": "Palnadu",
+      "division": "Andhra Pradesh State",
+      "qid": "Q110714862",
+      "aliases": [
+        "Palnadu district",
+        "Palnadu"
+      ]
+    },
+    {
+      "name": "Parvathipuram Manyam",
+      "division": "Andhra Pradesh State",
+      "qid": "Q110714856",
+      "aliases": [
+        "Parvathipuram Manyam district",
+        "Parvathipuram Manyam",
+        "Manyam",
+        "Parvathipuram"
+      ]
+    },
+    {
+      "name": "Polavaram",
+      "division": "Andhra Pradesh State",
+      "qid": "Q137785865",
+      "aliases": [
+        "Polavaram district",
+        "Polavaram",
+        "Rampachodavaram"
+      ]
+    },
+    {
+      "name": "Prakasam",
+      "division": "Andhra Pradesh State",
+      "qid": "Q15390",
+      "aliases": [
+        "Prakasam district",
+        "Prakasam"
+      ]
+    },
+    {
+      "name": "Sri Potti Sriramulu Nellore",
+      "division": "Andhra Pradesh State",
+      "qid": "Q15383",
+      "aliases": [
+        "Sri Potti Sriramulu Nellore district",
+        "Sri Potti Sriramulu Nellore",
+        "Nellore",
+        "SPSR Nellore"
+      ]
+    },
+    {
+      "name": "Sri Sathya Sai",
+      "division": "Andhra Pradesh State",
+      "qid": "Q110714863",
+      "aliases": [
+        "Sri Sathya Sai district",
+        "Sri Sathya Sai"
+      ]
+    },
+    {
+      "name": "Srikakulam",
+      "division": "Andhra Pradesh State",
+      "qid": "Q15395",
+      "aliases": [
+        "Srikakulam district",
+        "Srikakulam"
+      ]
+    },
+    {
+      "name": "Tirupati",
+      "division": "Andhra Pradesh State",
+      "qid": "Q110714853",
+      "aliases": [
+        "Tirupati district",
+        "Tirupati"
+      ]
+    },
+    {
+      "name": "Visakhapatnam",
+      "division": "Andhra Pradesh State",
+      "qid": "Q15394",
+      "aliases": [
+        "Visakhapatnam district",
+        "Visakhapatnam"
+      ]
+    },
+    {
+      "name": "Vizianagaram",
+      "division": "Andhra Pradesh State",
+      "qid": "Q15392",
+      "aliases": [
+        "Vizianagaram district",
+        "Vizianagaram"
+      ]
+    },
+    {
+      "name": "West Godavari",
+      "division": "Andhra Pradesh State",
+      "qid": "Q15404",
+      "aliases": [
+        "West Godavari district",
+        "West Godavari"
+      ]
+    },
+    {
+      "name": "YSR",
+      "division": "Andhra Pradesh State",
+      "qid": "Q15342",
+      "aliases": [
+        "YSR district",
+        "YSR",
+        "Kadapa",
+        "YSR Kadapa",
+        "Cuddapah",
+        "Y.S.R."
+      ]
+    }
+  ],
+  "categories": {
+    "fort": [
+      "Q57821",
+      "Q23413",
+      "Q16748868"
+    ],
+    "religious": [
+      "Q44539",
+      "Q842858",
+      "Q32815",
+      "Q16970",
+      "Q5393308"
+    ],
+    "cave": [
+      "Q35509"
+    ],
+    "beach": [
+      "Q40080"
+    ],
+    "waterfall": [
+      "Q34038"
+    ],
+    "lake_river": [
+      "Q23397",
+      "Q131681"
+    ],
+    "mountain_trek": [
+      "Q8502",
+      "Q46831"
+    ],
+    "hill_station": [
+      "Q1170319"
+    ],
+    "museum": [
+      "Q33506"
+    ],
+    "wildlife_sanctuary": [
+      "Q179049",
+      "Q22698"
+    ],
+    "national_park": [
+      "Q46169"
+    ],
+    "monument": [
+      "Q4989906",
+      "Q839954",
+      "Q570116"
+    ],
+    "garden_park": [
+      "Q22698",
+      "Q167346"
+    ]
+  },
+  "district_discovery_qids": [
+    "Q57821",
+    "Q23413",
+    "Q16748868",
+    "Q842858",
+    "Q44539",
+    "Q35509",
+    "Q34038",
+    "Q23397",
+    "Q131681",
+    "Q8502",
+    "Q33506",
+    "Q46169",
+    "Q179049",
+    "Q4989906",
+    "Q570116",
+    "Q839954",
+    "Q1170319",
+    "Q32815",
+    "Q16970"
+  ],
+  "type_qid_to_category": {
+    "Q57821": "fort",
+    "Q23413": "fort",
+    "Q16748868": "fort",
+    "Q842858": "religious",
+    "Q44539": "religious",
+    "Q32815": "religious",
+    "Q16970": "religious",
+    "Q5393308": "religious",
+    "Q35509": "cave",
+    "Q40080": "beach",
+    "Q34038": "waterfall",
+    "Q23397": "lake_river",
+    "Q131681": "lake_river",
+    "Q8502": "mountain_trek",
+    "Q46831": "mountain_trek",
+    "Q1170319": "hill_station",
+    "Q33506": "museum",
+    "Q179049": "wildlife_sanctuary",
+    "Q22698": "garden_park",
+    "Q167346": "garden_park",
+    "Q46169": "national_park",
+    "Q4989906": "monument",
+    "Q839954": "heritage_site",
+    "Q570116": "tourist_attraction"
+  },
+  "flagship_qids": {
+    "Q9375937": "religious",
+    "Q6360375": "religious",
+    "Q2620389": "religious",
+    "Q3766931": "religious",
+    "Q2350184": "heritage_site",
+    "Q3536505": "hill_station",
+    "Q4946548": "cave",
+    "Q3520683": "cave",
+    "Q723862": "cave",
+    "Q24946142": "beach",
+    "Q2483868": "beach",
+    "Q7647409": "beach",
+    "Q3764191": "hill_station",
+    "Q17069304": "hill_station",
+    "Q3764632": "fort",
+    "Q16768584": "fort",
+    "Q6428950": "fort",
+    "Q17351111": "heritage_site",
+    "Q749108": "heritage_site",
+    "Q18129185": "national_park",
+    "Q3174893": "national_park",
+    "Q5170559": "wildlife_sanctuary",
+    "Q3764964": "lake_river",
+    "Q708366": "lake_river",
+    "Q11706566": "museum"
+  }
+}

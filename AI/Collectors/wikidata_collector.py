@@ -340,7 +340,10 @@ class WikidataCollector(BaseCollector):
             return None
 
         alt_raw = _extract_value(binding, "altLabels")
-        alt_names = sorted({a.strip() for a in (alt_raw.split("||") if alt_raw else []) if a.strip()})
+        alt_names_set = {a.strip() for a in (alt_raw.split("||") if alt_raw else []) if a.strip()}
+        if name_local and name_local != name_en and local_lang not in ("mr", "gu"):
+            alt_names_set.add(name_local)
+        alt_names = sorted(alt_names_set)
         elevation_raw = _extract_value(binding, "elevation")
         elevation_m: float | None = None
         if elevation_raw:

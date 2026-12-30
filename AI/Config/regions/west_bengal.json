@@ -1,0 +1,379 @@
+{
+  "country": "India",
+  "state": "West Bengal",
+  "state_qid": "Q1356",
+  "local_lang": "bn",
+  "osm_area_iso": "IN-WB",
+  "geonames_admin1": "28",
+  "ourairports_regions": [
+    "IN-WB"
+  ],
+  "bounding_box": {
+    "min_lat": 21.52,
+    "max_lat": 27.22,
+    "min_lon": 85.82,
+    "max_lon": 89.88
+  },
+  "districts": [
+    {
+      "name": "Birbhum",
+      "division": "Burdwan Division",
+      "qid": "Q2088440",
+      "aliases": [
+        "Birbhum district",
+        "Birbhum"
+      ]
+    },
+    {
+      "name": "Hooghly",
+      "division": "Burdwan Division",
+      "qid": "Q548518",
+      "aliases": [
+        "Hooghly district",
+        "Hooghly",
+        "Hugli",
+        "Hugli district"
+      ]
+    },
+    {
+      "name": "Paschim Bardhaman",
+      "division": "Burdwan Division",
+      "qid": "Q29215602",
+      "aliases": [
+        "Paschim Bardhaman district",
+        "Paschim Bardhaman",
+        "West Bardhaman",
+        "Paschim Barddhaman"
+      ]
+    },
+    {
+      "name": "Purba Bardhaman",
+      "division": "Burdwan Division",
+      "qid": "Q29257278",
+      "aliases": [
+        "Purba Bardhaman district",
+        "Purba Bardhaman",
+        "East Bardhaman",
+        "Purba Barddhaman",
+        "Barddhaman"
+      ]
+    },
+    {
+      "name": "Alipurduar",
+      "division": "Jalpaiguri Division",
+      "qid": "Q4726845",
+      "aliases": [
+        "Alipurduar district",
+        "Alipurduar"
+      ]
+    },
+    {
+      "name": "Cooch Behar",
+      "division": "Jalpaiguri Division",
+      "qid": "Q2728658",
+      "aliases": [
+        "Cooch Behar district",
+        "Cooch Behar",
+        "Koch Bihar",
+        "Koch Bihar district"
+      ]
+    },
+    {
+      "name": "Darjeeling",
+      "division": "Jalpaiguri Division",
+      "qid": "Q1134759",
+      "aliases": [
+        "Darjeeling district",
+        "Darjeeling",
+        "Darjiling",
+        "Darjiling district"
+      ]
+    },
+    {
+      "name": "Jalpaiguri",
+      "division": "Jalpaiguri Division",
+      "qid": "Q1351487",
+      "aliases": [
+        "Jalpaiguri district",
+        "Jalpaiguri"
+      ]
+    },
+    {
+      "name": "Kalimpong",
+      "division": "Jalpaiguri Division",
+      "qid": "Q28769140",
+      "aliases": [
+        "Kalimpong district",
+        "Kalimpong"
+      ]
+    },
+    {
+      "name": "Dakshin Dinajpur",
+      "division": "Malda Division",
+      "qid": "Q533839",
+      "aliases": [
+        "Dakshin Dinajpur district",
+        "Dakshin Dinajpur",
+        "South Dinajpur"
+      ]
+    },
+    {
+      "name": "Malda",
+      "division": "Malda Division",
+      "qid": "Q2049820",
+      "aliases": [
+        "Malda district",
+        "Malda",
+        "Maldah",
+        "Maldah district"
+      ]
+    },
+    {
+      "name": "Murshidabad",
+      "division": "Malda Division",
+      "qid": "Q1546240",
+      "aliases": [
+        "Murshidabad district",
+        "Murshidabad"
+      ]
+    },
+    {
+      "name": "Uttar Dinajpur",
+      "division": "Malda Division",
+      "qid": "Q2019766",
+      "aliases": [
+        "Uttar Dinajpur district",
+        "Uttar Dinajpur",
+        "North Dinajpur"
+      ]
+    },
+    {
+      "name": "Bankura",
+      "division": "Medinipur Division",
+      "qid": "Q2088458",
+      "aliases": [
+        "Bankura district",
+        "Bankura"
+      ]
+    },
+    {
+      "name": "Jhargram",
+      "division": "Medinipur Division",
+      "qid": "Q29168456",
+      "aliases": [
+        "Jhargram district",
+        "Jhargram"
+      ]
+    },
+    {
+      "name": "Paschim Medinipur",
+      "division": "Medinipur Division",
+      "qid": "Q1855537",
+      "aliases": [
+        "Paschim Medinipur district",
+        "Paschim Medinipur",
+        "West Midnapore",
+        "West Medinipur"
+      ]
+    },
+    {
+      "name": "Purba Medinipur",
+      "division": "Medinipur Division",
+      "qid": "Q1431920",
+      "aliases": [
+        "Purba Medinipur district",
+        "Purba Medinipur",
+        "East Midnapore",
+        "East Medinipur"
+      ]
+    },
+    {
+      "name": "Purulia",
+      "division": "Medinipur Division",
+      "qid": "Q307474",
+      "aliases": [
+        "Purulia district",
+        "Purulia",
+        "Puruliya",
+        "Puruliya district"
+      ]
+    },
+    {
+      "name": "Howrah",
+      "division": "Presidency Division",
+      "qid": "Q1478937",
+      "aliases": [
+        "Howrah district",
+        "Howrah",
+        "Haora",
+        "Haora district"
+      ]
+    },
+    {
+      "name": "Kolkata",
+      "division": "Presidency Division",
+      "qid": "Q2088496",
+      "aliases": [
+        "Kolkata district",
+        "Kolkata"
+      ]
+    },
+    {
+      "name": "Nadia",
+      "division": "Presidency Division",
+      "qid": "Q1143880",
+      "aliases": [
+        "Nadia district",
+        "Nadia"
+      ]
+    },
+    {
+      "name": "North 24 Parganas",
+      "division": "Presidency Division",
+      "qid": "Q338425",
+      "aliases": [
+        "North 24 Parganas district",
+        "North 24 Parganas",
+        "North Twenty Four Parganas"
+      ]
+    },
+    {
+      "name": "South 24 Parganas",
+      "division": "Presidency Division",
+      "qid": "Q2308319",
+      "aliases": [
+        "South 24 Parganas district",
+        "South 24 Parganas",
+        "South Twenty Four Parganas"
+      ]
+    }
+  ],
+  "categories": {
+    "fort": [
+      "Q57821",
+      "Q23413",
+      "Q16748868"
+    ],
+    "religious": [
+      "Q44539",
+      "Q842858",
+      "Q32815",
+      "Q16970",
+      "Q5393308"
+    ],
+    "cave": [
+      "Q35509"
+    ],
+    "beach": [
+      "Q40080"
+    ],
+    "waterfall": [
+      "Q34038"
+    ],
+    "lake_river": [
+      "Q23397",
+      "Q131681"
+    ],
+    "mountain_trek": [
+      "Q8502",
+      "Q46831"
+    ],
+    "hill_station": [
+      "Q1170319"
+    ],
+    "museum": [
+      "Q33506"
+    ],
+    "wildlife_sanctuary": [
+      "Q179049",
+      "Q22698"
+    ],
+    "national_park": [
+      "Q46169"
+    ],
+    "monument": [
+      "Q4989906",
+      "Q839954",
+      "Q570116"
+    ],
+    "garden_park": [
+      "Q22698",
+      "Q167346"
+    ]
+  },
+  "district_discovery_qids": [
+    "Q57821",
+    "Q23413",
+    "Q16748868",
+    "Q842858",
+    "Q44539",
+    "Q35509",
+    "Q34038",
+    "Q23397",
+    "Q131681",
+    "Q8502",
+    "Q33506",
+    "Q46169",
+    "Q179049",
+    "Q4989906",
+    "Q570116",
+    "Q839954",
+    "Q1170319",
+    "Q32815",
+    "Q16970"
+  ],
+  "type_qid_to_category": {
+    "Q57821": "fort",
+    "Q23413": "fort",
+    "Q16748868": "fort",
+    "Q842858": "religious",
+    "Q44539": "religious",
+    "Q32815": "religious",
+    "Q16970": "religious",
+    "Q5393308": "religious",
+    "Q35509": "cave",
+    "Q40080": "beach",
+    "Q34038": "waterfall",
+    "Q23397": "lake_river",
+    "Q131681": "lake_river",
+    "Q8502": "mountain_trek",
+    "Q46831": "mountain_trek",
+    "Q1170319": "hill_station",
+    "Q33506": "museum",
+    "Q179049": "wildlife_sanctuary",
+    "Q22698": "garden_park",
+    "Q167346": "garden_park",
+    "Q46169": "national_park",
+    "Q4989906": "monument",
+    "Q839954": "heritage_site",
+    "Q570116": "tourist_attraction"
+  },
+  "flagship_qids": {
+    "Q1356352": "monument",
+    "Q739641": "monument",
+    "Q1157765": "religious",
+    "Q535970": "religious",
+    "Q816234": "religious",
+    "Q1364900": "museum",
+    "Q532440": "national_park",
+    "Q2340037": "national_park",
+    "Q2985148": "national_park",
+    "Q3350362": "national_park",
+    "Q2985193": "national_park",
+    "Q2985788": "national_park",
+    "Q463874": "heritage_site",
+    "Q16901632": "hill_station",
+    "Q5275680": "beach",
+    "Q6747870": "beach",
+    "Q1026431": "heritage_site",
+    "Q533087": "heritage_site",
+    "Q5687746": "museum",
+    "Q5166812": "monument",
+    "Q7433497": "museum",
+    "Q2606609": "religious",
+    "Q7685490": "religious",
+    "Q500877": "hill_station",
+    "Q2733296": "hill_station",
+    "Q1025634": "hill_station"
+  }
+}

@@ -1,0 +1,464 @@
+{
+  "country": "India",
+  "state": "Telangana",
+  "state_qid": "Q677037",
+  "local_lang": "te",
+  "osm_area_iso": "IN-TS",
+  "geonames_admin1": "40",
+  "ourairports_regions": [
+    "IN-TG"
+  ],
+  "bounding_box": {
+    "min_lat": 15.83,
+    "max_lat": 19.92,
+    "min_lon": 77.24,
+    "max_lon": 81.32
+  },
+  "districts": [
+    {
+      "name": "Adilabad",
+      "division": "Telangana State",
+      "qid": "Q15211",
+      "aliases": [
+        "Adilabad district",
+        "Adilabad"
+      ]
+    },
+    {
+      "name": "Bhadradri Kothagudem",
+      "division": "Telangana State",
+      "qid": "Q28169767",
+      "aliases": [
+        "Bhadradri Kothagudem district",
+        "Bhadradri Kothagudem",
+        "Bhadradri",
+        "Kothagudem"
+      ]
+    },
+    {
+      "name": "Hanamkonda",
+      "division": "Telangana State",
+      "qid": "Q213077",
+      "aliases": [
+        "Hanamkonda district",
+        "Hanamkonda",
+        "Hanumakonda",
+        "Warangal Urban"
+      ]
+    },
+    {
+      "name": "Hyderabad",
+      "division": "Telangana State",
+      "qid": "Q29442878",
+      "aliases": [
+        "Hyderabad district",
+        "Hyderabad"
+      ]
+    },
+    {
+      "name": "Jagtial",
+      "division": "Telangana State",
+      "qid": "Q28169780",
+      "aliases": [
+        "Jagtial district",
+        "Jagtial"
+      ]
+    },
+    {
+      "name": "Jangaon",
+      "division": "Telangana State",
+      "qid": "Q28170170",
+      "aliases": [
+        "Jangaon district",
+        "Jangaon"
+      ]
+    },
+    {
+      "name": "Jayashankar Bhupalpally",
+      "division": "Telangana State",
+      "qid": "Q28169775",
+      "aliases": [
+        "Jayashankar Bhupalpally district",
+        "Jayashankar Bhupalpally",
+        "Jayashankar",
+        "Bhupalpally"
+      ]
+    },
+    {
+      "name": "Jogulamba Gadwal",
+      "division": "Telangana State",
+      "qid": "Q27897618",
+      "aliases": [
+        "Jogulamba Gadwal district",
+        "Jogulamba Gadwal",
+        "Gadwal"
+      ]
+    },
+    {
+      "name": "Kamareddy",
+      "division": "Telangana State",
+      "qid": "Q27956125",
+      "aliases": [
+        "Kamareddy district",
+        "Kamareddy"
+      ]
+    },
+    {
+      "name": "Karimnagar",
+      "division": "Telangana State",
+      "qid": "Q15373",
+      "aliases": [
+        "Karimnagar district",
+        "Karimnagar"
+      ]
+    },
+    {
+      "name": "Khammam",
+      "division": "Telangana State",
+      "qid": "Q15371",
+      "aliases": [
+        "Khammam district",
+        "Khammam"
+      ]
+    },
+    {
+      "name": "Kumuram Bheem Asifabad",
+      "division": "Telangana State",
+      "qid": "Q28170184",
+      "aliases": [
+        "Kumuram Bheem Asifabad district",
+        "Kumuram Bheem Asifabad",
+        "Komaram Bheem",
+        "Komaram Bheem Asifabad",
+        "Kumuram Bheem"
+      ]
+    },
+    {
+      "name": "Mahabubabad",
+      "division": "Telangana State",
+      "qid": "Q28169761",
+      "aliases": [
+        "Mahabubabad district",
+        "Mahabubabad"
+      ]
+    },
+    {
+      "name": "Mahabubnagar",
+      "division": "Telangana State",
+      "qid": "Q15380",
+      "aliases": [
+        "Mahabubnagar district",
+        "Mahabubnagar",
+        "Mahbubnagar",
+        "Mahbūbnagar"
+      ]
+    },
+    {
+      "name": "Mancherial",
+      "division": "Telangana State",
+      "qid": "Q28169747",
+      "aliases": [
+        "Mancherial district",
+        "Mancherial"
+      ]
+    },
+    {
+      "name": "Medak",
+      "division": "Telangana State",
+      "qid": "Q15386",
+      "aliases": [
+        "Medak district",
+        "Medak"
+      ]
+    },
+    {
+      "name": "Medchal-Malkajgiri",
+      "division": "Telangana State",
+      "qid": "Q27614841",
+      "aliases": [
+        "Medchal-Malkajgiri district",
+        "Medchal-Malkajgiri",
+        "Medchal–Malkajgiri",
+        "Medchal Malkajgiri",
+        "Medchal"
+      ]
+    },
+    {
+      "name": "Mulugu",
+      "division": "Telangana State",
+      "qid": "Q61746006",
+      "aliases": [
+        "Mulugu district",
+        "Mulugu"
+      ]
+    },
+    {
+      "name": "Nagarkurnool",
+      "division": "Telangana State",
+      "qid": "Q28169773",
+      "aliases": [
+        "Nagarkurnool district",
+        "Nagarkurnool"
+      ]
+    },
+    {
+      "name": "Nalgonda",
+      "division": "Telangana State",
+      "qid": "Q15384",
+      "aliases": [
+        "Nalgonda district",
+        "Nalgonda"
+      ]
+    },
+    {
+      "name": "Narayanpet",
+      "division": "Telangana State",
+      "qid": "Q61746013",
+      "aliases": [
+        "Narayanpet district",
+        "Narayanpet"
+      ]
+    },
+    {
+      "name": "Nirmal",
+      "division": "Telangana State",
+      "qid": "Q28169750",
+      "aliases": [
+        "Nirmal district",
+        "Nirmal"
+      ]
+    },
+    {
+      "name": "Nizamabad",
+      "division": "Telangana State",
+      "qid": "Q15391",
+      "aliases": [
+        "Nizamabad district",
+        "Nizamabad"
+      ]
+    },
+    {
+      "name": "Peddapalli",
+      "division": "Telangana State",
+      "qid": "Q27614797",
+      "aliases": [
+        "Peddapalli district",
+        "Peddapalli"
+      ]
+    },
+    {
+      "name": "Rajanna Sircilla",
+      "division": "Telangana State",
+      "qid": "Q28172781",
+      "aliases": [
+        "Rajanna Sircilla district",
+        "Rajanna Sircilla",
+        "Sircilla"
+      ]
+    },
+    {
+      "name": "Ranga Reddy",
+      "division": "Telangana State",
+      "qid": "Q15388",
+      "aliases": [
+        "Ranga Reddy district",
+        "Ranga Reddy",
+        "Rangareddy"
+      ]
+    },
+    {
+      "name": "Sangareddy",
+      "division": "Telangana State",
+      "qid": "Q28169753",
+      "aliases": [
+        "Sangareddy district",
+        "Sangareddy"
+      ]
+    },
+    {
+      "name": "Siddipet",
+      "division": "Telangana State",
+      "qid": "Q28169756",
+      "aliases": [
+        "Siddipet district",
+        "Siddipet"
+      ]
+    },
+    {
+      "name": "Suryapet",
+      "division": "Telangana State",
+      "qid": "Q28169770",
+      "aliases": [
+        "Suryapet district",
+        "Suryapet"
+      ]
+    },
+    {
+      "name": "Vikarabad",
+      "division": "Telangana State",
+      "qid": "Q28170173",
+      "aliases": [
+        "Vikarabad district",
+        "Vikarabad"
+      ]
+    },
+    {
+      "name": "Wanaparthy",
+      "division": "Telangana State",
+      "qid": "Q28172504",
+      "aliases": [
+        "Wanaparthy district",
+        "Wanaparthy"
+      ]
+    },
+    {
+      "name": "Warangal",
+      "division": "Telangana State",
+      "qid": "Q15399",
+      "aliases": [
+        "Warangal district",
+        "Warangal",
+        "Warangal Rural"
+      ]
+    },
+    {
+      "name": "Yadadri Bhuvanagiri",
+      "division": "Telangana State",
+      "qid": "Q28169764",
+      "aliases": [
+        "Yadadri Bhuvanagiri district",
+        "Yadadri Bhuvanagiri",
+        "Yadadri",
+        "Bhuvanagiri",
+        "Bhongir"
+      ]
+    }
+  ],
+  "categories": {
+    "fort": [
+      "Q57821",
+      "Q23413",
+      "Q16748868"
+    ],
+    "religious": [
+      "Q44539",
+      "Q842858",
+      "Q32815",
+      "Q16970",
+      "Q5393308"
+    ],
+    "cave": [
+      "Q35509"
+    ],
+    "beach": [
+      "Q40080"
+    ],
+    "waterfall": [
+      "Q34038"
+    ],
+    "lake_river": [
+      "Q23397",
+      "Q131681"
+    ],
+    "mountain_trek": [
+      "Q8502",
+      "Q46831"
+    ],
+    "hill_station": [
+      "Q1170319"
+    ],
+    "museum": [
+      "Q33506"
+    ],
+    "wildlife_sanctuary": [
+      "Q179049",
+      "Q22698"
+    ],
+    "national_park": [
+      "Q46169"
+    ],
+    "monument": [
+      "Q4989906",
+      "Q839954",
+      "Q570116"
+    ],
+    "garden_park": [
+      "Q22698",
+      "Q167346"
+    ]
+  },
+  "district_discovery_qids": [
+    "Q57821",
+    "Q23413",
+    "Q16748868",
+    "Q842858",
+    "Q44539",
+    "Q35509",
+    "Q34038",
+    "Q23397",
+    "Q131681",
+    "Q8502",
+    "Q33506",
+    "Q46169",
+    "Q179049",
+    "Q4989906",
+    "Q570116",
+    "Q839954",
+    "Q1170319",
+    "Q32815",
+    "Q16970"
+  ],
+  "type_qid_to_category": {
+    "Q57821": "fort",
+    "Q23413": "fort",
+    "Q16748868": "fort",
+    "Q842858": "religious",
+    "Q44539": "religious",
+    "Q32815": "religious",
+    "Q16970": "religious",
+    "Q5393308": "religious",
+    "Q35509": "cave",
+    "Q40080": "beach",
+    "Q34038": "waterfall",
+    "Q23397": "lake_river",
+    "Q131681": "lake_river",
+    "Q8502": "mountain_trek",
+    "Q46831": "mountain_trek",
+    "Q1170319": "hill_station",
+    "Q33506": "museum",
+    "Q179049": "wildlife_sanctuary",
+    "Q22698": "garden_park",
+    "Q167346": "garden_park",
+    "Q46169": "national_park",
+    "Q4989906": "monument",
+    "Q839954": "heritage_site",
+    "Q570116": "tourist_attraction"
+  },
+  "flagship_qids": {
+    "Q1771696": "monument",
+    "Q4141623": "fort",
+    "Q1864572": "museum",
+    "Q3275994": "lake_river",
+    "Q1786944": "tourist_attraction",
+    "Q3380670": "monument",
+    "Q7273006": "heritage_site",
+    "Q4916532": "religious",
+    "Q3380656": "heritage_site",
+    "Q7797068": "religious",
+    "Q7968796": "fort",
+    "Q4901951": "fort",
+    "Q8046503": "religious",
+    "Q1112896": "lake_river",
+    "Q38303": "waterfall",
+    "Q19843212": "waterfall",
+    "Q3523674": "religious",
+    "Q3092314": "national_park",
+    "Q3092307": "national_park",
+    "Q6379588": "wildlife_sanctuary",
+    "Q127499823": "wildlife_sanctuary",
+    "Q4751479": "hill_station",
+    "Q3493970": "tourist_attraction",
+    "Q536288": "religious",
+    "Q2263539": "monument"
+  }
+}

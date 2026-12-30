@@ -1,0 +1,101 @@
+{
+  "country": "India",
+  "state": "Nagaland",
+  "state_qid": "Q1599",
+  "local_lang": "nag",
+  "osm_area_iso": "IN-NL",
+  "geonames_admin1": "20",
+  "ourairports_regions": [
+    "IN-NL"
+  ],
+  "bounding_box": {
+    "min_lat": 25.15,
+    "max_lat": 27.09,
+    "min_lon": 93.28,
+    "max_lon": 95.29
+  },
+  "districts": [
+    { "name": "Chümoukedima", "division": "Western Nagaland", "qid": "Q110223837", "aliases": ["Chümoukedima district", "Chumoukedima", "Chumoukedima district", "Chumukedima"] },
+    { "name": "Dimapur", "division": "Western Nagaland", "qid": "Q634262", "aliases": ["Dimapur district", "Dimapur"] },
+    { "name": "Kiphire", "division": "Eastern Nagaland", "qid": "Q2597908", "aliases": ["Kiphire district", "Kiphire"] },
+    { "name": "Kohima", "division": "Southern Nagaland", "qid": "Q953530", "aliases": ["Kohima district", "Kohima", "Kohīma", "Kisama", "Khonoma"] },
+    { "name": "Longleng", "division": "Eastern Nagaland", "qid": "Q1426783", "aliases": ["Longleng district", "Longleng"] },
+    { "name": "Meluri", "division": "Southern Nagaland", "qid": "Q131191793", "aliases": ["Meluri district", "Meluri", "Shilloi"] },
+    { "name": "Mokokchung", "division": "Central Nagaland", "qid": "Q2175311", "aliases": ["Mokokchung district", "Mokokchung", "Mokokchūng"] },
+    { "name": "Mon", "division": "Eastern Nagaland", "qid": "Q2339648", "aliases": ["Mon district", "Mon", "Longwa"] },
+    { "name": "Niuland", "division": "Western Nagaland", "qid": "Q110223839", "aliases": ["Niuland district", "Niuland"] },
+    { "name": "Noklak", "division": "Eastern Nagaland", "qid": "Q48731903", "aliases": ["Noklak district", "Noklak"] },
+    { "name": "Peren", "division": "Western Nagaland", "qid": "Q516294", "aliases": ["Peren district", "Peren", "Jalukie", "Intanki", "Ntangki"] },
+    { "name": "Phek", "division": "Southern Nagaland", "qid": "Q590882", "aliases": ["Phek district", "Phek", "Pfütsero", "Pfutsero"] },
+    { "name": "Shamator", "division": "Eastern Nagaland", "qid": "Q111529435", "aliases": ["Shamator district", "Shamator"] },
+    { "name": "Tseminyü", "division": "Southern Nagaland", "qid": "Q110223836", "aliases": ["Tseminyü district", "Tseminyu", "Tseminyu district"] },
+    { "name": "Tuensang", "division": "Eastern Nagaland", "qid": "Q2571393", "aliases": ["Tuensang district", "Tuensang"] },
+    { "name": "Wokha", "division": "Central Nagaland", "qid": "Q681821", "aliases": ["Wokha district", "Wokha", "Doyang"] },
+    { "name": "Zünheboto", "division": "Central Nagaland", "qid": "Q2091461", "aliases": ["Zünheboto district", "Zunheboto", "Zunheboto district"] }
+  ],
+  "categories": {
+    "fort": ["Q57821", "Q23413", "Q16748868"],
+    "religious": ["Q44539", "Q842858", "Q32815", "Q16970", "Q5393308", "Q44613", "Q337986"],
+    "cave": ["Q35509"],
+    "waterfall": ["Q34038"],
+    "lake_river": ["Q23397", "Q131681"],
+    "mountain_trek": ["Q8502", "Q46831", "Q39816"],
+    "hill_station": ["Q1170319"],
+    "museum": ["Q33506"],
+    "wildlife_sanctuary": ["Q179049", "Q22698"],
+    "national_park": ["Q46169"],
+    "monument": ["Q4989906", "Q839954", "Q570116"],
+    "garden_park": ["Q22698", "Q167346"]
+  },
+  "district_discovery_qids": [
+    "Q57821", "Q23413", "Q16748868", "Q842858", "Q44539", "Q44613", "Q337986",
+    "Q35509", "Q34038", "Q23397", "Q131681", "Q8502", "Q33506", "Q46169",
+    "Q179049", "Q4989906", "Q570116", "Q839954", "Q1170319", "Q32815", "Q16970"
+  ],
+  "type_qid_to_category": {
+    "Q57821": "fort", "Q23413": "fort", "Q16748868": "fort",
+    "Q842858": "religious", "Q44539": "religious", "Q32815": "religious", "Q16970": "religious", "Q5393308": "religious", "Q44613": "religious", "Q337986": "religious",
+    "Q35509": "cave", "Q34038": "waterfall",
+    "Q23397": "lake_river", "Q131681": "lake_river",
+    "Q8502": "mountain_trek", "Q46831": "mountain_trek", "Q39816": "mountain_trek",
+    "Q1170319": "hill_station", "Q33506": "museum",
+    "Q179049": "wildlife_sanctuary", "Q22698": "garden_park", "Q167346": "garden_park",
+    "Q46169": "national_park", "Q4989906": "monument", "Q839954": "heritage_site", "Q570116": "tourist_attraction"
+  },
+  "extra_osm_batches": [
+    [
+      "nagaland_heritage_morung_caves_and_peaks",
+      "tourist_attraction",
+      "nwr[\"natural\"=\"cave_entrance\"][\"name\"](area.region);nwr[\"tourism\"][\"name\"~\"Kisama|Khonoma|Dzuko|Dzukou|Saramati|Japfu|Shilloi|Kachari|Morung|Touphema|Tiyi|Doyang|Triple Falls|Intanki|Ntangki|Fakim|Puliebadze\",i](area.region);nwr[\"historic\"][\"name\"~\"Kachari|War|Cemetery|Memorial|Monument|Morung|Ruins|Heritage|Tomb|Stone|Monolith\",i](area.region);"
+    ],
+    [
+      "nagaland_cultural_villages_and_borders",
+      "tourist_attraction",
+      "nwr[\"place\"~\"town|village\"][\"name\"~\"Khonoma|Dzuleke|Longwa|Kisama|Tuophema|Touphema|Mopungchuket|Ungma|Kigwema|Jakhama|Viswema|Pfütsero|Pfutsero|Meluri|Benreu|Chizami|Diezephe\",i](area.region);nwr[\"barrier\"=\"border_control\"][\"name\"](area.region);nwr[\"tourism\"=\"homestay\"][\"name\"](area.region);"
+    ]
+  ],
+  "flagship_qids": {
+    "Q3091771": "national_park",
+    "Q106513444": "wildlife_sanctuary",
+    "Q109974258": "wildlife_sanctuary",
+    "Q137281671": "wildlife_sanctuary",
+    "Q47462824": "tourist_attraction",
+    "Q5320060": "mountain_trek",
+    "Q8536271": "mountain_trek",
+    "Q111913607": "mountain_trek",
+    "Q108841202": "lake_river",
+    "Q21076407": "lake_river",
+    "Q19841008": "monument",
+    "Q7743925": "heritage_site",
+    "Q112190712": "heritage_site",
+    "Q109237703": "museum",
+    "Q6779761": "religious",
+    "Q17347092": "heritage_site",
+    "Q41166193": "tourist_attraction",
+    "Q122442117": "heritage_site",
+    "Q1658491": "transportation",
+    "Q783836": "hill_station",
+    "Q2484053": "hill_station",
+    "Q139597222": "tourist_attraction"
+  }
+}

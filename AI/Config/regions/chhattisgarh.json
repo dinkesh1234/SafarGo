@@ -1,0 +1,470 @@
+{
+  "country": "India",
+  "state": "Chhattisgarh",
+  "state_qid": "Q1168",
+  "local_lang": "hi",
+  "osm_area_iso": "IN-CG",
+  "geonames_admin1": "37",
+  "ourairports_regions": [
+    "IN-CT"
+  ],
+  "bounding_box": {
+    "min_lat": 17.78,
+    "max_lat": 24.11,
+    "min_lon": 80.24,
+    "max_lon": 84.4
+  },
+  "districts": [
+    {
+      "name": "Bastar",
+      "division": "Bastar Division",
+      "qid": "Q100152",
+      "aliases": [
+        "Bastar district",
+        "Jagdalpur",
+        "Bastar"
+      ]
+    },
+    {
+      "name": "Bijapur",
+      "division": "Bastar Division",
+      "qid": "Q100164",
+      "aliases": [
+        "Bijapur district",
+        "Bijapur District",
+        "Bijapur"
+      ]
+    },
+    {
+      "name": "Dantewada",
+      "division": "Bastar Division",
+      "qid": "Q100211",
+      "aliases": [
+        "Dantewada district",
+        "Dakshin Bastar Dantewada",
+        "South Bastar Dantewada",
+        "Dantewada"
+      ]
+    },
+    {
+      "name": "Kanker",
+      "division": "Bastar Division",
+      "qid": "Q2310530",
+      "aliases": [
+        "Kanker district",
+        "Uttar Bastar Kanker",
+        "North Bastar Kanker",
+        "Kanker"
+      ]
+    },
+    {
+      "name": "Kondagaon",
+      "division": "Bastar Division",
+      "qid": "Q12420995",
+      "aliases": [
+        "Kondagaon district",
+        "Kondagaon"
+      ]
+    },
+    {
+      "name": "Narayanpur",
+      "division": "Bastar Division",
+      "qid": "Q2322000",
+      "aliases": [
+        "Narayanpur district",
+        "Narayanpur"
+      ]
+    },
+    {
+      "name": "Sukma",
+      "division": "Bastar Division",
+      "qid": "Q16933590",
+      "aliases": [
+        "Sukma district",
+        "Sukma"
+      ]
+    },
+    {
+      "name": "Bilaspur",
+      "division": "Bilaspur Division",
+      "qid": "Q100157",
+      "aliases": [
+        "Bilaspur district",
+        "Bilaspur"
+      ]
+    },
+    {
+      "name": "Gaurela-Pendra-Marwahi",
+      "division": "Bilaspur Division",
+      "qid": "Q96584972",
+      "aliases": [
+        "Gaurela-Pendra-Marwahi district",
+        "Gaurela Pendra Marwahi",
+        "GPM",
+        "Gaurela-Pendra-Marwahi"
+      ]
+    },
+    {
+      "name": "Janjgir-Champa",
+      "division": "Bilaspur Division",
+      "qid": "Q2575633",
+      "aliases": [
+        "Janjgir–Champa district",
+        "Janjgir-Champa",
+        "Janjgir-Champa district",
+        "Janjgir–Champa",
+        "Janjgir Champa"
+      ]
+    },
+    {
+      "name": "Korba",
+      "division": "Bilaspur Division",
+      "qid": "Q2299121",
+      "aliases": [
+        "Korba district",
+        "Korba"
+      ]
+    },
+    {
+      "name": "Mungeli",
+      "division": "Bilaspur Division",
+      "qid": "Q13476249",
+      "aliases": [
+        "Mungeli district",
+        "Mungeli"
+      ]
+    },
+    {
+      "name": "Raigarh",
+      "division": "Bilaspur Division",
+      "qid": "Q2286310",
+      "aliases": [
+        "Raigarh district",
+        "Raigarh"
+      ]
+    },
+    {
+      "name": "Sakti",
+      "division": "Bilaspur Division",
+      "qid": "Q108569905",
+      "aliases": [
+        "Sakti district",
+        "Sakti"
+      ]
+    },
+    {
+      "name": "Sarangarh-Bilaigarh",
+      "division": "Bilaspur Division",
+      "qid": "Q108569900",
+      "aliases": [
+        "Sarangarh-Bilaigarh district",
+        "Sarangarh Bilaigarh",
+        "Sarangarh-Bilaigarh"
+      ]
+    },
+    {
+      "name": "Balod",
+      "division": "Durg Division",
+      "qid": "Q16056266",
+      "aliases": [
+        "Balod district",
+        "Balod"
+      ]
+    },
+    {
+      "name": "Bemetara",
+      "division": "Durg Division",
+      "qid": "Q16254159",
+      "aliases": [
+        "Bemetara district",
+        "Bemetara",
+        "Bemetra"
+      ]
+    },
+    {
+      "name": "Durg",
+      "division": "Durg Division",
+      "qid": "Q100182",
+      "aliases": [
+        "Durg district",
+        "Durg"
+      ]
+    },
+    {
+      "name": "Kabirdham",
+      "division": "Durg Division",
+      "qid": "Q2450255",
+      "aliases": [
+        "Kabirdham district",
+        "Kawardha",
+        "Kawardha district",
+        "Kabirdham",
+        "Kabirdham (Kawardha)",
+        "Kabeerdham"
+      ]
+    },
+    {
+      "name": "Khairagarh-Chhuikhadan-Gandai",
+      "division": "Durg Division",
+      "qid": "Q113485010",
+      "aliases": [
+        "Khairagarh-Chhuikhadan-Gandai district",
+        "KCG",
+        "Khairagarh Chhuikhadan Gandai",
+        "Khairagarh-Chhuikhadan-Gandai"
+      ]
+    },
+    {
+      "name": "Mohla-Manpur-Ambagarh Chowki",
+      "division": "Durg Division",
+      "qid": "Q108569901",
+      "aliases": [
+        "Mohla-Manpur-Ambagarh Chowki district",
+        "Mohla Manpur Ambagarh Chowki",
+        "MMAC",
+        "Mohla-Manpur-Ambagarh Chowki"
+      ]
+    },
+    {
+      "name": "Rajnandgaon",
+      "division": "Durg Division",
+      "qid": "Q2341800",
+      "aliases": [
+        "Rajnandgaon district",
+        "Rajnandgaon"
+      ]
+    },
+    {
+      "name": "Baloda Bazar",
+      "division": "Raipur Division",
+      "qid": "Q15663455",
+      "aliases": [
+        "Baloda Bazar district",
+        "Balodabazar-Bhatapara",
+        "Baloda Bazar-Bhatapara",
+        "Balodabazar",
+        "Baloda Bazar"
+      ]
+    },
+    {
+      "name": "Dhamtari",
+      "division": "Raipur Division",
+      "qid": "Q100190",
+      "aliases": [
+        "Dhamtari district",
+        "Dhamtari"
+      ]
+    },
+    {
+      "name": "Gariaband",
+      "division": "Raipur Division",
+      "qid": "Q16961365",
+      "aliases": [
+        "Gariaband district",
+        "Gariaband"
+      ]
+    },
+    {
+      "name": "Mahasamund",
+      "division": "Raipur Division",
+      "qid": "Q2450240",
+      "aliases": [
+        "Mahasamund district",
+        "Mahasamund"
+      ]
+    },
+    {
+      "name": "Raipur",
+      "division": "Raipur Division",
+      "qid": "Q2295914",
+      "aliases": [
+        "Raipur district",
+        "Raipur"
+      ]
+    },
+    {
+      "name": "Balrampur-Ramanujganj",
+      "division": "Surguja Division",
+      "qid": "Q16056268",
+      "aliases": [
+        "Balrampur–Ramanujganj district",
+        "Balrampur-Ramanujganj",
+        "Balrampur-Ramanujganj district",
+        "Balrampur–Ramanujganj",
+        "Balrampur",
+        "Balrampur district",
+        "Balrampur Ramanujganj"
+      ]
+    },
+    {
+      "name": "Jashpur",
+      "division": "Surguja Division",
+      "qid": "Q2577551",
+      "aliases": [
+        "Jashpur district",
+        "Jashpur"
+      ]
+    },
+    {
+      "name": "Koriya",
+      "division": "Surguja Division",
+      "qid": "Q2295896",
+      "aliases": [
+        "Koriya district",
+        "Korea",
+        "Korea district",
+        "Koriya"
+      ]
+    },
+    {
+      "name": "Manendragarh-Chirmiri-Bharatpur",
+      "division": "Surguja Division",
+      "qid": "Q108427451",
+      "aliases": [
+        "Manendragarh-Chirmiri-Bharatpur district",
+        "MCB",
+        "Manendragarh Chirmiri Bharatpur",
+        "Manendragarh-Chirmiri-Bharatpur",
+        "Manendragarh-Chirimiri-Bharatpur",
+        "Manendragarh-Chirimiri-Bharatpur district"
+      ]
+    },
+    {
+      "name": "Surajpur",
+      "division": "Surguja Division",
+      "qid": "Q16938031",
+      "aliases": [
+        "Surajpur district",
+        "Surajpur"
+      ]
+    },
+    {
+      "name": "Surguja",
+      "division": "Surguja Division",
+      "qid": "Q1805075",
+      "aliases": [
+        "Surguja district",
+        "Sarguja",
+        "Surguja"
+      ]
+    }
+  ],
+  "categories": {
+    "fort": [
+      "Q57821",
+      "Q23413",
+      "Q16748868"
+    ],
+    "religious": [
+      "Q44539",
+      "Q842858",
+      "Q32815",
+      "Q16970",
+      "Q5393308"
+    ],
+    "cave": [
+      "Q35509"
+    ],
+    "beach": [
+      "Q40080"
+    ],
+    "waterfall": [
+      "Q34038"
+    ],
+    "lake_river": [
+      "Q23397",
+      "Q131681"
+    ],
+    "mountain_trek": [
+      "Q8502",
+      "Q46831"
+    ],
+    "hill_station": [
+      "Q1170319"
+    ],
+    "museum": [
+      "Q33506"
+    ],
+    "wildlife_sanctuary": [
+      "Q179049",
+      "Q22698"
+    ],
+    "national_park": [
+      "Q46169"
+    ],
+    "monument": [
+      "Q4989906",
+      "Q839954",
+      "Q570116"
+    ],
+    "garden_park": [
+      "Q22698",
+      "Q167346"
+    ]
+  },
+  "district_discovery_qids": [
+    "Q57821",
+    "Q23413",
+    "Q16748868",
+    "Q842858",
+    "Q44539",
+    "Q35509",
+    "Q34038",
+    "Q23397",
+    "Q131681",
+    "Q8502",
+    "Q33506",
+    "Q46169",
+    "Q179049",
+    "Q4989906",
+    "Q570116",
+    "Q839954",
+    "Q1170319",
+    "Q32815",
+    "Q16970"
+  ],
+  "type_qid_to_category": {
+    "Q57821": "fort",
+    "Q23413": "fort",
+    "Q16748868": "fort",
+    "Q842858": "religious",
+    "Q44539": "religious",
+    "Q32815": "religious",
+    "Q16970": "religious",
+    "Q5393308": "religious",
+    "Q35509": "cave",
+    "Q40080": "beach",
+    "Q34038": "waterfall",
+    "Q23397": "lake_river",
+    "Q131681": "lake_river",
+    "Q8502": "mountain_trek",
+    "Q46831": "mountain_trek",
+    "Q1170319": "hill_station",
+    "Q33506": "museum",
+    "Q179049": "wildlife_sanctuary",
+    "Q22698": "garden_park",
+    "Q167346": "garden_park",
+    "Q46169": "national_park",
+    "Q4989906": "monument",
+    "Q839954": "heritage_site",
+    "Q570116": "tourist_attraction"
+  },
+  "flagship_qids": {
+    "Q38372": "waterfall",
+    "Q4902046": "religious",
+    "Q16339939": "heritage_site",
+    "Q1723746": "national_park",
+    "Q1427976": "national_park",
+    "Q131465770": "national_park",
+    "Q4673468": "wildlife_sanctuary",
+    "Q104879966": "wildlife_sanctuary",
+    "Q14223667": "hill_station",
+    "Q1387087": "religious",
+    "Q4853389": "religious",
+    "Q720204": "heritage_site",
+    "Q6743235": "heritage_site",
+    "Q7286150": "religious",
+    "Q5521182": "lake_river",
+    "Q133844099": "tourist_attraction"
+  }
+}

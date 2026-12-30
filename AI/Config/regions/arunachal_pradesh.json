@@ -1,0 +1,120 @@
+{
+  "country": "India",
+  "state": "Arunachal Pradesh",
+  "state_qid": "Q1162",
+  "local_lang": "twm",
+  "osm_area_iso": "IN-AR",
+  "geonames_admin1": "30",
+  "ourairports_regions": [
+    "IN-AR"
+  ],
+  "bounding_box": {
+    "min_lat": 26.60,
+    "max_lat": 29.42,
+    "min_lon": 91.51,
+    "max_lon": 97.45
+  },
+  "districts": [
+    { "name": "Anjaw", "division": "Eastern Arunachal", "qid": "Q15413", "aliases": ["Anjaw district", "Anjaw", "Hawai", "Walong", "Dong"] },
+    { "name": "Bichom", "division": "Western Arunachal", "qid": "Q124811465", "aliases": ["Bichom district", "Bichom", "Napangphung"] },
+    { "name": "Changlang", "division": "Eastern Arunachal", "qid": "Q15427", "aliases": ["Changlang district", "Changlang", "Miao", "Namdapha", "Vijaynagar"] },
+    { "name": "Dibang Valley", "division": "Eastern Arunachal", "qid": "Q15446", "aliases": ["Dibang Valley district", "Dibang Valley", "Dibāng Valley", "Anini"] },
+    { "name": "East Kameng", "division": "Western Arunachal", "qid": "Q15424", "aliases": ["East Kameng district", "East Kameng", "Seppa"] },
+    { "name": "East Siang", "division": "Central Arunachal", "qid": "Q15419", "aliases": ["East Siang district", "East Siang", "Pasighat"] },
+    { "name": "Itanagar Capital Complex", "division": "Western Arunachal", "qid": "Q111673988", "aliases": ["Itanagar Capital Complex district", "Itanagar Capital Complex", "Itanagar", "Naharlagun", "Banderdewa", "Nirjuli"] },
+    { "name": "Kamle", "division": "Central Arunachal", "qid": "Q48731073", "aliases": ["Kamle district", "Kamle", "Raga"] },
+    { "name": "Keyi Panyor", "division": "Central Arunachal", "qid": "Q124818540", "aliases": ["Keyi Panyor district", "Keyi Panyor", "Yachuli"] },
+    { "name": "Kra Daadi", "division": "Central Arunachal", "qid": "Q21018627", "aliases": ["Kra Daadi district", "Kra Daadi", "Jamin"] },
+    { "name": "Kurung Kumey", "division": "Central Arunachal", "qid": "Q2449506", "aliases": ["Kurung Kumey district", "Kurung Kumey", "Koloriang"] },
+    { "name": "Lepa Rada", "division": "Central Arunachal", "qid": "Q63563632", "aliases": ["Lepa Rada district", "Lepa Rada", "Basar"] },
+    { "name": "Lohit", "division": "Eastern Arunachal", "qid": "Q15438", "aliases": ["Lohit district", "Lohit District", "Lohit", "Tezu", "Parshuram Kund"] },
+    { "name": "Longding", "division": "Eastern Arunachal", "qid": "Q5627568", "aliases": ["Longding district", "Longding"] },
+    { "name": "Lower Dibang Valley", "division": "Eastern Arunachal", "qid": "Q2373368", "aliases": ["Lower Dibang Valley district", "Lower Dibang Valley", "Roing"] },
+    { "name": "Lower Siang", "division": "Central Arunachal", "qid": "Q13602925", "aliases": ["Lower Siang district", "Lower Siang", "Likabali"] },
+    { "name": "Lower Subansiri", "division": "Central Arunachal", "qid": "Q15436", "aliases": ["Lower Subansiri district", "Lower Subansiri", "Ziro"] },
+    { "name": "Namsai", "division": "Eastern Arunachal", "qid": "Q21559824", "aliases": ["Namsai district", "Namsai"] },
+    { "name": "Pakke-Kessang", "division": "Western Arunachal", "qid": "Q61439260", "aliases": ["Pakke-Kessang district", "Pakke-Kessang", "Pakke Kessang", "Lemmi", "Seijosa"] },
+    { "name": "Papum Pare", "division": "Western Arunachal", "qid": "Q15432", "aliases": ["Papum Pare district", "Papum Pare", "Yupia", "Hollongi"] },
+    { "name": "Shi Yomi", "division": "Central Arunachal", "qid": "Q63563625", "aliases": ["Shi Yomi district", "Shi Yomi", "Tato", "Mechuka", "Menchuka"] },
+    { "name": "Siang", "division": "Central Arunachal", "qid": "Q18642331", "aliases": ["Siang district", "Siang", "Boleng", "Pangin"] },
+    { "name": "Tawang", "division": "Western Arunachal", "qid": "Q15449", "aliases": ["Tawang district", "Tawang"] },
+    { "name": "Tirap", "division": "Eastern Arunachal", "qid": "Q15448", "aliases": ["Tirap district", "Tirap", "Tirāp", "Khonsa"] },
+    { "name": "Upper Siang", "division": "Central Arunachal", "qid": "Q15465", "aliases": ["Upper Siang district", "Upper Siang", "Yingkiong", "Tuting"] },
+    { "name": "Upper Subansiri", "division": "Central Arunachal", "qid": "Q15464", "aliases": ["Upper Subansiri district", "Upper Subansiri", "Daporijo"] },
+    { "name": "West Kameng", "division": "Western Arunachal", "qid": "Q15459", "aliases": ["West Kameng district", "West Kameng", "Bomdila", "Dirang", "Bhalukpong"] },
+    { "name": "West Siang", "division": "Central Arunachal", "qid": "Q15453", "aliases": ["West Siang district", "West Siang", "Aalo", "Along"] }
+  ],
+  "categories": {
+    "fort": ["Q57821", "Q23413", "Q16748868"],
+    "religious": ["Q44539", "Q842858", "Q32815", "Q16970", "Q5393308", "Q44613", "Q337986"],
+    "cave": ["Q35509"],
+    "waterfall": ["Q34038"],
+    "lake_river": ["Q23397", "Q131681"],
+    "mountain_trek": ["Q8502", "Q46831", "Q39816"],
+    "hill_station": ["Q1170319"],
+    "museum": ["Q33506"],
+    "wildlife_sanctuary": ["Q179049", "Q22698"],
+    "national_park": ["Q46169"],
+    "monument": ["Q4989906", "Q839954", "Q570116"],
+    "garden_park": ["Q22698", "Q167346"]
+  },
+  "district_discovery_qids": [
+    "Q57821", "Q23413", "Q16748868", "Q842858", "Q44539", "Q44613", "Q337986",
+    "Q35509", "Q34038", "Q23397", "Q131681", "Q8502", "Q33506", "Q46169",
+    "Q179049", "Q4989906", "Q570116", "Q839954", "Q1170319", "Q32815", "Q16970"
+  ],
+  "type_qid_to_category": {
+    "Q57821": "fort", "Q23413": "fort", "Q16748868": "fort",
+    "Q842858": "religious", "Q44539": "religious", "Q32815": "religious", "Q16970": "religious", "Q5393308": "religious", "Q44613": "religious", "Q337986": "religious",
+    "Q35509": "cave", "Q34038": "waterfall",
+    "Q23397": "lake_river", "Q131681": "lake_river",
+    "Q8502": "mountain_trek", "Q46831": "mountain_trek", "Q39816": "mountain_trek",
+    "Q1170319": "hill_station", "Q33506": "museum",
+    "Q179049": "wildlife_sanctuary", "Q22698": "garden_park", "Q167346": "garden_park",
+    "Q46169": "national_park", "Q4989906": "monument", "Q839954": "heritage_site", "Q570116": "tourist_attraction"
+  },
+  "extra_osm_batches": [
+    [
+      "arunachal_monasteries_passes_glaciers_and_forts",
+      "tourist_attraction",
+      "nwr[\"natural\"~\"glacier|cave_entrance\"][\"name\"](area.region);nwr[\"mountain_pass\"=\"yes\"][\"name\"](area.region);nwr[\"tourism\"][\"name\"~\"Tawang|Sela|Bum La|Bumla|Namdapha|Mouling|Ziro|Mechuka|Dirang|Bomdila|Parashuram|Golden Pagoda|Ita Fort|Madhuri|Sangestar|Nuranang|Malinithan|Bhismaknagar|Ganga Lake\",i](area.region);nwr[\"historic\"][\"name\"~\"Monastery|Gompa|Fort|Memorial|War|Ruins|Monument|Heritage|Temple|Stupa|Chorten\",i](area.region);"
+    ],
+    [
+      "arunachal_valleys_homestays_and_border_posts",
+      "tourist_attraction",
+      "nwr[\"place\"~\"town|village\"][\"name\"~\"Tawang|Ziro|Mechuka|Menchuka|Dirang|Bomdila|Pasighat|Roing|Anini|Walong|Dong|Tuting|Yingkiong|Namsai|Miao|Bhalukpong|Itanagar|Aalo|Along|Daporijo|Tezu\",i](area.region);nwr[\"barrier\"=\"border_control\"][\"name\"](area.region);nwr[\"tourism\"=\"homestay\"][\"name\"](area.region);"
+    ]
+  ],
+  "flagship_qids": {
+    "Q3349882": "religious",
+    "Q7900465": "religious",
+    "Q29025557": "religious",
+    "Q7447387": "mountain_trek",
+    "Q16849017": "mountain_trek",
+    "Q6362901": "mountain_trek",
+    "Q1815612": "national_park",
+    "Q3143047": "national_park",
+    "Q3471771": "wildlife_sanctuary",
+    "Q7125480": "wildlife_sanctuary",
+    "Q5272213": "wildlife_sanctuary",
+    "Q107324541": "wildlife_sanctuary",
+    "Q22231355": "wildlife_sanctuary",
+    "Q107313635": "wildlife_sanctuary",
+    "Q15276427": "wildlife_sanctuary",
+    "Q17033744": "wildlife_sanctuary",
+    "Q1755902": "fort",
+    "Q24951310": "heritage_site",
+    "Q18177128": "heritage_site",
+    "Q7070059": "waterfall",
+    "Q6165984": "museum",
+    "Q663062": "hill_station",
+    "Q859141": "hill_station",
+    "Q14213565": "hill_station",
+    "Q6804757": "hill_station",
+    "Q2483845": "tourist_attraction",
+    "Q5295688": "tourist_attraction",
+    "Q18126101": "transportation",
+    "Q7142134": "transportation",
+    "Q6588390": "transportation"
+  }
+}
