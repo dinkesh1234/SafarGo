@@ -1,7 +1,7 @@
 {
-  "manifest_version": "2.0.0",
-  "updated_at": "2026-12-27",
-  "priority_regions": ["India", "Maharashtra", "Gujarat", "Rajasthan", "Madhya Pradesh"],
+  "manifest_version": "3.0.0",
+  "updated_at": "2026-12-30",
+  "coverage": "All 28 Indian States (740 official districts; 8 Union Territories not yet collected)",
   "sources": [
     {
       "id": "wikidata",
@@ -11,12 +11,15 @@
       "license": "CC0-1.0",
       "commercial_use": "permitted",
       "ai_training_permission": "permitted",
+      "rag_retrieval": "permitted",
+      "public_redistribution": "permitted",
       "attribution_required": false,
+      "share_alike": false,
       "cost": "free",
       "reliability": "high",
       "update_frequency": "continuous",
       "status": "ACTIVE_COLLECTED",
-      "notes": "Primary structured heritage, multilingual names (en/mr/hi), Q-IDs."
+      "notes": "Primary structured heritage, parks, religious, flagship Q-IDs, and multilingual labels across all 28 Indian states."
     },
     {
       "id": "geonames",
@@ -26,12 +29,15 @@
       "license": "CC-BY-4.0",
       "commercial_use": "permitted_with_attribution",
       "ai_training_permission": "permitted_with_attribution",
+      "rag_retrieval": "permitted_with_attribution",
+      "public_redistribution": "permitted_with_attribution",
       "attribution_required": true,
+      "share_alike": false,
       "cost": "free",
       "reliability": "high",
       "update_frequency": "daily",
       "status": "ACTIVE_COLLECTED",
-      "notes": "Filtered strictly to Maharashtra (admin1=16) and travel-relevant feature codes."
+      "notes": "Filtered per state admin1 code and travel feature codes; shared cache used nationwide for cross-source verification."
     },
     {
       "id": "openstreetmap",
@@ -40,13 +46,16 @@
       "formats": ["JSON", "OSM"],
       "license": "ODbL-1.0",
       "commercial_use": "permitted_with_attribution_and_sharealike",
-      "ai_training_permission": "permitted_with_attribution_and_odbl_review",
+      "ai_training_permission": "legal_review_required_model_weights_boundary",
+      "rag_retrieval": "permitted_with_attribution_and_sharealike_notice",
+      "public_redistribution": "permitted_with_odbl_sharealike",
       "attribution_required": true,
+      "share_alike": true,
       "cost": "free",
       "reliability": "high",
       "update_frequency": "continuous",
       "status": "ACTIVE_COLLECTED",
-      "notes": "Kept strictly license-separated (raw osm_raw.jsonl + license_scope). Respects Overpass rate limits."
+      "notes": "Strictly segregated from permissive non-ODbL exports (`permissive_non_odbl.jsonl`). Also supplies admin_level=5/6 district boundaries."
     },
     {
       "id": "ourairports",
@@ -56,12 +65,15 @@
       "license": "Public-Domain",
       "commercial_use": "permitted",
       "ai_training_permission": "permitted",
+      "rag_retrieval": "permitted",
+      "public_redistribution": "permitted",
       "attribution_required": false,
+      "share_alike": false,
       "cost": "free",
       "reliability": "high",
       "update_frequency": "frequent",
       "status": "ACTIVE_COLLECTED",
-      "notes": "Filtered strictly to iso_region=IN-MH (excluding closed airports)."
+      "notes": "Filtered per state ISO 3166-2 region (closed airports and duplicate rows excluded)."
     },
     {
       "id": "geoboundaries_ind_adm2",
@@ -71,12 +83,15 @@
       "license": "ODbL-1.0",
       "commercial_use": "permitted_with_attribution_and_sharealike",
       "ai_training_permission": "boundary_validation_only",
+      "rag_retrieval": "boundary_validation_only",
+      "public_redistribution": "permitted_with_odbl_sharealike",
       "attribution_required": true,
+      "share_alike": true,
       "cost": "free",
       "reliability": "high",
       "update_frequency": "periodic",
       "status": "ACTIVE_BOUNDARY_VALIDATION",
-      "notes": "2021 ADM2 district polygons verified via API metadata (Open Data Commons ODbL 1.0)."
+      "notes": "Fallback ADM2 polygon validation; superseded by current official OSM admin_level=5/6 polygons where available."
     },
     {
       "id": "wikipedia_wikimedia",
@@ -84,14 +99,17 @@
       "url": "https://dumps.wikimedia.org/",
       "formats": ["JSON"],
       "license": "CC-BY-SA-4.0",
-      "commercial_use": "permitted_with_attribution_and_sharealike",
-      "ai_training_permission": "cross_source_verification_evidence_only",
+      "commercial_use": "evidence_only_not_copied",
+      "ai_training_permission": "excluded_evidence_only",
+      "rag_retrieval": "excluded_evidence_only",
+      "public_redistribution": "excluded_evidence_only",
       "attribution_required": true,
+      "share_alike": true,
       "cost": "free",
       "reliability": "medium_high",
       "update_frequency": "continuous",
       "status": "ACTIVE_VERIFICATION_EVIDENCE",
-      "notes": "Never overwrites CC0 fields with CC BY-SA text; recorded strictly in verification_evidence."
+      "notes": "Prose is never copied into canonical descriptions; used strictly for wikibase_item_match and coordinate cross-checking."
     },
     {
       "id": "overturemaps",
@@ -99,44 +117,83 @@
       "url": "https://docs.overturemaps.org/guides/places/",
       "formats": ["GeoParquet"],
       "license": "CDLA-Permissive-2.0",
-      "commercial_use": "permitted",
-      "ai_training_permission": "permitted",
+      "upstream_licenses": {
+        "meta": "CDLA-Permissive-2.0",
+        "Microsoft": "CDLA-Permissive-2.0",
+        "Foursquare": "Apache-2.0+CDLA-Permissive-2.0",
+        "AllThePlaces": "CC0-1.0+CDLA-Permissive-2.0 (LEGAL_REVIEW_REQUIRED upstream brand crawl)",
+        "PinMeTo": "CDLA-Permissive-2.0 (LEGAL_REVIEW_REQUIRED verify release notice)",
+        "Uberall": "CDLA-Permissive-2.0 (verify release notice)",
+        "DAC": "CDLA-Permissive-2.0 (verify release notice)",
+        "OpenTravel": "CDLA-Permissive-2.0 (verify release notice)",
+        "Overture-signals": "CDLA-Permissive-2.0",
+        "Birdeye": "CDLA-Permissive-2.0 (verify release notice)"
+      },
+      "commercial_use": "permitted_with_attribution",
+      "ai_training_permission": "permitted_excluding_flagged_upstream_review",
+      "rag_retrieval": "permitted_with_attribution",
+      "public_redistribution": "permitted_with_attribution",
       "attribution_required": true,
+      "share_alike": false,
       "cost": "free",
       "reliability": "high",
       "update_frequency": "monthly",
       "status": "ACTIVE_COLLECTED",
-      "notes": "Overture Maps Places release discovered via STAC catalog (CDLA-Permissive-2.0 / Apache-2.0 per dataset source; no ODbL share-alike). Filtered strictly via ADM2 point-in-polygon polygons and travel-relevant categories."
+      "notes": "PII columns (emails, phones, socials) excluded at HTTP Range projection time."
     },
     {
       "id": "data_gov_in",
-      "name": "Open Government Data Platform India (data.gov.in)",
+      "name": "Open Government Data Platform India (data.gov.in / state portals)",
       "url": "https://data.gov.in/government-open-data-license-india",
       "formats": ["CSV", "JSON", "API"],
       "license": "GODL-India",
       "commercial_use": "permitted_with_attribution",
       "ai_training_permission": "verify_per_dataset",
+      "rag_retrieval": "permitted_with_attribution",
+      "public_redistribution": "permitted_with_attribution",
       "attribution_required": true,
+      "share_alike": false,
       "cost": "free",
       "reliability": "high",
       "update_frequency": "varies",
       "status": "PLANNED_REQUIRES_API_KEY_OR_MANUAL_DOWNLOAD",
-      "notes": "Most bulk API downloads require free data.gov.in API key; verify each dataset terms."
+      "notes": "0 records currently ingested; verify each dataset terms before bulk ingestion."
+    },
+    {
+      "id": "nesdr_state_gis",
+      "name": "NeSDR / NESAC & State GIS Portals",
+      "url": "https://nesdr.gov.in/",
+      "formats": ["GIS", "Shapefile", "WMS"],
+      "license": "VERIFY_PER_LAYER",
+      "commercial_use": "not_verified",
+      "ai_training_permission": "not_verified",
+      "rag_retrieval": "not_verified",
+      "public_redistribution": "not_verified",
+      "attribution_required": true,
+      "share_alike": false,
+      "cost": "free_registration",
+      "reliability": "high",
+      "update_frequency": "periodic",
+      "status": "PLANNED_REQUIRES_REGISTRATION",
+      "notes": "0 records currently ingested; registration and layer-level licensing required."
     },
     {
       "id": "ministry_of_tourism",
-      "name": "Ministry of Tourism / MTDC Official Portals",
+      "name": "Ministry of Tourism / State Tourism Board HTML Portals",
       "url": "https://tourism.gov.in/",
       "formats": ["HTML", "PDF"],
       "license": "NOT_VERIFIED",
       "commercial_use": "not_verified",
       "ai_training_permission": "do_not_bulk_scrape",
+      "rag_retrieval": "do_not_bulk_scrape",
+      "public_redistribution": "do_not_bulk_scrape",
       "attribution_required": true,
+      "share_alike": false,
       "cost": "free_to_view",
       "reliability": "high",
       "update_frequency": "periodic",
       "status": "BLOCKED_UNVERIFIED_LICENSE",
-      "notes": "Explicit reuse permission not verified; not scraped."
+      "notes": "0 records ingested; never bulk scraped."
     }
   ]
 }

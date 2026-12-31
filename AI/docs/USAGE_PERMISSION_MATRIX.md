@@ -1,0 +1,28 @@
+# SafarGo Open-Data Usage Permission Matrix
+
+> **Legal disclaimer:** This matrix documents SafarGo's conservative engineering interpretation of public open-data licenses as of December 2026. It is **not legal advice**. Any row marked `LEGAL_REVIEW_REQUIRED` must be confirmed by qualified legal counsel before public redistribution, commercial launch, or foundation-model training.
+
+| License / Source Combination | Local Storage | Modification | Academic Research | Commercial Use | AI / ML Training | RAG / Retrieval | Derived Datasets | Public Redistribution | App Integration | Attribution / Share-Alike |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **CC0-1.0** (Wikidata structured facts; AllThePlaces*) | YES | YES | YES | YES | YES | YES | YES | YES | YES | No attribution required (best practice to credit Wikidata). *AllThePlaces upstream crawl terms flagged `LEGAL_REVIEW_REQUIRED`. |
+| **Public-Domain** (OurAirports) | YES | YES | YES | YES | YES | YES | YES | YES | YES | No legal obligation (best practice to credit OurAirports / David Megginson). |
+| **CC-BY-4.0** (GeoNames) | YES | YES | YES | YES | YES | YES | YES | YES | YES | **Attribution required** ("GeoNames, CC BY 4.0") + indicate modifications. No share-alike. |
+| **CDLA-Permissive-2.0** (Overture Maps Places — Meta, Microsoft) | YES | YES | YES | YES | YES | YES | YES | YES | YES | **Attribution & license notice required**; no share-alike. |
+| **Apache-2.0 + CDLA-Permissive-2.0** (Overture Maps Places — Foursquare + Overture) | YES | YES | YES | YES | YES | YES | YES | YES | YES | **Attribution, copyright notice & Apache-2.0 NOTICE required**; no share-alike. |
+| **CC0-1.0 + CDLA-Permissive-2.0** (Overture Maps Places — AllThePlaces/CC0 + Overture) | YES | YES | YES | YES | YES | YES | YES | YES | YES | Attribution for CDLA-2.0 layer. Upstream brand-site crawl basis flagged `LEGAL_REVIEW_REQUIRED`. |
+| **ODbL-1.0** (OpenStreetMap POIs; geoBoundaries IND ADM2) | YES | YES | YES | YES w/ ODbL | `LEGAL_REVIEW_REQUIRED` (training sets = Derivative DB; weights = Produced Work unless overtrained) | YES w/ attribution & notice | **YES w/ Share-Alike** | **YES w/ Share-Alike** | YES w/ "© OpenStreetMap contributors" + link | **Mandatory attribution + ODbL Share-Alike** on Derivative Databases (incl. published training sets). Model weights generally treated as statistical transformation unless overtrained to allow extraction; README/model-card attribution still required. |
+| **MULTI_SOURCE_SEPARATED** (Records merging ODbL-1.0 + permissive sources) | YES | YES | YES | YES w/ ODbL | `LEGAL_REVIEW_REQUIRED` (segregated from permissive ML export) | YES w/ combined notices | **YES w/ ODbL Share-Alike on merged DB** | **YES w/ ODbL Share-Alike** | YES w/ combined attribution | Treated conservatively as **ODbL-encumbered** unless separated back to source-level `Raw/` files. |
+| **CC-BY-SA-4.0** (Wikipedia REST Summary — evidence only!) | YES (evidence metadata only) | N/A (not copied into canonical prose) | YES w/ SA | N/A for canonical fields | **EXCLUDED** (evidence URL/match metadata only) | **EXCLUDED** from RAG prose | **EXCLUDED** from CC0/permissive text | **EXCLUDED** | Link/cite only | Wikipedia text is **never** copied into `description` or `localized_names`; only match flags & coordinates/URLs are stored in `verification_evidence`. |
+| **GODL-India** (`data.gov.in`, planned only — 0 records currently ingested) | YES | YES w/ attribution | YES | YES w/ attribution | `VERIFY_PER_DATASET` (DPDP Act + 3rd-party IP exclusions apply) | YES w/ attribution | YES w/ attribution | YES w/ attribution | YES w/ attribution (no endorsement) | Government Open Data License – India attribution statement required; excludes personal data (India DPDP Act), third-party IP, and implies no government endorsement. |
+| **PinMeTo** (minority Overture Places upstream contributor) | YES (via Overture) | YES (via Overture) | YES | `LEGAL_REVIEW_REQUIRED` (Overture Terms) | `LEGAL_REVIEW_REQUIRED` | YES (via Overture) | YES w/ notice | YES w/ notice | YES w/ attribution | Included in Overture release under CDLA-Permissive-2.0 (`overture_release: 2026-12-16.0`); verify exact Overture release source attribution file. |
+| **NOT_VERIFIED / Unknown** (e.g., Tourism Board HTML portals) | **NO** | **NO** | **NO** | **NO** | **NO** | **NO** | **NO** | **NO** | **NO** | **Quarantined / Blocked — 0 records ingested.** |
+
+## Export Segregation Policy Enforced by SafarGo Master Pipeline
+
+1. **Canonical Complete Dataset** (`AI Data/Cleaned/India/<State>/master_entities.jsonl`):
+   - Contains all validated unique entities across all authorized licenses, with explicit `data_license`, `license_scope`, and `legal_eligibility` on every record.
+2. **Permissive Non-ODbL Export** (`AI Data/Verified/India/_exports/permissive_non_odbl.jsonl` and `Training|Validation|Evaluation/India/_ml_permissive/`):
+   - **Strictly excludes** all `ODbL-1.0` and `MULTI_SOURCE_SEPARATED` (ODbL-containing) records, plus excludes `NEEDS_REVIEW`, `QUARANTINED`, `SCHEMA_VALIDATED`, `SOURCE_COLLECTED`, `AllThePlaces`, and `PinMeTo` flagged records from friction-free ML/commercial training exports.
+   - Safe baseline for non-share-alike commercial ML training and derived databases (still requires CC-BY-4.0 / CDLA-2.0 / Apache-2.0 attribution!).
+3. **ODbL-Separated RAG / Display Knowledge** (`AI Data/Knowledge/India/<State>/knowledge.jsonl`):
+   - Tagged per-record with `odbl_sharealike_applies`, `attribution_required`, `rag_eligible`, and `ml_training_eligible` so downstream RAG pipelines can enforce exact license filtering and required UI attributions at query time.

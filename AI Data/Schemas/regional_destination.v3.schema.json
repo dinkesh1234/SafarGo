@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://safargo.internal/schemas/regional_destination.v3.schema.json",
+  "title": "SafarGo Canonical Indian Travel Destination Record (v3.0.0 — Backward Compatible with v2.0.0)",
+  "version": "3.0.0",
+  "type": "object",
+  "required": [
+    "id",
+    "canonical_id",
+    "name",
+    "country",
+    "state",
+    "category",
+    "latitude",
+    "longitude",
+    "source_identifiers",
+    "source_urls",
+    "data_license",
+    "collection_timestamp",
+    "data_quality_score",
+    "verification_status",
+    "localized_names",
+    "legal_eligibility",
+    "schema_version"
+  ],
+  "properties": {
+    "id": { "type": "string", "minLength": 3, "maxLength": 120 },
+    "canonical_id": { "type": "string", "minLength": 6, "maxLength": 64 },
+    "name": { "type": "string", "minLength": 2, "maxLength": 240 },
+    "alternative_names": { "type": "array", "items": { "type": "string" } },
+    "name_en": { "type": ["string", "null"] },
+    "name_mr": { "type": ["string", "null"] },
+    "name_gu": { "type": ["string", "null"] },
+    "name_hi": { "type": ["string", "null"] },
+    "localized_names": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "localized_names_provenance": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "source": { "type": "string" },
+          "license": { "type": "string" },
+          "method": { "type": "string" }
+        },
+        "required": ["source", "license"]
+      }
+    },
+    "country": { "type": "string", "minLength": 2 },
+    "state": { "type": "string", "minLength": 2 },
+    "shared_states": { "type": "array", "items": { "type": "string" } },
+    "district": { "type": ["string", "null"] },
+    "district_boundary_source": { "type": ["string", "null"] },
+    "division": { "type": ["string", "null"] },
+    "nearest_city": { "type": ["string", "null"] },
+    "category": {
+      "type": "string",
+      "enum": [
+        "fort", "monument", "mountain_trek", "hill_station", "beach", "waterfall",
+        "lake_river", "religious", "cave", "museum", "wildlife_sanctuary",
+        "national_park", "heritage_site", "garden_park", "tourist_attraction",
+        "food_culture", "festival", "accommodation", "transportation",
+        "accessibility", "travel_season", "safety_info", "regional_experience"
+      ]
+    },
+    "subcategory": { "type": ["string", "null"] },
+    "latitude": { "type": "number", "minimum": -90, "maximum": 90 },
+    "longitude": { "type": "number", "minimum": -180, "maximum": 180 },
+    "elevation_m": { "type": ["number", "null"] },
+    "description": { "type": ["string", "null"], "maxLength": 4000 },
+    "historical_significance": { "type": ["string", "null"] },
+    "cultural_significance": { "type": ["string", "null"] },
+    "best_visiting_season": { "type": ["string", "null"] },
+    "accessibility_info": { "type": ["string", "null"] },
+    "transportation_info": { "type": ["string", "null"] },
+    "nearby_attractions": { "type": "array", "items": { "type": "string" } },
+    "official_website": { "type": ["string", "null"], "pattern": "^https?://[A-Za-z0-9][A-Za-z0-9.-]*\\.[A-Za-z]{2,}(?:[:/?#][^\\s\\x00-\\x1f]*)?$" },
+    "primary_source": { "type": ["string", "null"] },
+    "contributing_sources": { "type": "array", "items": { "type": "string" } },
+    "merged_ids": { "type": "array", "items": { "type": "string" } },
+    "source_identifiers": { "type": "object" },
+    "source_urls": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^https?://" } },
+    "data_license": { "type": "string", "minLength": 2 },
+    "license_scope": { "type": "object" },
+    "legal_eligibility": {
+      "type": "object",
+      "required": [
+        "rag_eligible",
+        "commercial_eligible",
+        "ml_training_eligible",
+        "odbl_sharealike_applies",
+        "attribution_required"
+      ],
+      "properties": {
+        "rag_eligible": { "type": "boolean" },
+        "commercial_eligible": { "type": "boolean" },
+        "ml_training_eligible": { "type": "boolean" },
+        "odbl_sharealike_applies": { "type": "boolean" },
+        "attribution_required": { "type": "boolean" },
+        "public_redistribution": { "type": "string" },
+        "license_review_flag": { "type": ["string", "null"] }
+      }
+    },
+    "collection_timestamp": { "type": "string", "minLength": 10 },
+    "last_verification_timestamp": { "type": ["string", "null"] },
+    "data_quality_score": { "type": "number", "minimum": 0, "maximum": 100 },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "SOURCE_COLLECTED",
+        "SCHEMA_VALIDATED",
+        "GEOGRAPHICALLY_VALIDATED",
+        "CROSS_SOURCE_VERIFIED",
+        "MANUALLY_VERIFIED",
+        "NEEDS_REVIEW",
+        "QUARANTINED"
+      ]
+    },
+    "verification_confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "field_verification": { "type": "object" },
+    "field_verification_dates": { "type": "object" },
+    "uncertainty_flags": { "type": "array", "items": { "type": "string" } },
+    "conflicts": { "type": "array", "items": { "type": "object" } },
+    "verification_evidence": { "type": "array", "items": { "type": "object" } },
+    "schema_version": { "type": "string", "const": "3.0.0" }
+  }
+}

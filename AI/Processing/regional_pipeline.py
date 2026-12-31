@@ -91,9 +91,15 @@ def score_regional_quality(record: dict[str, Any]) -> float:
     score = 0.0
     if record.get("name_en"):
         score += 15.0
-    if record.get("name_mr") or record.get("name_gu"):
+    loc = record.get("localized_names") if isinstance(record.get("localized_names"), dict) else {}
+    has_regional = bool(
+        record.get("name_mr")
+        or record.get("name_gu")
+        or any(k not in ("en", "hi") and v for k, v in loc.items())
+    )
+    if has_regional:
         score += 10.0
-    if record.get("name_hi"):
+    if record.get("name_hi") or loc.get("hi"):
         score += 5.0
     if record.get("district"):
         score += 15.0

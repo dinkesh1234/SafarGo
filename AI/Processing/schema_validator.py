@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 from pathlib import Path
 from typing import Any
@@ -56,6 +57,9 @@ def _validate_node(value: Any, spec: dict[str, Any], path: str, errors: list[str
             errors.append(f"{path}: value {value!r} does not match pattern {spec['pattern']!r}")
 
     if isinstance(value, (int, float)) and not isinstance(value, bool):
+        if not math.isfinite(value):
+            errors.append(f"{path}: non-finite numeric value {value!r}")
+            return
         if "minimum" in spec and value < spec["minimum"]:
             errors.append(f"{path}: value {value} < minimum {spec['minimum']}")
         if "maximum" in spec and value > spec["maximum"]:
@@ -69,6 +73,15 @@ def _validate_node(value: Any, spec: dict[str, Any], path: str, errors: list[str
         for key, prop_spec in props.items():
             if key in value:
                 _validate_node(value[key], prop_spec, f"{path}.{key}", errors)
+        addl = spec.get("additionalProperties")
+        if addl is False:
+            for key in value:
+                if key not in props:
+                    errors.append(f"{path}.{key}: unexpected additional property")
+        elif isinstance(addl, dict):
+            for key, val in value.items():
+                if key not in props:
+                    _validate_node(val, addl, f"{path}.{key}", errors)
 
     if isinstance(value, list):
         if "minItems" in spec and len(value) < spec["minItems"]:
