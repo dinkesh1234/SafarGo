@@ -101,6 +101,444 @@ service cloud.firestore {
         data.updatedAt > 0;
     }
 
+    function isValidUserCreate(data) {
+      return data.keys().hasAll([
+          'uid',
+          'email',
+          'displayName',
+          'role',
+          'disabled',
+          'preferences',
+          'emergencyContacts',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid',
+          'email',
+          'displayName',
+          'phoneNumber',
+          'role',
+          'disabled',
+          'preferences',
+          'emergencyContacts',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.uid is string &&
+        data.uid == request.auth.uid &&
+        data.role == 'customer' &&
+        data.disabled == false &&
+        data.email is string &&
+        data.email.size() > 0 &&
+        data.email.size() <= 200 &&
+        (
+          request.auth.token == null ||
+          !('email' in request.auth.token) ||
+          request.auth.token.email == null ||
+          data.email == request.auth.token.email
+        ) &&
+        data.displayName is string &&
+        data.displayName.size() >= 2 &&
+        data.displayName.size() <= 100 &&
+        (!('phoneNumber' in data) || (
+          data.phoneNumber is string &&
+          data.phoneNumber.matches('^\\+?[1-9]\\d{6,14}$')
+        )) &&
+        data.preferences is map &&
+        data.emergencyContacts is list &&
+        data.emergencyContacts.size() == 0 &&
+        data.createdAt is number &&
+        data.createdAt > 0 &&
+        data.updatedAt is number &&
+        data.updatedAt > 0;
+    }
+
+    function isValidFavorite(data, itemId) {
+      return data.keys().hasAll([
+          'id',
+          'itemType',
+          'title',
+          'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id',
+          'itemType',
+          'title',
+          'state',
+          'category',
+          'createdAt'
+        ]) &&
+        data.id is string &&
+        data.id == itemId &&
+        data.id.size() >= 1 &&
+        data.id.size() <= 120 &&
+        data.itemType in ['destination', 'package'] &&
+        data.title is string &&
+        data.title.size() >= 1 &&
+        data.title.size() <= 150 &&
+        (!('state' in data) || (data.state is string && data.state.size() <= 80)) &&
+        (!('category' in data) || (data.category is string && data.category.size() <= 80)) &&
+        data.createdAt is number &&
+        data.createdAt > 0;
+    }
+
+    function isValidPackageRequestCreate(data, requestId) {
+      return data.keys().hasAll([
+          'id',
+          'userId',
+          'packageId',
+          'packageTitle',
+          'status',
+          'travelersCount',
+          'isDemoEstimate',
+          'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id',
+          'userId',
+          'packageId',
+          'packageTitle',
+          'preferredDate',
+          'travelersCount',
+          'estimatedPriceInr',
+          'notes',
+          'status',
+          'isDemoEstimate',
+          'createdAt'
+        ]) &&
+        data.id is string &&
+        data.id == requestId &&
+        data.id.size() >= 1 &&
+        data.id.size() <= 120 &&
+        data.userId is string &&
+        data.userId == request.auth.uid &&
+        data.packageId is string &&
+        data.packageId.size() >= 1 &&
+        data.packageId.size() <= 120 &&
+        data.packageTitle is string &&
+        data.packageTitle.size() >= 1 &&
+        data.packageTitle.size() <= 150 &&
+        data.status == 'requested_demo' &&
+        data.isDemoEstimate == true &&
+        data.travelersCount is int &&
+        data.travelersCount >= 1 &&
+        data.travelersCount <= 20 &&
+        (!('preferredDate' in data) || (data.preferredDate is string && data.preferredDate.size() <= 20)) &&
+        (!('estimatedPriceInr' in data) || (data.estimatedPriceInr is number && data.estimatedPriceInr >= 0)) &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 500)) &&
+        data.createdAt is number &&
+        data.createdAt > 0;
+    }
+
+    function isValidTripBudget(data, tripId) {
+      return data.keys().hasAll([
+          'tripId',
+          'currency',
+          'overallMinor',
+          'allocations',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'tripId',
+          'currency',
+          'overallMinor',
+          'allocations',
+          'updatedAt'
+        ]) &&
+        data.tripId is string &&
+        data.tripId == tripId &&
+        data.tripId.size() >= 1 &&
+        data.tripId.size() <= 120 &&
+        data.currency is string &&
+        data.currency.matches('^[A-Z]{3}$') &&
+        data.overallMinor is number &&
+        data.overallMinor >= 0 &&
+        data.overallMinor <= 99999999999 &&
+        data.allocations is map &&
+        data.allocations.size() <= 12 &&
+        data.updatedAt is number &&
+        data.updatedAt > 0;
+    }
+
+    function isValidUserExpense(data, expenseId) {
+      return data.keys().hasAll([
+          'id',
+          'tripId',
+          'title',
+          'category',
+          'amountMinor',
+          'currency',
+          'expenseDate',
+          'paidBy',
+          'paymentMethod',
+          'isShared',
+          'splitType',
+          'idempotencyKey',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id',
+          'tripId',
+          'title',
+          'category',
+          'amountMinor',
+          'currency',
+          'expenseDate',
+          'paidBy',
+          'paymentMethod',
+          'isShared',
+          'splitType',
+          'idempotencyKey',
+          'notes',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.id is string &&
+        data.id == expenseId &&
+        data.id.size() >= 1 &&
+        data.id.size() <= 120 &&
+        data.tripId is string &&
+        data.tripId.size() >= 1 &&
+        data.tripId.size() <= 120 &&
+        data.title is string &&
+        data.title.size() >= 1 &&
+        data.title.size() <= 120 &&
+        data.category is string &&
+        data.category.size() >= 1 &&
+        data.category.size() <= 40 &&
+        data.amountMinor is number &&
+        data.amountMinor > 0 &&
+        data.amountMinor <= 99999999999 &&
+        data.currency is string &&
+        data.currency.matches('^[A-Z]{3}$') &&
+        data.expenseDate is string &&
+        data.expenseDate.size() >= 1 &&
+        data.expenseDate.size() <= 20 &&
+        data.paidBy is string &&
+        data.paidBy.size() >= 1 &&
+        data.paidBy.size() <= 80 &&
+        data.paymentMethod is string &&
+        data.paymentMethod.size() >= 1 &&
+        data.paymentMethod.size() <= 40 &&
+        data.isShared is bool &&
+        data.splitType in ['EQUAL', 'CUSTOM'] &&
+        data.idempotencyKey is string &&
+        data.idempotencyKey.size() >= 1 &&
+        data.idempotencyKey.size() <= 120 &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 500)) &&
+        data.createdAt is number &&
+        data.createdAt > 0 &&
+        data.updatedAt is number &&
+        data.updatedAt > 0;
+    }
+
+    function isValidBookingRequestCreate(data, requestId) {
+      return data.keys().hasAll([
+          'id',
+          'userId',
+          'bookingType',
+          'title',
+          'referenceCode',
+          'startDate',
+          'guestsOrPassengers',
+          'currency',
+          'subtotalMinor',
+          'taxesMinor',
+          'feesMinor',
+          'totalMinor',
+          'status',
+          'paymentStatus',
+          'refundStatus',
+          'isDemoEstimate',
+          'idempotencyKey',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id',
+          'userId',
+          'bookingType',
+          'tripId',
+          'title',
+          'providerName',
+          'referenceCode',
+          'source',
+          'destination',
+          'startDate',
+          'endDate',
+          'guestsOrPassengers',
+          'roomCount',
+          'selectionLabel',
+          'currency',
+          'subtotalMinor',
+          'taxesMinor',
+          'feesMinor',
+          'totalMinor',
+          'status',
+          'paymentStatus',
+          'refundStatus',
+          'isDemoEstimate',
+          'idempotencyKey',
+          'notes',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.id is string &&
+        data.id == requestId &&
+        data.id.size() >= 1 &&
+        data.id.size() <= 120 &&
+        data.userId is string &&
+        data.userId == request.auth.uid &&
+        data.bookingType in ['hotel', 'flight', 'train', 'bus', 'cab', 'car_rental', 'other'] &&
+        (!('tripId' in data) || (data.tripId is string && data.tripId.size() <= 120)) &&
+        data.title is string &&
+        data.title.size() >= 1 &&
+        data.title.size() <= 150 &&
+        (!('providerName' in data) || (data.providerName is string && data.providerName.size() <= 150)) &&
+        data.referenceCode is string &&
+        data.referenceCode.size() >= 4 &&
+        data.referenceCode.size() <= 60 &&
+        (!('source' in data) || (data.source is string && data.source.size() <= 150)) &&
+        (!('destination' in data) || (data.destination is string && data.destination.size() <= 150)) &&
+        data.startDate is string &&
+        data.startDate.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+        (!('endDate' in data) || (data.endDate is string && data.endDate.matches('^\\d{4}-\\d{2}-\\d{2}$'))) &&
+        data.guestsOrPassengers is int &&
+        data.guestsOrPassengers >= 1 &&
+        data.guestsOrPassengers <= 20 &&
+        (!('roomCount' in data) || (data.roomCount is int && data.roomCount >= 1 && data.roomCount <= 10)) &&
+        (!('selectionLabel' in data) || (data.selectionLabel is string && data.selectionLabel.size() <= 150)) &&
+        data.currency is string &&
+        data.currency.matches('^[A-Z]{3}$') &&
+        data.subtotalMinor is int &&
+        data.subtotalMinor >= 0 &&
+        data.subtotalMinor <= 99999999999 &&
+        data.taxesMinor is int &&
+        data.taxesMinor >= 0 &&
+        data.taxesMinor <= 99999999999 &&
+        data.feesMinor is int &&
+        data.feesMinor >= 0 &&
+        data.feesMinor <= 99999999999 &&
+        data.totalMinor is int &&
+        data.totalMinor == data.subtotalMinor + data.taxesMinor + data.feesMinor &&
+        data.status == 'requested_demo' &&
+        data.paymentStatus == 'unpaid' &&
+        data.refundStatus == 'not_applicable' &&
+        data.isDemoEstimate == true &&
+        data.idempotencyKey is string &&
+        data.idempotencyKey.size() >= 1 &&
+        data.idempotencyKey.size() <= 120 &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 500)) &&
+        data.createdAt is number &&
+        data.createdAt > 0 &&
+        data.updatedAt is number &&
+        data.updatedAt > 0;
+    }
+
+    function isValidBookingRequestCancel(newData, oldData) {
+      return newData.diff(oldData).affectedKeys().hasOnly(['status', 'refundStatus', 'updatedAt']) &&
+        oldData.status == 'requested_demo' &&
+        newData.status == 'cancellation_requested' &&
+        newData.refundStatus == 'not_applicable' &&
+        newData.updatedAt is number &&
+        newData.updatedAt > 0;
+    }
+
+    function isValidTravelGroupCreate(data, groupId) {
+      return data.keys().hasAll([
+          'id',
+          'name',
+          'destination',
+          'organizerUid',
+          'memberUids',
+          'inviteCode',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id',
+          'name',
+          'destination',
+          'description',
+          'organizerUid',
+          'memberUids',
+          'inviteCode',
+          'sharedActivities',
+          'announcements',
+          'updatedAt'
+        ]) &&
+        data.id is string &&
+        data.id == groupId &&
+        data.id.size() >= 1 &&
+        data.id.size() <= 120 &&
+        data.name is string &&
+        data.name.size() >= 1 &&
+        data.name.size() <= 100 &&
+        data.destination is string &&
+        data.destination.size() >= 1 &&
+        data.destination.size() <= 120 &&
+        (!('description' in data) || (data.description is string && data.description.size() <= 400)) &&
+        data.organizerUid is string &&
+        data.organizerUid == request.auth.uid &&
+        data.memberUids is list &&
+        data.memberUids.size() >= 1 &&
+        data.memberUids.size() <= 30 &&
+        request.auth.uid in data.memberUids &&
+        data.inviteCode is string &&
+        data.inviteCode.size() >= 4 &&
+        data.inviteCode.size() <= 24 &&
+        (!('sharedActivities' in data) || (data.sharedActivities is list && data.sharedActivities.size() <= 50)) &&
+        (!('announcements' in data) || (data.announcements is list && data.announcements.size() <= 50)) &&
+        data.updatedAt is number &&
+        data.updatedAt > 0;
+    }
+
+    function isValidTravelGroupUpdate(newData, oldData) {
+      return newData.updatedAt is number &&
+        newData.updatedAt > 0 &&
+        (
+          (
+            oldData.organizerUid == request.auth.uid &&
+            newData.diff(oldData).affectedKeys().hasOnly([
+              'name',
+              'destination',
+              'description',
+              'memberUids',
+              'sharedActivities',
+              'announcements',
+              'updatedAt'
+            ]) &&
+            newData.organizerUid == oldData.organizerUid &&
+            newData.name is string &&
+            newData.name.size() >= 1 &&
+            newData.name.size() <= 100 &&
+            newData.destination is string &&
+            newData.destination.size() >= 1 &&
+            newData.destination.size() <= 120 &&
+            (!('description' in newData) || (newData.description is string && newData.description.size() <= 400)) &&
+            newData.memberUids is list &&
+            newData.memberUids.size() >= 1 &&
+            newData.memberUids.size() <= 30 &&
+            oldData.organizerUid in newData.memberUids &&
+            (!('sharedActivities' in newData) || (newData.sharedActivities is list && newData.sharedActivities.size() <= 50)) &&
+            (!('announcements' in newData) || (newData.announcements is list && newData.announcements.size() <= 50))
+          ) ||
+          (
+            oldData.organizerUid != request.auth.uid &&
+            oldData.memberUids is list &&
+            request.auth.uid in oldData.memberUids &&
+            newData.diff(oldData).affectedKeys().hasOnly([
+              'sharedActivities',
+              'announcements',
+              'updatedAt'
+            ]) &&
+            (!('sharedActivities' in newData) || (newData.sharedActivities is list && newData.sharedActivities.size() <= 50)) &&
+            (!('announcements' in newData) || (newData.announcements is list && newData.announcements.size() <= 50))
+          )
+        );
+    }
+
     // Default deny all access
     match /{document=**} {
       allow read, write: if false;
@@ -113,8 +551,11 @@ service cloud.firestore {
       // User can read their own profile; Main Admin can inspect any profile
       allow read: if isOwner(userId) || isMainAdmin();
 
-      // Profile creation and role changes are restricted to server-side functions
-      allow create, delete: if false;
+      // User can create their own initial customer profile (Spark-plan self-registration)
+      allow create: if isOwner(userId) && isValidUserCreate(request.resource.data);
+
+      // Profile deletion is restricted to server-side functions
+      allow delete: if false;
 
       // User can update limited profile fields (never uid, email, role, agencyId, disabled, createdAt, or arbitrary fields)
       allow update: if isOwner(userId) &&
@@ -143,6 +584,41 @@ service cloud.firestore {
           request.resource.data.updatedAt is number &&
           request.resource.data.updatedAt > 0
         ));
+
+      // Owner-isolated saved favorites (destinations & packages)
+      match /favorites/{itemId} {
+        allow read, delete: if isOwner(userId) || isMainAdmin();
+        allow create, update: if isOwner(userId) && isValidFavorite(request.resource.data, itemId);
+      }
+
+      // Owner-isolated immutable demo package requests
+      match /package_requests/{requestId} {
+        allow read: if isOwner(userId) || isMainAdmin();
+        allow create: if isOwner(userId) && isValidPackageRequestCreate(request.resource.data, requestId);
+        allow update, delete: if false;
+      }
+
+      // Owner-isolated trip budgets (Spark-plan direct persistence)
+      match /budgets/{tripId} {
+        allow read: if isOwner(userId) || isMainAdmin();
+        allow delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidTripBudget(request.resource.data, tripId);
+      }
+
+      // Owner-isolated user expenses (Spark-plan direct persistence)
+      match /expenses/{expenseId} {
+        allow read: if isOwner(userId) || isMainAdmin();
+        allow delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidUserExpense(request.resource.data, expenseId);
+      }
+
+      // Owner-isolated Spark-compatible demo booking requests (Hotel & Transportation)
+      match /booking_requests/{requestId} {
+        allow read: if isOwner(userId) || isMainAdmin();
+        allow delete: if false;
+        allow create: if isOwner(userId) && isValidBookingRequestCreate(request.resource.data, requestId);
+        allow update: if isOwner(userId) && isValidBookingRequestCancel(request.resource.data, resource.data);
+      }
     }
 
     // -------------------------------------------------------------
@@ -162,6 +638,22 @@ service cloud.firestore {
         (hasRole('franchise_admin') && resource.data.agencyId == request.auth.token.agencyId) ||
         (isAuthenticated() && resource.data.uid == request.auth.uid);
       allow write: if false; // Managed exclusively via Cloud Functions
+    }
+
+    // -------------------------------------------------------------
+    // Travel Groups Collection (Membership-isolated, Spark-compatible)
+    // -------------------------------------------------------------
+    match /travel_groups/{groupId} {
+      allow read: if isAuthenticated() && (
+        request.auth.uid in resource.data.memberUids ||
+        isMainAdmin()
+      );
+      allow create: if isAuthenticated() && isValidTravelGroupCreate(request.resource.data, groupId);
+      allow update: if isAuthenticated() && isValidTravelGroupUpdate(request.resource.data, resource.data);
+      allow delete: if isAuthenticated() && (
+        resource.data.organizerUid == request.auth.uid ||
+        isMainAdmin()
+      );
     }
 
     // -------------------------------------------------------------

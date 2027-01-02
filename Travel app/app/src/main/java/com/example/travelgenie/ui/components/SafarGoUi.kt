@@ -5,6 +5,7 @@ import android.graphics.Color
 import android.graphics.RenderEffect
 import android.graphics.Shader
 import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.view.Gravity
 import android.view.View
@@ -16,6 +17,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
+import androidx.annotation.DrawableRes
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import com.example.travelgenie.R
@@ -380,5 +382,124 @@ object SafarGoUi {
                 ViewGroup.LayoutParams.WRAP_CONTENT
             ).apply { bottomMargin = dp(context, 12) }
         }
+    }
+
+    @DrawableRes
+    fun resolveCoverDrawable(coverKey: String?): Int = when (coverKey?.lowercase()) {
+        "spiritual" -> R.drawable.cover_spiritual
+        "adventure" -> R.drawable.cover_adventure
+        "heritage" -> R.drawable.cover_heritage
+        "beach", "beaches" -> R.drawable.cover_beach
+        "wildlife", "nature_wildlife" -> R.drawable.cover_wildlife
+        "hill_station", "mountains" -> R.drawable.cover_hill_station
+        "family_honeymoon", "culture" -> R.drawable.cover_family_honeymoon
+        else -> R.drawable.cover_heritage
+    }
+
+    fun roundedOutline(radiusPx: Float): android.view.ViewOutlineProvider =
+        object : android.view.ViewOutlineProvider() {
+            override fun getOutline(view: View, outline: android.graphics.Outline) {
+                outline.setRoundRect(0, 0, view.width, view.height, radiusPx)
+            }
+        }
+
+    fun coverImageView(
+        context: Context,
+        coverKey: String?,
+        heightDp: Int = 148,
+        cornerRadiusDp: Int = 16,
+        contentDescriptionText: String? = null
+    ): ImageView = ImageView(context).apply {
+        setImageResource(resolveCoverDrawable(coverKey))
+        scaleType = ImageView.ScaleType.CENTER_CROP
+        contentDescription = contentDescriptionText
+        outlineProvider = roundedOutline(dp(context, cornerRadiusDp).toFloat())
+        clipToOutline = true
+        layoutParams = FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            dp(context, heightDp)
+        )
+    }
+
+    /**
+     * Rounded cover image with a bottom dark gradient scrim and overlaid title (plus optional eyebrow/subtitle).
+     * Used cleanly for Holiday Package category covers (heading only) and destination/package hero banners.
+     */
+    fun coverHeroCard(
+        context: Context,
+        coverKey: String?,
+        title: String,
+        eyebrow: String? = null,
+        subtitle: String? = null,
+        heightDp: Int = 160,
+        cornerRadiusDp: Int = 18,
+        onClick: (() -> Unit)? = null
+    ): FrameLayout {
+        val frame = FrameLayout(context).apply {
+            outlineProvider = roundedOutline(dp(context, cornerRadiusDp).toFloat())
+            clipToOutline = true
+            elevation = dp(context, 4).toFloat()
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                dp(context, heightDp)
+            ).apply {
+                bottomMargin = dp(context, 10)
+            }
+            contentDescription = title
+        }
+        frame.addView(coverImageView(context, coverKey, heightDp, cornerRadiusDp, title))
+        frame.addView(View(context).apply {
+            background = GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM,
+                intArrayOf(
+                    Color.parseColor("#14000000"),
+                    Color.parseColor("#4D000000"),
+                    Color.parseColor("#CC0B1320")
+                )
+            )
+            layoutParams = FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            )
+        })
+        val textCol = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            val pad = dp(context, 14)
+            setPadding(pad, pad, pad, pad)
+            layoutParams = FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                Gravity.BOTTOM
+            )
+        }
+        if (!eyebrow.isNullOrBlank()) {
+            textCol.addView(TextView(context).apply {
+                text = eyebrow
+                textSize = 10f
+                typeface = Typeface.DEFAULT_BOLD
+                setTextColor(Color.parseColor("#E0FFFFFF"))
+            })
+        }
+        textCol.addView(TextView(context).apply {
+            text = title
+            textSize = 17f
+            typeface = Typeface.DEFAULT_BOLD
+            setTextColor(Color.WHITE)
+            maxLines = 2
+        })
+        if (!subtitle.isNullOrBlank()) {
+            textCol.addView(TextView(context).apply {
+                text = subtitle
+                textSize = 12f
+                setTextColor(Color.parseColor("#E6FFFFFF"))
+                setPadding(0, dp(context, 2), 0, 0)
+            })
+        }
+        frame.addView(textCol)
+        if (onClick != null) {
+            AnimationUtils.applyTouchSpringEffect(frame)
+            frame.setOnClickListener { onClick() }
+        }
+        return frame
     }
 }

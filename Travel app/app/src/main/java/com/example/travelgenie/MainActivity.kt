@@ -14,10 +14,15 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
+import com.example.travelgenie.data.local.SharedPreferencesStore
+import com.example.travelgenie.data.booking.TransportMode
 import com.example.travelgenie.data.model.AppThemeMode
+import com.example.travelgenie.data.model.PackageCategory
 import com.example.travelgenie.ui.assistant.AiAssistantFragment
 import com.example.travelgenie.ui.auth.AuthFlowFragment
 import com.example.travelgenie.ui.bookings.BookingsFragment
+import com.example.travelgenie.ui.bookings.HotelsFragment
+import com.example.travelgenie.ui.bookings.TransportFragment
 import com.example.travelgenie.ui.budget.BudgetFragment
 import com.example.travelgenie.ui.explore.DestinationDetailFragment
 import com.example.travelgenie.ui.explore.ExploreFragment
@@ -25,6 +30,9 @@ import com.example.travelgenie.ui.group.GroupTravelFragment
 import com.example.travelgenie.ui.home.HomeFragment
 import com.example.travelgenie.ui.maps.MapsFragment
 import com.example.travelgenie.ui.notifications.NotificationsFragment
+import com.example.travelgenie.ui.packages.PackageDetailFragment
+import com.example.travelgenie.ui.packages.PackageListFragment
+import com.example.travelgenie.ui.packages.PackagesFragment
 import com.example.travelgenie.ui.profile.ProfileFragment
 import com.example.travelgenie.ui.profile.SettingsFragment
 import com.example.travelgenie.ui.safety.SafetyFragment
@@ -44,6 +52,10 @@ enum class SafarGoTab {
 interface SafarGoNavigator {
     fun openTab(tab: SafarGoTab)
     fun openDestinationDetail(destinationId: String)
+    fun openPackages(category: PackageCategory? = null)
+    fun openPackageDetail(packageId: String)
+    fun openHotels()
+    fun openTransport(mode: TransportMode? = null)
     fun openTripDetail(tripId: String)
     fun openGroupTravel()
     fun openBudget()
@@ -64,10 +76,19 @@ class MainActivity : AppCompatActivity(), SafarGoNavigator {
     private var activeTab: SafarGoTab = SafarGoTab.HOME
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        val prefsStore = SharedPreferencesStore(this)
+        val initialMode = when (prefsStore.getThemeMode()) {
+            AppThemeMode.LIGHT -> AppCompatDelegate.MODE_NIGHT_NO
+            AppThemeMode.DARK -> AppCompatDelegate.MODE_NIGHT_YES
+            AppThemeMode.SYSTEM -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+        }
+        AppCompatDelegate.setDefaultNightMode(initialMode)
+
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
+        viewModel.attachPreferencesStore(prefsStore)
         bindNavViews()
         setupEdgeToEdge()
         observeAuthAndTheme()
@@ -129,20 +150,31 @@ class MainActivity : AppCompatActivity(), SafarGoNavigator {
     }
 
     private fun observeAuthAndTheme() {
-        viewModel.isAuthenticated.observe(this) { authed ->
-            bottomNavContainer.visibility = if (authed) View.VISIBLE else View.GONE
-            if (authed) {
+        val syncNavigationForAuth = {
+            val authed = viewModel.isAuthenticated.value == true
+            val pendingFlow = viewModel.authFlowPending.value == true
+            val isRootTab = supportFragmentManager.backStackEntryCount == 0
+            if (authed && !pendingFlow) {
+                bottomNavContainer.visibility = if (isRootTab) View.VISIBLE else View.GONE
                 val current = supportFragmentManager.findFragmentById(R.id.fragmentContainer)
                 if (current is AuthFlowFragment) {
                     openTab(SafarGoTab.HOME)
                 }
             } else {
-                supportFragmentManager.popBackStack(null, androidx.fragment.app.FragmentManager.POP_BACK_STACK_INCLUSIVE)
-                supportFragmentManager.beginTransaction()
-                    .replace(R.id.fragmentContainer, AuthFlowFragment())
-                    .commit()
+                bottomNavContainer.visibility = View.GONE
+                if (!authed) {
+                    val current = supportFragmentManager.findFragmentById(R.id.fragmentContainer)
+                    if (current !is AuthFlowFragment) {
+                        supportFragmentManager.popBackStack(null, androidx.fragment.app.FragmentManager.POP_BACK_STACK_INCLUSIVE)
+                        supportFragmentManager.beginTransaction()
+                            .replace(R.id.fragmentContainer, AuthFlowFragment())
+                            .commit()
+                    }
+                }
             }
         }
+        viewModel.isAuthenticated.observe(this) { syncNavigationForAuth() }
+        viewModel.authFlowPending.observe(this) { syncNavigationForAuth() }
 
         viewModel.profile.observe(this) { profile ->
             val targetMode = when (profile.themeMode) {
@@ -157,8 +189,9 @@ class MainActivity : AppCompatActivity(), SafarGoNavigator {
 
         supportFragmentManager.addOnBackStackChangedListener {
             val authed = viewModel.isAuthenticated.value == true
+            val pendingFlow = viewModel.authFlowPending.value == true
             val isRootTab = supportFragmentManager.backStackEntryCount == 0
-            bottomNavContainer.visibility = if (authed && isRootTab) View.VISIBLE else View.GONE
+            bottomNavContainer.visibility = if (authed && !pendingFlow && isRootTab) View.VISIBLE else View.GONE
         }
     }
 
@@ -196,6 +229,27 @@ class MainActivity : AppCompatActivity(), SafarGoNavigator {
     override fun openDestinationDetail(destinationId: String) {
         viewModel.selectDestination(destinationId)
         pushSecondary(DestinationDetailFragment())
+    }
+
+    override fun openPackages(category: PackageCategory?) {
+        viewModel.selectPackageCategory(category)
+        if (category == null) {
+            pushSecondary(PackagesFragment())
+        } else {
+            pushSecondary(PackageListFragment())
+        }
+    }
+
+    override fun openPackageDetail(packageId: String) {
+        viewModel.selectPackage(packageId)
+        pushSecondary(PackageDetailFragment())
+    }
+
+    override fun openHotels() = pushSecondary(HotelsFragment())
+
+    override fun openTransport(mode: TransportMode?) {
+        viewModel.selectTransportMode(mode)
+        pushSecondary(TransportFragment())
     }
 
     override fun openTripDetail(tripId: String) {

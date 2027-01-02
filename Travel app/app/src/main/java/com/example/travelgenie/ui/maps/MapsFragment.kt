@@ -1,7 +1,9 @@
 package com.example.travelgenie.ui.maps
 
+import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
+import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -10,13 +12,18 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.Switch
 import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import com.example.travelgenie.R
 import com.example.travelgenie.SafarGoNavigator
+import com.example.travelgenie.data.model.SafarDestination
+import com.example.travelgenie.data.safety.GeoUtils
 import com.example.travelgenie.ui.components.SafarGoUi
 import com.example.travelgenie.ui.viewmodel.SafarGoViewModel
+import java.util.Locale
 
 class MapsFragment : Fragment() {
 
@@ -24,6 +31,9 @@ class MapsFragment : Fragment() {
         ViewModelProvider(requireActivity())[SafarGoViewModel::class.java]
     }
     private lateinit var body: LinearLayout
+    private var searchQuery: String = ""
+    private var fromDest: SafarDestination? = null
+    private var toDest: SafarDestination? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -48,11 +58,17 @@ class MapsFragment : Fragment() {
         val nav = activity as? SafarGoNavigator ?: return
         body.removeAllViews()
 
+        val withCoords = viewModel.destinations.value.orEmpty().filter {
+            it.latitude != null && it.longitude != null
+        }
+        if (fromDest == null) fromDest = withCoords.firstOrNull()
+        if (toDest == null) toDest = withCoords.getOrNull(1)
+
         body.addView(
             SafarGoUi.subScreenTopBar(
                 ctx,
                 "Maps & Locations",
-                "Route & destination preview placeholder",
+                "Coordinates, straight-line distance & external maps",
                 onBack = { nav.navigateBack() }
             )
         )
@@ -60,34 +76,63 @@ class MapsFragment : Fragment() {
         body.addView(
             SafarGoUi.prototypeNoticeBanner(
                 ctx,
-                "Map Placeholder: no live GPS or map SDK key is configured in Phase 1. No location permissions are requested."
+                "No billing-dependent Maps SDK key is required. Route navigation opens your installed maps app. Distances below are straight-line (Haversine), not actual road distance or ETA."
             )
         )
 
-        val mapCanvas = LinearLayout(ctx).apply {
-            orientation = LinearLayout.VERTICAL
-            setBackgroundResource(R.drawable.bg_dest_ocean)
-            val p = SafarGoUi.dp(ctx, 22)
-            setPadding(p, p, p, p)
+        // Straight-line Distance Calculator Card
+        val distCard = SafarGoUi.liquidGlassCard(ctx, 16)
+        distCard.addView(TextView(ctx).apply {
+            text = "Straight-Line Distance Calculator"
+            textSize = 15f
+            typeface = Typeface.DEFAULT_BOLD
+            setTextColor(ContextCompat.getColor(ctx, R.color.text_primary))
+        })
+        val pickerRow = LinearLayout(ctx).apply {
+            orientation = LinearLayout.HORIZONTAL
             layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
-                bottomMargin = SafarGoUi.dp(ctx, 14)
+                topMargin = SafarGoUi.dp(ctx, 8)
+                bottomMargin = SafarGoUi.dp(ctx, 8)
             }
         }
-        mapCanvas.addView(TextView(ctx).apply {
-            text = "Interactive Route Preview Placeholder"
-            textSize = 18f
-            typeface = Typeface.DEFAULT_BOLD
-            setTextColor(Color.WHITE)
+        pickerRow.addView(SafarGoUi.liquidGlassButton(ctx, "From: ${fromDest?.location ?: "Select"}") {
+            val labels = withCoords.map { "${it.location}, ${it.state}" }.toTypedArray()
+            AlertDialog.Builder(ctx).setTitle("Origin").setItems(labels) { _, w ->
+                fromDest = withCoords[w]; render()
+            }.show()
+        }.apply {
+            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
+                marginEnd = SafarGoUi.dp(ctx, 8)
+            }
         })
-        mapCanvas.addView(TextView(ctx).apply {
-            text = "Kyoto Station → Fushimi Inari (12 min rail) → Gion District (18 min walk)"
-            textSize = 13f
-            setTextColor(Color.parseColor("#E6FFFFFF"))
-            setPadding(0, SafarGoUi.dp(ctx, 6), 0, 0)
+        pickerRow.addView(SafarGoUi.liquidGlassButton(ctx, "To: ${toDest?.location ?: "Select"}") {
+            val labels = withCoords.map { "${it.location}, ${it.state}" }.toTypedArray()
+            AlertDialog.Builder(ctx).setTitle("Destination").setItems(labels) { _, w ->
+                toDest = withCoords[w]; render()
+            }.show()
+        }.apply {
+            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
         })
-        body.addView(mapCanvas)
+        distCard.addView(pickerRow)
 
-        // Location Sharing Preference
+        val a = fromDest
+        val b = toDest
+        val km = if (a?.latitude != null && a.longitude != null && b?.latitude != null && b.longitude != null) {
+            GeoUtils.straightLineDistanceKm(a.latitude, a.longitude, b.latitude, b.longitude)
+        } else null
+        distCard.addView(TextView(ctx).apply {
+            text = if (km != null) {
+                "Straight-line distance: ${String.format(Locale.US, "%.1f", km)} km (actual road/rail distance will be longer)."
+            } else {
+                "Select two destinations with coordinates to calculate distance."
+            }
+            textSize = 13f
+            typeface = Typeface.DEFAULT_BOLD
+            setTextColor(ContextCompat.getColor(ctx, R.color.primary_action))
+        })
+        body.addView(distCard)
+
+        // Location Sharing Consent Preference
         val prefCard = SafarGoUi.liquidGlassCard(ctx, 14)
         val row = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL }
         val col = LinearLayout(ctx).apply {
@@ -95,44 +140,81 @@ class MapsFragment : Fragment() {
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
         }
         col.addView(TextView(ctx).apply {
-            text = "Group Location Sharing (Preference Only)"
+            text = "Location Sharing Consent"
             textSize = 14f
             typeface = Typeface.DEFAULT_BOLD
             setTextColor(ContextCompat.getColor(ctx, R.color.text_primary))
         })
         col.addView(TextView(ctx).apply {
-            text = "Saved locally; does not transmit live coordinates in Phase 1."
+            text = "Off by default. No background GPS tracking or public exposure."
             textSize = 12f
             setTextColor(ContextCompat.getColor(ctx, R.color.text_secondary))
         })
-        val sw = Switch(ctx).apply {
+        row.addView(col)
+        row.addView(Switch(ctx).apply {
             isChecked = viewModel.profile.value?.locationSharingEnabled == true
             setOnCheckedChangeListener { _, checked -> viewModel.setLocationSharingEnabled(checked) }
-        }
-        row.addView(col)
-        row.addView(sw)
+        })
         prefCard.addView(row)
         body.addView(prefCard)
 
-        // Destination Locations
-        body.addView(SafarGoUi.sectionHeader(ctx, "Saved & Featured Locations"))
-        viewModel.destinations.value.orEmpty().forEach { dest ->
+        // Search Locations
+        body.addView(
+            SafarGoUi.glassSearchBar(ctx, "Search city, state, or landmark...", searchQuery) { q ->
+                searchQuery = q
+                render()
+            }
+        )
+
+        body.addView(SafarGoUi.sectionHeader(ctx, "Destinations & Coordinates"))
+        val q = searchQuery.trim().lowercase(Locale.US)
+        val filtered = viewModel.destinations.value.orEmpty().filter { d ->
+            q.isEmpty() ||
+                d.title.lowercase(Locale.US).contains(q) ||
+                d.location.lowercase(Locale.US).contains(q) ||
+                d.state.lowercase(Locale.US).contains(q)
+        }
+
+        filtered.forEach { dest ->
             val card = SafarGoUi.liquidGlassCard(ctx, 14)
             card.addView(TextView(ctx).apply {
-                text = "${dest.location}, ${dest.country}"
+                text = "${dest.location}, ${dest.state.ifBlank { dest.country }}"
                 textSize = 15f
                 typeface = Typeface.DEFAULT_BOLD
                 setTextColor(ContextCompat.getColor(ctx, R.color.text_primary))
             })
+            val coordsText = if (dest.latitude != null && dest.longitude != null) {
+                "Coords: ${String.format(Locale.US, "%.4f", dest.latitude)}, ${String.format(Locale.US, "%.4f", dest.longitude)}"
+            } else "Coordinates unavailable"
             card.addView(TextView(ctx).apply {
-                text = "Highlights: ${dest.highlights.joinToString(" • ")}"
+                text = "$coordsText • ${dest.highlights.joinToString(" • ")}"
                 textSize = 12f
                 setTextColor(ContextCompat.getColor(ctx, R.color.text_secondary))
                 setPadding(0, SafarGoUi.dp(ctx, 4), 0, SafarGoUi.dp(ctx, 8))
             })
-            card.addView(SafarGoUi.liquidGlassButton(ctx, "View Destination") {
-                nav.openDestinationDetail(dest.id)
+            val btns = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL }
+            btns.addView(SafarGoUi.liquidGlassButton(ctx, "Open Map") {
+                val uri = if (dest.latitude != null && dest.longitude != null) {
+                    Uri.parse("geo:${dest.latitude},${dest.longitude}?q=${dest.latitude},${dest.longitude}(${Uri.encode(dest.title)})")
+                } else {
+                    Uri.parse("geo:0,0?q=${Uri.encode("${dest.title} ${dest.state}")}")
+                }
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, uri))
+                } catch (_: Exception) {
+                    Toast.makeText(ctx, "No maps app available on this device.", Toast.LENGTH_SHORT).show()
+                }
+            }.apply {
+                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
+                    marginEnd = SafarGoUi.dp(ctx, 8)
+                }
             })
+            btns.addView(SafarGoUi.neoTactileButton(ctx, "Details") {
+                nav.openDestinationDetail(dest.id)
+            }.apply {
+                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+            })
+            card.addView(btns)
             body.addView(card)
         }
     }

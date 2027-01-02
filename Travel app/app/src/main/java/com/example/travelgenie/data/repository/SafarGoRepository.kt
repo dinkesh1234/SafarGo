@@ -1,5 +1,6 @@
 package com.example.travelgenie.data.repository
 
+import com.example.travelgenie.data.catalog.IndiaTravelCatalog
 import com.example.travelgenie.data.model.AppNotification
 import com.example.travelgenie.data.model.BannerStyle
 import com.example.travelgenie.data.model.BookingCategory
@@ -7,6 +8,7 @@ import com.example.travelgenie.data.model.BookingItem
 import com.example.travelgenie.data.model.ExpenseItem
 import com.example.travelgenie.data.model.ExpenseSplitType
 import com.example.travelgenie.data.model.GroupMember
+import com.example.travelgenie.data.model.HolidayPackage
 import com.example.travelgenie.data.model.ItineraryActivity
 import com.example.travelgenie.data.model.NotificationCategory
 import com.example.travelgenie.data.model.SafarDestination
@@ -19,6 +21,7 @@ import com.example.travelgenie.data.model.UserProfile
 
 interface SafarGoRepository {
     fun getInitialDestinations(): List<SafarDestination>
+    fun getInitialPackages(): List<HolidayPackage>
     fun getInitialTrips(): List<Trip>
     fun getInitialBookings(): List<BookingItem>
     fun getInitialGroups(): List<TravelGroup>
@@ -31,83 +34,11 @@ interface SafarGoRepository {
 
 class PrototypeSafarGoRepository : SafarGoRepository {
 
-    override fun getInitialDestinations(): List<SafarDestination> = listOf(
-        SafarDestination(
-            id = "dest_kyoto",
-            title = "Kyoto Temples & Arashiyama",
-            location = "Kyoto",
-            country = "Japan",
-            category = "Culture",
-            rating = 4.9,
-            estimatedBudgetUsd = 1420,
-            durationLabel = "6 Days",
-            bannerStyle = BannerStyle.TWILIGHT,
-            highlights = listOf("Fushimi Inari Shrine", "Arashiyama Bamboo Grove", "Gion Tea Houses"),
-            description = "Serene zen gardens, historic wooden shrines, and curated culinary walks through Kyoto.",
-            isSaved = true,
-            isNearby = false
-        ),
-        SafarDestination(
-            id = "dest_santorini",
-            title = "Santorini Caldera Escape",
-            location = "Oia",
-            country = "Greece",
-            category = "Beaches",
-            rating = 4.8,
-            estimatedBudgetUsd = 1850,
-            durationLabel = "5 Days",
-            bannerStyle = BannerStyle.OCEAN,
-            highlights = listOf("Oia Sunset Cliffside", "Aegean Catamaran Sail", "Red Beach Cove"),
-            description = "Sunlit whitewashed villas overlooking deep cobalt Mediterranean waters.",
-            isSaved = true,
-            isNearby = false
-        ),
-        SafarDestination(
-            id = "dest_interlaken",
-            title = "Swiss Alps & Scenic Rail",
-            location = "Interlaken",
-            country = "Switzerland",
-            category = "Mountains",
-            rating = 4.95,
-            estimatedBudgetUsd = 2100,
-            durationLabel = "5 Days",
-            bannerStyle = BannerStyle.ALPINE,
-            highlights = listOf("Jungfraujoch Peak", "Lake Brienz Cruise", "Alpine Panorama Train"),
-            description = "Crisp mountain air, glacial lakes, and panoramic alpine rail journeys.",
-            isSaved = false,
-            isNearby = false
-        ),
-        SafarDestination(
-            id = "dest_udaipur",
-            title = "Udaipur Lakefront Heritage",
-            location = "Udaipur",
-            country = "India",
-            category = "Heritage",
-            rating = 4.85,
-            estimatedBudgetUsd = 680,
-            durationLabel = "4 Days",
-            bannerStyle = BannerStyle.OCEAN,
-            highlights = listOf("Lake Pichola Boat Ride", "City Palace", "Sunset Sajjangarh Fort"),
-            description = "Marble palaces, tranquil lakes, and vibrant Rajasthani courtyards.",
-            isSaved = false,
-            isNearby = true
-        ),
-        SafarDestination(
-            id = "dest_goa",
-            title = "South Goa Coastal Retreat",
-            location = "Palolem",
-            country = "India",
-            category = "Beaches",
-            rating = 4.7,
-            estimatedBudgetUsd = 520,
-            durationLabel = "4 Days",
-            bannerStyle = BannerStyle.ALPINE,
-            highlights = listOf("Palolem Crescent Bay", "Spice Plantation Walk", "Coastal Kayak"),
-            description = "Palm-fringed beaches, relaxed cafes, and quiet sunset coves.",
-            isSaved = false,
-            isNearby = true
-        )
-    )
+    override fun getInitialDestinations(): List<SafarDestination> =
+        IndiaTravelCatalog.getDestinations()
+
+    override fun getInitialPackages(): List<HolidayPackage> =
+        IndiaTravelCatalog.getHolidayPackages()
 
     override fun getInitialTrips(): List<Trip> = listOf(
         Trip(
